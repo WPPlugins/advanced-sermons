@@ -5,7 +5,8 @@
 
 require( plugin_dir_path( __FILE__ ) . '/settings/settings-functions.php');
 require( plugin_dir_path( __FILE__ ) . '/meta/meta-functions.php');
-require( plugin_dir_path( __FILE__ ) . '/options/option-functions.php');
+require( plugin_dir_path( __FILE__ ) . '/options/register-options.php');
+require( plugin_dir_path( __FILE__ ) . '/options/global-variables.php');
 require( plugin_dir_path( __FILE__ ) . '/taxonomy/taxonomy-functions.php');
 
 
@@ -30,7 +31,7 @@ function asp_setup_settings_menu()
 		}
 		// Show Activate License if pro version is installed
 		if (is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
-		  	add_submenu_page( 'edit.php?post_type=sermons', 'License', 'License', 'manage_options', 'asp-settings&page=asp-settings&tab=activate', 'asp_settings');
+		  	add_submenu_page( 'edit.php?post_type=sermons', 'Manage License', 'Manage License', 'manage_options', 'asp-settings&page=asp-settings&tab=activate', 'asp_settings');
 		}
 }
 

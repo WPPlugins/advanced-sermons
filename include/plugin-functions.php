@@ -43,6 +43,7 @@ function asp_register_cpts_sermons() {
 	    'menu_name' => __( "{$sermon_label}s", "advanced-sermons"),
 			"not_found" => __( "No {$sermon_label}s Found", "advanced-sermons" ),
 			"featured_image" => __( "$sermon_label Image", "advanced-sermons" ),
+			"remove_featured_image" => __( "Remove $sermon_label_slug image", "advanced-sermons" ),
 			"add_new" => __( "Add $sermon_label", "advanced-sermons" ),
 	    "all_items" => __( "All {$sermon_label}s", "advanced-sermons" ),
 	    'add_new_item' => __( "Add New $sermon_label", "advanced-sermons" ),
@@ -50,6 +51,8 @@ function asp_register_cpts_sermons() {
 	    'edit_item' => __( "Edit $sermon_label", "advanced-sermons" ),
 	    'filter_items_list' => __( "Filter {$sermon_label}s", "advanced-sermons" ),
 			"search_items" => __( "Search {$sermon_label}s", "advanced-sermons" ),
+			"item_updated" => __( "$sermon_label updated.", "advanced-sermons" ),
+			"view_item" => __( "View $sermon_label", "advanced-sermons" ),
 		);
 		$args = array(
 			"label" => __( "Sermons", "advanced-sermons" ),
@@ -79,6 +82,7 @@ function asp_register_cpts_sermons() {
 	    'menu_name' => __( "{$sermon_label}s", "advanced-sermons"),
 			"not_found" => __( "No {$sermon_label}s Found", "advanced-sermons" ),
 			"featured_image" => __( "$sermon_label Image", "advanced-sermons" ),
+			"remove_featured_image" => __( "Remove $sermon_label_slug image", "advanced-sermons" ),
 			"add_new" => __( "Add $sermon_label", "advanced-sermons" ),
 	    "all_items" => __( "All {$sermon_label}s", "advanced-sermons" ),
 	    'add_new_item' => __( "Add New $sermon_label", "advanced-sermons" ),
@@ -86,6 +90,8 @@ function asp_register_cpts_sermons() {
 	    'edit_item' => __( "Edit $sermon_label", "advanced-sermons" ),
 	    'filter_items_list' => __( "Filter {$sermon_label}s", "advanced-sermons" ),
 			"search_items" => __( "Search {$sermon_label}s", "advanced-sermons" ),
+			"item_updated" => __( "$sermon_label updated.", "advanced-sermons" ),
+			"view_item" => __( "View $sermon_label", "advanced-sermons" ),
 		);
 		$args = array(
 			"label" => __( "Sermons", "advanced-sermons" ),
@@ -141,6 +147,9 @@ if (!empty($speaker_label)) {
 		"update_item" => __( "Update $speaker_label", "advanced-sermons" ),
 		"add_new" => __( "Add New $speaker_label", "advanced-sermons" ),
 		"add_new_item" => __( "Add New $speaker_label", "advanced-sermons" ),
+		'view_item'             => __( "View $speaker_label", "advanced-sermons" ),
+		"back_to_items" => __( "Back to {$speaker_label}s", "advanced-sermons" ),
+		"parent_item" => __( "Parent {$speaker_label}", "advanced-sermons" ),
 	);
 
 	$args = array(
@@ -201,7 +210,10 @@ if (!empty($sermon_label)) {
 		"update_item" => __( "Update $topic_label", "advanced-sermons" ),
 		"add_new" => __( "Add New $topic_label", "advanced-sermons" ),
 		"add_new_item" => __( "Add New $topic_label", "advanced-sermons" ),
-		"separate_items_with_commas" => __( "Add a topic to this $sermon_label_slug", "advanced-sermons" ),
+		'view_item'             => __( "View $topic_label", "advanced-sermons" ),
+		"back_to_items" => __( "Back to {$topic_label}s", "advanced-sermons" ),
+		"separate_items_with_commas" => __( "Add a $topic_label to this $sermon_label_slug. Limited one $topic_label per $sermon_label_slug.", "advanced-sermons" ),
+	  "choose_from_most_used" => __( "Choose from the most used {$topic_label}s", "advanced-sermons" ),
 	);
 
 	$args = array(
@@ -243,6 +255,9 @@ function asp_register_taxes_series() {
 		"update_item" => __( "Update Series", "advanced-sermons" ),
 		"add_new" => __( "Add New Series", "advanced-sermons" ),
 		"add_new_item" => __( "Add New Series", "advanced-sermons" ),
+		'view_item'             => __( "View Series", "advanced-sermons" ),
+		"back_to_items" => __( "Back to Series", "advanced-sermons" ),
+		"parent_item" => __( "Parent Series", "advanced-sermons" ),
 	);
 
 	$args = array(

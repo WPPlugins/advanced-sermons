@@ -113,6 +113,15 @@ global $asp_active_tab;
                   </tr>
 
                   <tr class="asp-pro-version">
+                  <th><?php _e( 'Related Sermons Count', 'advanced-sermons' ); ?></th>
+                  <td><input class="input-short" type="text" placeholder="" name="asp_single_sermon_related_sermons_count" value="<?php echo esc_attr( get_option('asp_single_sermon_related_sermons_count') ?: '3' ); ?>" size="5" />
+                  <p>
+                  The number of related sermons you would like to display. Set '-1' to show all sermons in that series. Default '3'.
+                  </p>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-pro-version">
                   <th><?php _e( 'Sermon Sibebar', 'advanced-sermons' ); ?></th>
                   <td>
                   <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_enable_sidebar" value="enable-sidebar"<?php checked( 'enable-sidebar', get_option( 'asp_single_sermon_enable_sidebar' ) ); ?> /><span class="asp-slider round"></span></label>Enable

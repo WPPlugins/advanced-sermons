@@ -35,14 +35,23 @@ global $asp_active_tab;
             </td>
             </tr>
 
-                <tr class="asp-pro-version">
-                <th><code id="year">[asp-sermons]</code></th>
+                <tr class="asp-pro-version asp-shortcode-table">
+                <th>
+                     <input class="asp-shortcode-holder" type="text" value="[asp-sermons]" id="aspSermons" readonly="readonly">
+                     <div class="asp-shortcode-tooltip">
+                         <button id="aspSermons" type="button" onclick="aspCopyToClipboard('aspSermons')" onmouseout="aspClipboardOut()"><span class="asp-shortcode-tooltip-text" id="aspSermonsTip">Copy to clipboard</span>Copy</button>
+                     </div>
+                </th>
                 <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
                 <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
-                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-sermons order="DESC" post="3" speaker="john-smith"]</code></p>
+                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-sermons style="grid-view" order="DESC" post="3" speaker="john-smith"]</code></p>
                 <p style="font-size: 17px!important;"><strong>Parameters</strong></p>
                 <ul>
-                    <li><code style="margin-top: 0px!important;">[asp-sermons order="DESC"]</code>
+                    <li><code style="margin-top: 0px!important;">[asp-sermons style="grid-view"]</code>
+                        <p>'grid-view' - Display sermons in a grid view.</p>
+                        <p>'list-view' - Display sermons in a list view.</p>
+                    </li>
+                    <li><code>[asp-sermons order="DESC"]</code>
                         <p>'DESC' - Ascending order from newest to oldest.</p>
                         <p>'ASC' - Ascending order from oldest to newest.</p>
                     </li>
@@ -56,10 +65,13 @@ global $asp_active_tab;
                         <p>'int' - Number of sermons to show. Use -1 to show all. Default 4.</p>
                     </li>
                     <li><code>[asp-sermons series="the-journey"]</code>
-                        <p>'series-slug' - Enter series slug to display only that series. Seperate with comma to display multiple series.<br>I.e: the-journey,stronger</p>
+                        <p>'series-slug' - Enter a series slug to display only that series. Seperate with a comma to display multiple series.<br>I.e: the-journey,stronger</p>
                     </li>
                     <li><code>[asp-sermons speaker="john-smith"]</code>
-                        <p>'speaker-slug' - Enter series slug to display only that series. Seperate with comma to display multiple series.<br>I.e: john-smith,george-krenz</p>
+                        <p>'speaker-slug' - Enter a speakers slug to display sermons only by that specific speaker. Seperate with a comma to display multiple speakers.<br>I.e: john-smith,george-krenz</p>
+                    </li>
+                    <li><code>[asp-sermons topic="the-good-life"]</code>
+                        <p>'topic-slug' - Enter a topic slug to display only that topic. Seperate with a comma to display multiple topics.<br>I.e: the-good-life,addiction</p>
                     </li>
                 </ul>
                 </td>
@@ -71,8 +83,13 @@ global $asp_active_tab;
             </td>
             </tr>
 
-                <tr class="asp-pro-version">
-                <th><code id="year">[asp-series]</code></th>
+                <tr class="asp-pro-version asp-shortcode-table">
+                <th>
+                    <input class="asp-shortcode-holder" type="text" value="[asp-series]" id="aspSeries" readonly="readonly">
+                    <div class="asp-shortcode-tooltip">
+                        <button id="aspSeries" type="button" onclick="aspCopyToClipboard('aspSeries')" onmouseout="aspClipboardOut()"><span class="asp-shortcode-tooltip-text" id="aspSeriesTip">Copy to clipboard</span>Copy</button>
+                    </div>
+                </th>
                 <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
                 <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
                 <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-series order="DESC" number="4"]</code></p>
@@ -95,8 +112,13 @@ global $asp_active_tab;
             </td>
             </tr>
 
-                <tr class="asp-pro-version">
-                <th><code id="year">[asp-speakers]</code></th>
+                <tr class="asp-pro-version asp-shortcode-table">
+                <th>
+                    <input class="asp-shortcode-holder" type="text" value="[asp-speakers]" id="aspSpeakers" readonly="readonly">
+                    <div class="asp-shortcode-tooltip">
+                        <button id="aspSpeakers" type="button" onclick="aspCopyToClipboard('aspSpeakers')" onmouseout="aspClipboardOut()"><span class="asp-shortcode-tooltip-text" id="aspSpeakersTip">Copy to clipboard</span>Copy</button>
+                    </div>
+                </th>
                 <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
                 <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
                 <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-speakers order="DESC" number="4"]</code></p>
@@ -119,8 +141,13 @@ global $asp_active_tab;
             </td>
             </tr>
 
-                <tr class="asp-pro-version">
-                <th><code id="year">[asp-widgets]</code></th>
+                <tr class="asp-pro-version asp-shortcode-table">
+                <th>
+                    <input class="asp-shortcode-holder" type="text" value="[asp-widgets]" id="aspWidgets" readonly="readonly">
+                    <div class="asp-shortcode-tooltip">
+                        <button id="aspWidgets" type="button" onclick="aspCopyToClipboard('aspWidgets')" onmouseout="aspClipboardOut()"><span class="asp-shortcode-tooltip-text" id="aspWidgetsTip">Copy to clipboard</span>Copy</button>
+                    </div>
+                </th>
                 <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
                 <p style="font-size: 17px!important;"><strong>Shortcode Options</strong></p>
                 <ul>

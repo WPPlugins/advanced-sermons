@@ -1,12 +1,13 @@
 <?php
 
 
-add_action( 'asp_create_options', 'asp_register_options', 1 );
+add_action( 'admin_init', 'asp_register_options' );
 function asp_register_options() {
 
 
 // Register General Settings Fields
 
+register_setting( 'asp-general-settings', 'asp_general_sermon_layout' );
 register_setting( 'asp-general-settings', 'asp_general_date_format' );
 register_setting( 'asp-general-settings', 'asp_general_sermon_label' );
 register_setting( 'asp-general-settings', 'asp_general_speaker_label' );

@@ -48,6 +48,18 @@ global $asp_active_tab;
 								</td>
 								</tr>
 
+										<tr class="asp-pro-version">
+										<th><?php _e( 'Sermon Layout', 'advanced-sermons' ); ?></th>
+										<td><select name="asp_general_sermon_layout">
+												<option value="grid-view" <?php selected(get_option('asp_general_sermon_layout'), "grid-view"); ?>>Grid View</option>
+												<option value="list-view" <?php selected(get_option('asp_general_sermon_layout'), "list-view"); ?>>List View</option>
+										</select>
+										<p>
+										Customize the sermon layout in which you would like to display your sermons. Default 'Grid View'.
+										</p>
+										</td>
+										</tr>
+
 										<tr>
 										<th><?php _e( 'Sermon Date Format', 'advanced-sermons' ); ?></th>
 										<td><select name="asp_general_date_format">
@@ -69,7 +81,7 @@ global $asp_active_tab;
 										</tr>
 
 										<tr class="asp-pro-version">
-										<th><?php _e( 'Sermon Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>singular</strong> label</p></th>
+										<th><?php _e( 'Sermon Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
 										<td><input type="text" placeholder="" name="asp_general_sermon_label" value="<?php echo esc_attr( get_option('asp_general_sermon_label') ?: 'Sermon' ); ?>" size="50" />
 										<p>
 										Change the default Sermon label. Example: "Message".
@@ -78,7 +90,7 @@ global $asp_active_tab;
 										</tr>
 
 										<tr class="asp-pro-version">
-										<th><?php _e( 'Speaker Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>singular</strong> label</p></th>
+										<th><?php _e( 'Speaker Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
 										<td><input type="text" placeholder="" name="asp_general_speaker_label" value="<?php echo esc_attr( get_option('asp_general_speaker_label') ?: 'Speaker' ); ?>" size="50" />
 										<p>
 										Change the default Speaker label. Example: "Preacher".
@@ -87,7 +99,7 @@ global $asp_active_tab;
 										</tr>
 
 										<tr class="asp-pro-version">
-										<th><?php _e( 'Topic Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>singular</strong> label</p></th>
+										<th><?php _e( 'Topic Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
 										<td><input type="text" placeholder="" name="asp_general_topic_label" value="<?php echo esc_attr( get_option('asp_general_topic_label') ?: 'Topic' ); ?>" size="50" />
 										<p>
 										Change the default Topic label. Example: "Passage".

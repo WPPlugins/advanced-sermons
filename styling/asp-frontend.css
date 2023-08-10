@@ -64,6 +64,7 @@
     width: 100%;
     height: 100%;
     z-index: 0!important;
+    opacity: 0.6;
 }
 .sermon-wrapper .sermon-title-holder .sermon-title h1 {
     color: #fff!important;
@@ -121,6 +122,11 @@
 }
 .sermon-wrapper .sermon-info .sermon-header-details div:first-of-type{
   	padding-left: 0px!important;
+}
+/* Helps with theme optiomization */
+.sermon-wrapper .sermon-info .sermon-topic p {
+    padding: 0px!important;
+    margin: 0px!important;
 }
 .sermon-wrapper .sermon-info .sermon-title {
     padding: 16px 0px 25px 0px;
@@ -217,14 +223,16 @@
       	padding-bottom: 42px;
     }
 }
+@media (max-width: 1000px) {
+    .sermon-details span {
+      	display: none;
+    }
+}
 @media (max-width: 750px) {
     .sermon-details .sermon-soundcloud, .sermon-details .sermon-mp4-file, .sermon-details .sermon-pdf-file {
       	display: inline-block;
       	padding-right: 30px;
       	font-size: 21px;
-    }
-    .sermon-details span {
-      	display: none;
     }
     .sermon-details .details-sermon-speaker, .sermon-details .sermon-speaker-holder {
       	display:block;
@@ -431,14 +439,15 @@
     }
 }
 .asp-archive-filter select {
-  	padding: 12px 25px;
+  	padding: 0px 25px;
+    height: 43px!important;
   	border: 1px solid #dfdfdf;
   	border-radius: 50px;
   	margin: 4px;
     width: auto;
   	max-width: 165px;
   	display: inline-block;
-  	font-size: 13.25px;
+  	font-size: 13.25px!important;
 }
 .asp-archive-filter select:focus {
     outline: none;
@@ -446,13 +455,14 @@
 .asp-archive-filter input[type="submit"] {
   	width: auto!important;
   	text-align: center;
-  	padding: 12px 40px;
+  	padding: 0px 40px;
+    height: 43px!important;
   	margin-left: 10px;
-  	border-radius: 3px!important;
   	background-color: #192531 !important;
   	border: 1px solid #ccc;
   	cursor: pointer;
   	color: #fff;
+    font-size: 13.25px;
   	border-radius: 50px!important;
 }
 .sermon-archive-holder {
@@ -510,6 +520,12 @@
 }
 .asp-sermon-pagination .next {
     float: right;
+}
+@media (min-width: 780px) {
+    .asp-archive-container .asp-sermon-pagination {
+        margin-left: 10px;
+        margin-right: 10px;
+    }
 }
 
 /* All sermons Button Styling */

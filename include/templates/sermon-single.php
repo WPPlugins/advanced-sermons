@@ -5,50 +5,24 @@
 Template Name: Sermons Single Template
 */
 
-global $sermon_featured_image;
-$sermon_featured_image = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'single-post-thumbnail' );
 $page_title = $wp_query->post->post_title;
-$speaker_label = get_option( 'asp_general_speaker_label' );
+$sermon_featured_image = wp_get_attachment_image_src( get_post_thumbnail_id( $post->ID ), 'single-post-thumbnail' );
 $asp_all_sermons_button = get_option( 'asp_single_sermon_all_sermons_button' );
 $asp_disallow_comments = get_option( 'asp_single_sermon_disable_comments' );
 $asp_related_sermons = get_option( 'asp_single_sermon_related_sermons' );
 $asp_disable_title_image = get_option( 'asp_design_disable_sermon_title_image' );
 $asp_design_hide_featured_image = get_option( 'asp_design_hide_featured_image' );
 $asp_disable_social_share = get_option( 'asp_single_sermon_disable_social_share' );
-$sermon_series = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "names"));
-$sermon_topic = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "names"));
-$asp_date_format = get_option( 'asp_general_date_format' );
-$asp_archive_slug = get_option( 'asp_general_archive_slug' );
-if (!empty($asp_archive_slug)) {
-    $asp_archive_slug = $asp_archive_slug;
-    $asp_archive_slug = strtolower("$asp_archive_slug");
-} else {
-    $asp_archive_slug = 'sermons';
-}
-$speaker_label = get_option( 'asp_general_speaker_label' );
-$topic_label = get_option( 'asp_general_topic_label' );
-if (!empty($speaker_label)) {
-		$speaker_label = $speaker_label;
-		$speaker_label_slug = strtolower($speaker_label);
-} else {
-		$speaker_label = 'Speaker';
-		$speaker_label_slug = strtolower("Speaker");
-}
-if (!empty($topic_label)) {
-		$topic_label = $topic_label;
-		$topic_label_slug = strtolower("$topic_label");
-} else {
-		$topic_label = 'Topic';
-		$topic_label_slug = strtolower("Topic");
-}
-$sermon_label = get_option( 'asp_general_sermon_label' );
-if (!empty($sermon_label)) {
-		$sermon_label = $sermon_label;
-		$sermon_label_slug = strtolower("$sermon_label");
-} else {
-		$sermon_label = 'Sermon';
-		$sermon_label_slug = strtolower("Sermon");
-}
+
+// Get modified language from settings
+$asp_language_archive_button = get_option( 'asp_language_archive_button' );
+$asp_language_audio_player_heading = get_option( 'asp_language_audio_player_heading' );
+$asp_language_sermon_details_download = get_option( 'asp_language_sermon_details_download' );
+$asp_language_sermon_details_listen = get_option( 'asp_language_sermon_details_listen' );
+$asp_language_sermon_details_soundcloud = get_option( 'asp_language_sermon_details_soundcloud' );
+
+global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format;
+
 setSermonsViews(get_the_ID());
 
 ?>
@@ -76,11 +50,14 @@ setSermonsViews(get_the_ID());
             <?php $asp_sermon_soundcloud = get_post_meta($post->ID, 'asp_sermon_soundcloud', true); ?>
             <?php $asp_sermon_mp4 = get_post_meta($post->ID, 'asp_sermon_mp4', true); ?>
             <?php $asp_sermon_pdf = get_post_meta($post->ID, 'asp_sermon_pdf', true); ?>
-            <?php $sermonspeaker = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "names")); ?>
-            <?php $sermon_speaker_slug = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "slugs")); ?>
-            <?php $sermon_series_slug = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "slugs")); ?>
+            <?php $asp_sermon_series = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "names")); ?>
+            <?php $asp_sermon_series_slug = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "slugs")); ?>
+            <?php $asp_sermon_topic = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "names")); ?>
+            <?php $asp_sermon_topic_slug = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "slugs")); ?>
+            <?php $asp_sermon_speaker = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "names")); ?>
+            <?php $asp_sermon_speaker_slug = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "slugs")); ?>
             <?php $asp_home_url = get_home_url(); ?>
-            <?php $sermoncontent = get_the_content(); ?>
+            <?php $asp_sermon_content = get_the_content(); ?>
 
 						<?php
 						// Retrieving Sermon Speaker Image
@@ -101,13 +78,14 @@ setSermonsViews(get_the_ID());
                 <div class='sermon-info'>
 
                 <div class='sermon-header-details'>
-                <div class='preached-date'><?php if(!empty($asp_date_format)) { echo the_time($asp_date_format);  } else { echo the_time('j F Y'); } ?></div>
-                <?php if (isset($sermon_series[0])) { echo '<div class="sermon-series">Series: <a href="'.$asp_home_url.'/'.$asp_archive_slug.'/?sermon_series='.$sermon_series_slug[0].'">'.$sermon_series[0].'</a></div>'; } ?>
-                <?php if (isset($sermon_topic[0])) { echo "<div class='sermon-topic'>$topic_label: $sermon_topic[0]</div>"; } ?>
-                <?php if(empty($asp_all_sermons_button)) { ?><a class="asp-sermon-archive-button" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/" target="_self">All <?php echo $sermon_label ?>s »</a><?php } ?>
-                <!-- Action hook to add custom content in single sermon header details -->
-                <?php do_action( 'asp_hook_sermon_single_header_details' ); ?>
+                    <div class='preached-date'><?php if(!empty($asp_date_format)) { echo the_time($asp_date_format);  } else { echo the_time('j F Y'); } ?></div>
+                    <?php if (isset($asp_sermon_series[0])) { echo '<div class="sermon-series">Series: <a href="'.$asp_home_url.'/'.$asp_archive_slug.'/?sermon_series='.$asp_sermon_series_slug[0].'">'.$asp_sermon_series[0].'</a></div>'; } ?>
+                    <?php if (isset($asp_sermon_topic[0])) { ?><div class='sermon-topic'><p><?php if(!empty($asp_topic_label)) { echo $asp_topic_label; } else { echo 'Topic'; } ?>: <a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_topics=<?php echo $asp_sermon_topic_slug[0] ?>"><?php echo $asp_sermon_topic[0]; ?></a></p></div><?php } ?>
+                    <?php if(empty($asp_all_sermons_button)) { ?><a class="asp-sermon-archive-button" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/" target="_self"><?php if (empty($asp_language_archive_button)) { _e( "All {$asp_sermon_label}s", 'advanced-sermons' ); } else { echo $asp_language_archive_button; } ?> <i class="fa fa-angle-right" aria-hidden="true"></i></a><?php } ?>
+                    <!-- Action hook to add custom content in single sermon header details -->
+                    <?php do_action( 'asp_hook_sermon_single_header_details' ); ?>
                 </div>
+
                 <div class="sermon-title"><h2><?php _e( "$page_title", 'advanced-sermons' ); ?></h2></div>
 
                 </div>
@@ -118,23 +96,35 @@ setSermonsViews(get_the_ID());
 
                 <!-- Sermon Details Section -->
 
-                <?php if (isset($sermonspeaker[0]) || $asp_sermon_pdf !== '' && $asp_sermon_mp4 !== '' && $asp_sermon_soundcloud !== '') { ?>
+                <?php if (isset($asp_sermon_speaker[0]) || $asp_sermon_pdf !== '' && $asp_sermon_mp4 !== '' && $asp_sermon_soundcloud !== '') { ?>
                 <div class='sermon-details'>
 
                 <div class='sermon-speaker-holder'>
-                <?php if (isset($sermonspeaker[0])) { ?><div class="details-sermon-speaker"><?php if (!empty($asp_speaker)) { ?><div class="speaker-image"><?php echo $asp_speaker ?></div><?php } ?><p><?php if($speaker_label !== '') { echo $speaker_label; } else { echo 'Speaker'; } ?>:
-                <a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $sermon_speaker_slug[0] ?>"><?php echo $sermonspeaker[0]; ?></a>
-                <?php if (!empty($sermonspeaker[1])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $sermon_speaker_slug[1] ?>">, <?php echo $sermonspeaker[1]; ?></a><?php } ?>
-                <?php if (!empty($sermonspeaker[2])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $sermon_speaker_slug[2] ?>">, <?php echo $sermonspeaker[2]; ?></a><?php } ?>
-                <?php if (!empty($sermonspeaker[3])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $sermon_speaker_slug[3] ?>">, <?php echo $sermonspeaker[3]; ?></a><?php } ?>
-                <?php if (!empty($sermonspeaker[4])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $sermon_speaker_slug[4] ?>">, <?php echo $sermonspeaker[4]; ?></a><?php } ?>
+                <?php if (isset($asp_sermon_speaker[0])) { ?><div class="details-sermon-speaker"><?php if (!empty($asp_speaker)) { ?><div class="speaker-image"><?php echo $asp_speaker ?></div><?php } ?><p><?php if($asp_speaker_label !== '') { echo $asp_speaker_label; } else { echo 'Speaker'; } ?>:
+                <a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $asp_sermon_speaker_slug[0] ?>"><?php echo $asp_sermon_speaker[0]; ?></a>
+                <?php if (!empty($asp_sermon_speaker[1])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $asp_sermon_speaker_slug[1] ?>">, <?php echo $asp_sermon_speaker[1]; ?></a><?php } ?>
+                <?php if (!empty($asp_sermon_speaker[2])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $asp_sermon_speaker_slug[2] ?>">, <?php echo $asp_sermon_speaker[2]; ?></a><?php } ?>
+                <?php if (!empty($asp_sermon_speaker[3])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $asp_sermon_speaker_slug[3] ?>">, <?php echo $asp_sermon_speaker[3]; ?></a><?php } ?>
+                <?php if (!empty($asp_sermon_speaker[4])) { ?><a href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_speaker=<?php echo $asp_sermon_speaker_slug[4] ?>">, <?php echo $asp_sermon_speaker[4]; ?></a><?php } ?>
                 </p></div><?php } ?>
                 </div>
 
-                <?php if (!empty($asp_sermon_pdf)) { ?><div class="sermon-pdf-file <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>"><a href='<?php echo $asp_sermon_pdf; ?>' target='_blank'><i class="fa fa-file-pdf-o" aria-hidden="true"></i><span><?php _e( 'Download', 'advanced-sermons' ) ?></span></a></div><?php } ?>
-                <?php if (!empty($asp_sermon_mp4)) { ?><div class="sermon-mp4-file <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>"><a href='<?php echo $asp_sermon_mp4; ?>' target='_blank'><i class="fa fa-file-audio-o" aria-hidden="true"></i><span><?php _e( 'Listen', 'advanced-sermons' ) ?></span></a></div><?php } ?>
-                <?php if (!empty($asp_sermon_soundcloud )) { ?><div class="sermon-soundcloud <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>"><a href='<?php echo $asp_sermon_soundcloud; ?>' target='_blank'><i class="fa fa-soundcloud" aria-hidden="true"></i><span><?php _e( 'Soundcloud', 'advanced-sermons' ) ?></span></a></div><?php } ?>
-                <?php if (!isset($sermonspeaker[0])) { echo "<div class='sermon-media-holder'></div>"; } ?>
+                <?php if (!empty($asp_sermon_soundcloud )) { ?>
+                    <div class="sermon-soundcloud <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>">
+                        <a href='<?php echo $asp_sermon_soundcloud; ?>' target='_blank'><i class="fa fa-soundcloud" aria-hidden="true"></i><span><?php if (empty($asp_language_sermon_details_soundcloud)) { _e( 'Soundcloud', 'advanced-sermons' ); } else { echo $asp_language_sermon_details_soundcloud; } ?></span></a>
+                    </div>
+                <?php } ?>
+                <?php if (!empty($asp_sermon_mp4)) { ?>
+                    <div class="sermon-mp4-file <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>">
+                        <a href='<?php echo $asp_sermon_mp4; ?>' target='_blank'><i class="fa fa-file-audio-o" aria-hidden="true"></i><span><?php if (empty($asp_language_sermon_details_listen)) { _e( 'Listen', 'advanced-sermons' ); } else { echo $asp_language_sermon_details_listen; } ?></span></a>
+                    </div>
+                <?php } ?>
+                <?php if (!empty($asp_sermon_pdf)) { ?>
+                    <div class="sermon-pdf-file <?php if (empty($asp_speaker)) { ?>speaker-image-none<?php } ?>">
+                        <a href='<?php echo $asp_sermon_pdf; ?>' target='_blank'><i class="fa fa-file-pdf-o" aria-hidden="true"></i><span><?php if (empty($asp_language_sermon_details_download)) { _e( 'Download', 'advanced-sermons' ); } else { echo $asp_language_sermon_details_download; } ?></span></a>
+                    </div>
+                <?php } ?>
+                <?php if (!isset($asp_sermon_speaker[0])) { echo "<div class='sermon-media-holder'></div>"; } ?>
 
                 </div>
                 <?php } ?>
@@ -145,14 +135,14 @@ setSermonsViews(get_the_ID());
 							 	$asp_mp3 = 'mp3'; $asp_mp4 = 'mp4';
 								if (strpos($asp_sermon_mp4, $asp_mp3) == true || strpos($asp_sermon_mp4, $asp_mp4) == true )  { ?>
                 <div class='sermon-audio-player-wrapper'>
-                    <h4 class="sermon-audio-title"><?php _e( 'Listen to audio version', 'advanced-sermons' ) ?></h4>
+                    <h4 class="sermon-audio-title"><?php if (empty($asp_language_audio_player_heading)) { _e( 'Listen to audio version', 'advanced-sermons' ); } else { echo $asp_language_audio_player_heading; } ?></h4>
                     <div class='sermon-audio-player'><?php echo do_shortcode( "[audio src='$asp_sermon_mp4']" ); ?></div>
                 </div>
 								<?php } } ?>
 
                 <!-- Sermon Main Content -->
 
-                <div class='sermon-main-content <?php if(!empty($sermoncontent)) { ?>sermon-has-content<?php } ?>'>
+                <div class='sermon-main-content <?php if(!empty($asp_sermon_content)) { ?>sermon-has-content<?php } ?>'>
 
                     <?php do_action( 'asp_hook_sermon_single_before_content' ); ?>
 

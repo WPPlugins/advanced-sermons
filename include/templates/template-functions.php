@@ -5,6 +5,7 @@
 
 require( plugin_dir_path( __FILE__ ) . 'sections/archive-filter.php');
 require( plugin_dir_path( __FILE__ ) . 'sections/sermon-video-template.php');
+require( plugin_dir_path( __FILE__ ) . 'layout/grid-view.php');
 
 
 // Template for displaying a single sermons
@@ -73,7 +74,7 @@ $speaker_label = get_option( 'asp_general_speaker_label' );
     }
         $myterms = get_terms($taxonomies, $args);
         $output ="<select name='sermon_speaker' class='asp-filter-speaker'>";
-        $output .="<option value=''>All {$speaker_label}s</option>";
+        $output .="<option value=''>" . __('All', 'advanced-sermons') . " {$speaker_label}s</option>";
         foreach($myterms as $term){
                 $root_url = get_bloginfo('url');
                 $term_taxonomy=$term->taxonomy;
@@ -96,7 +97,7 @@ $topic_label = get_option( 'asp_general_topic_label' );
     }
         $myterms = get_terms($taxonomies, $args);
         $output ="<select name='sermon_topics' class='asp-filter-topic'>";
-        $output .="<option value=''>All {$topic_label}s</option>";
+        $output .="<option value=''>" . __('All', 'advanced-sermons') . " {$topic_label}s</option>";
         foreach($myterms as $term){
                 $root_url = get_bloginfo('url');
                 $term_taxonomy=$term->taxonomy;
@@ -111,7 +112,7 @@ return $output;
 function asp_filter_terms_dropdown_series($taxonomies, $args){
     $myterms = get_terms($taxonomies, $args);
     $output ="<select name='sermon_series' class='asp-filter-series'>";
-    $output .="<option value=''>All Series</option>";
+    $output .="<option value=''>" . __('All', 'advanced-sermons') . " Series</option>";
     foreach($myterms as $term){
             $root_url = get_bloginfo('url');
             $term_taxonomy=$term->taxonomy;

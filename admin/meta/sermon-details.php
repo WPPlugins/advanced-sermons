@@ -63,7 +63,7 @@ function asp_sermon_details_metabox_fields() {
           <tbody>
 
             <tr>
-            <p class="asp-sermon-date-alert"><?php _e( "Reminder: Set $sermon_label_slug date by editing the published date", "advanced-sermons" ) ?></p>
+            <p class="asp-sermon-date-alert"><?php _e( "Reminder: You can change the $sermon_label_slug date by editing the published date", "advanced-sermons" ) ?></p>
             </tr>
 
             <?php do_action( 'asp_hook_sermon_details_metabox_top' ); ?>
@@ -75,7 +75,7 @@ function asp_sermon_details_metabox_fields() {
                 <th><?php _e( 'Bible Passage', 'advanced-sermons' ) ?>:</th>
                 <td><input type="text" name="sermon_bible_passage" id="sermon_bible_passage" value="<?php echo $sermon_bible_passage; ?>" />
                 <p>
-                <?php _e( "Enter the Bible passage for this sermon: Example: 1 Corinthians 13:4-8", "advanced-sermons" ) ?>
+                <?php _e( "Enter the Bible passage for this sermon. Seperate multiple passages with a comma. Example: 1 Corinthians 13:4-8, John 3:16", "advanced-sermons" ) ?>
                 </p>
                 </td>
                 </tr>
@@ -156,7 +156,7 @@ function asp_sermon_details_metabox_fields() {
         <script type = "text/javascript">
                 // Uploading files
                 var file_frame;
-            jQuery('#sermon_mp4_button').live('click', function(audio) {
+            jQuery('#sermon_mp4_button').on('click', function(audio) {
                 audio.preventDefault();
                 // If the media frame already exists, reopen it.
                 // if (file_frame) {
@@ -185,7 +185,7 @@ function asp_sermon_details_metabox_fields() {
 
             // Uploading files
             var file_frame;
-        jQuery('#sermon_pdf_button').live('click', function(pdf) {
+        jQuery('#sermon_pdf_button').on('click', function(pdf) {
             pdf.preventDefault();
             // If the media frame already exists, reopen it.
             // if (file_frame) {

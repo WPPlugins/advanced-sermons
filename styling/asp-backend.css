@@ -544,8 +544,8 @@
     display: block;
     border: 1px solid #efeded;
     border-top: 0px solid #efeded;
-    padding-top: 6px;
-    padding-bottom: 3px;
+    padding-top: 7px;
+    padding-bottom: 4px;
     padding-left: 35px;
     paddomg-right: 35px;
 }
@@ -611,8 +611,8 @@
 .asp-switch {
     position: relative;
     display: inline-block;
-    width: 60px;
-    height: 34px!important;
+    width: 58px;
+    height: 32px!important;
     margin-right: 15px;
     bottom: 3px;
 }
@@ -628,15 +628,15 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background-color: #ccc;
+    background-color: #e6e6e6;
     -webkit-transition: .4s;
     transition: .4s;
 }
 .asp-slider:before {
     position: absolute;
     content: "";
-    height: 26px;
-    width: 26px;
+    height: 24px;
+    width: 24px;
     left: 4px;
     bottom: 4px;
     background-color: white;
@@ -935,4 +935,100 @@ li.asp-tooltip {
 
 .taxonomy-sermon_speaker .form-field.term-parent-wrap {
     display: none;
+}
+
+/* Shortcode Tooltip */
+
+.asp-inner-wrapper .asp-shortcode-tooltip {
+  position: relative;
+  display: inline-block;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip .asp-shortcode-tooltip-text {
+  visibility: hidden;
+  width: 140px;
+  background-color: #1c2a36;
+  color: #fff;
+  text-align: center;
+  border-radius: 3px;
+  padding: 6.5px;
+  padding-bottom: 6.5px!important;
+  position: absolute;
+  z-index: 1;
+  bottom: 150%;
+  left: 50%;
+  margin-left: -75px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip .asp-shortcode-tooltip-text::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: #555 transparent transparent transparent;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip:hover .asp-shortcode-tooltip-text {
+  visibility: visible;
+  opacity: 1;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip button {
+    border: none!important;
+    cursor: pointer!important;
+    background-color: #f3f3f3 !important;
+    padding-left: 3px!important;
+    margin-left: 22px;
+    padding-bottom: 5px;
+    padding-top: 3px;
+    position: relative;
+    bottom: 1px;
+    font-size: 12px!important;
+    color: #777 !important;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip button:focus {
+    outline: none!important;
+    border: none!important;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip button:hover {
+    border: none!important;
+    cursor: pointer!important;
+    background-color: #f3f3f3 !important;
+    padding-left: 3px!important;
+    margin-left: 22px;
+    padding-bottom: 5px;
+    padding-top: 3px;
+    position: relative;
+    bottom: 1px;
+    font-size: 12px!important;
+    color: #313235 !important;
+}
+.asp-inner-wrapper .asp-shortcode-tooltip button:before {
+  content: '';
+  width: 0px;
+  height: 0px;
+  border-style: solid;
+  border-width: 12px 15px 12px 0;
+  border-color: transparent #f3f3f3 transparent transparent;
+  display: inline-block;
+  vertical-align: middle;
+  margin-right: 5px;
+  left: -15px;
+  top: 0px;
+  position: absolute;
+}
+.asp-inner-wrapper .asp-pro-version.asp-shortcode-table th {
+    min-width: 260px!important;
+}
+.asp-inner-wrapper .asp-pro-version .asp-shortcode-holder {
+    border: none!important;
+}
+.asp-inner-wrapper .asp-pro-version {
+    padding-top: 1px!important;
+    padding-bottom: 15px;
+}
+.asp-inner-wrapper .asp-pro-version td p {
+    position: relative;
+    top: 5px;
 }

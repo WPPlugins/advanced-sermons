@@ -4,6 +4,7 @@
 
 add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_orderby', 10 );
 function asp_archive_filter_orderby() {
+
 $asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' ); ?>
 
 		<!-- Orderby Filter -->
@@ -11,9 +12,9 @@ $asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' ); ?>
 		<select name="orderby" class="asp-filter-orderby">
 				<?php
 				$orderby_options = array(
-						'post_date' => 'Order By Date',
-						'post_title' => 'Order By Title',
-						'rand' => 'Random Order',
+						'post_date' => __('Order By Date', 'advanced-sermons'),
+						'post_title' => __('Order By Title', 'advanced-sermons'),
+						'rand' => __('Random Order', 'advanced-sermons'),
 				);
 				foreach( $orderby_options as $value => $label ) {
 					 	 echo "<option ".selected( $_GET['orderby'], $value )." value='$value'>$label</option>";
@@ -36,8 +37,8 @@ $asp_hide_filter_order = get_option( 'asp_archive_hide_filter_order' ); ?>
 		<select name="order" class="asp-filter-order">
 				<?php
 				$order_options = array(
-						'DESC' => 'Desc',
-						'ASC' => 'Asc',
+						'DESC' => __('Desc', 'advanced-sermons'),
+						'ASC' => __('Asc', 'advanced-sermons'),
 				);
 				foreach( $order_options as $value => $label ) {
 						 echo "<option ".selected( $_GET['order'], $value )." value='$value'>$label</option>";

@@ -2,18 +2,24 @@
 Contributors: wpcodeus
 Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.5.0
-Tested up to: 5.3
-Stable tag: 2.3
+Tested up to: 5.5
+Stable tag: 2.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a brand new beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
+<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a new beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
 
 Would you like to see the plugin in action before installing it? We have a <a href="https://advancedsermons.com/sermons/" target="_blank">Advanced Sermons demo website</a> showcasing all of it features!
 
 == Beautiful Modern Sermon Plugin for WordPress ==
 
 Your website represents your church online. It reflects the power of your community, the beauty of your buildings, the passion of your members, and the traditions of your church. A beautiful and functional website is not an additional expense, it is an investment to your church and community. Advanced Sermons is designed to bring beauty and functionality into one simple package.
+
+== Multiple Sermon Layouts ==
+
+Choose between two beautiful design options in which to display your sermons. A grid view and list view. Both are customizable with Advanced Sermons built-in design modules to ensure you match your churches branding perfectly.
+
+The new list view layout is perfect for churches who want to display sermons in a compact manner or for churches who don’t utilize a sermon image.
 
 == 80+ Built-in Design Modules ==
 
@@ -27,7 +33,7 @@ There are many hooks available to customize Advanced Sermons further. Everything
 
 Have a custom feature you’re interested in? Our developers are here to help when you need it.
 
-== Free Version Features + Solutions ==
+== Free Version Features ==
 
 <ul>
     <li><strong>Video & Audio Sermons</strong> - Your media can be uploaded via WordPress or from popular sites like Youtube, Vimeo, and SoundCloud.</li>
@@ -49,81 +55,25 @@ Have a custom feature you’re interested in? Our developers are here to help wh
 == Pro Version Features ==
 
 <ul>
-    <li><strong>Accent Color</strong> - Choose a personalized accent color to match your church's branding.</li>
-    <li><strong>Bible Passages</strong> - Add a bible passage reference to sermons that automatically links to Bible Gateway.</li>
+    <li><strong>Grid & List View</strong> - You now have two beautiful design options in which to display your sermons. A grid view and list view. Both are customizable with Advanced Sermons built in design modules.</li>
+    <li><strong>Bible Passages</strong> - You can add any number of passages to a sermon, with a variety of translations, and the option to automatically link to biblegateway.com.</li>
     <li><strong>Bible Version and Translation</strong> - Customize the bible passage version and translation.</li>
-    <li><strong>Archive Page Slug</strong> - Change the slug of the sermon archive page.</li>
-    <li><strong>Customize Sermon, Speakers, and Topics Label</strong> - Use the term Messages instead of Sermons? No problem! Customize the verbiage for your needs.</li>
-    <li><strong>Display Series Details</strong> - Display series image, title, and description above sermons on the single series page.</li>
-    <li><strong>Display Speaker Details</strong> - Display speaker image, position, social links, name, and description above sermons on the single speaker page.</li>
-    <li><strong>Search Results</strong> - Display sermons in the default WordPress search results.</li>
-    <li><strong>Powerful Sermon Shortcodes</strong> - Sermon Shortcodes - Display sermons anywhere on your website using our parameter shortcodes.</li>
-    <li><strong>Powerful Series Shortcodes</strong> - Series Shortcodes - Display series anywhere on your website using our parameter shortcodes.</li>
-    <li><strong>Powerful Speakers Shortcode</strong> - Speakers Shortcode - Display a beautiful grid view of all speakers anywhere on your website that links to their sermon.</li>
-    <li><strong>Powerful Widget Shortcodes</strong> - Widget Shortcodes - Display beautiful widgets to add throughout your churches website.</li>
-    <li><strong>Customize Filter Bar</strong> - Customize which filter options you would like to display on your website.</li>
-    <li><strong>Social Share Section</strong> - Add a social share section to the single sermon page.</li>
-    <li><strong>Related Sermons</strong> - Display related sermons on the single sermon page that are in the same series.</li>
-    <li><strong>Hide Meta Box Fields</strong> - Simplify the edit sermon page by hiding meta fields your church doesn't use.</li>
-    <li><strong>Duplicate Sermons</strong> - Duplicate sermons allows you to duplicate existing sermons to save you time and energy.</li>
-    <li><strong>Sermon Sidebar</strong> - Display a sidebar on the sermon single page.</li>
-    <li><strong>Always Default Image</strong> - Display the default image on the single sermons page instead of the sermon image.</li>
-    <li><strong>Thumbnail Sizing</strong> - Change the sermon and series thumbnail height.</li>
-    <li><strong>Pagination Customization</strong> - Change the number of sermons you would like to display before pagination is enabled.</li>
-    <li><strong>Excerpt Length</strong> - Customize the number of words to be displayed per sermon on the archive and shortcode list.</li>
+    <li><strong>Customize Labels</strong> - Use the term Messages instead of Sermons? No problem! Customize the verbiage for Sermons, Speakers, and Topics.</li>
+    <li><strong>Series & Speaker Details</strong> - Display series and speaker image, title, description, and links above sermons on the archive page.</li>
+    <li><strong>Search Sermons</strong> - Advanced Sermons integrates fully with WordPress’s native search features making it easy for visitors to find sermons.</li>
+    <li><strong>Customize Filter Bar</strong> - You have full control over the archive filter bar and can remove the elements you are not using to only show what you want.</li>
+    <li><strong>Social Share</strong> - Your visitors are only one click away from sharing their favorite sermons. Getting the word out has never been easier.</li>
+    <li><strong>Related Sermons</strong> - Display related sermons in a series on the bottom of the sermon single page.</li>
+    <li><strong>Sermon Sidebars</strong> - Display a beautiful sidebar on the sermon single page. Customize with any WordPress widget.</li>
+    <li><strong>Powerful Shortcodes</strong> - A full-featured shortcode system allowing you to show exactly what you need and where.</li>
+    <li><strong>Language Settings</strong> - Language settings allows you to customize Advanced Sermons default text to your prefence. Example: Scripture instead of Bible Passsage.</li>
 </ul>
 
-== Shortcodes - Pro Version ==
-
-Example Shortcode - `[asp-sermons order="DESC" post="3" speaker="john-smith"]`
-
-<strong>Parameter</strong>
-
-`[asp-sermons order="DESC"]`
-
-'DESC' - Ascending order from newest to oldest.
-'ASC' - Ascending order from oldest to newest.
-
-`[asp-sermons orderby="date"]`
-
-'date' - Order by date.
-'title' - Order by title.
-'rand' - Random Order.
-'modified' - Order by last modified date.
-
-`[asp-sermons post="3"]`
-
-'int' - Number of sermons to show. Use -1 to show all.
-
-`[asp-sermons series="the-journey"]`
-
-'series-slug' - Enter series slug to display only that series. Seperate with comma to display multiple series.
-I.e: the-journey,stronger
-
-
-`[asp-sermons speaker="john-smith"]`
-
-'speaker-slug' - Enter series slug to display only that series. Seperate with comma to display multiple series.
-I.e: john-smith,george-krenz
-
-
-`[asp-series]`
-
-Displays the latest series in a grid format.
-
-`[asp-speakers]`
-
-Display a beautiful grid view of all speakers.
-
-`[asp-widgets]`
-
-With multiple style options you can add sermon, series, and speaker widgets throughout your churches website.
-
+Learn more about all the features available with <a href="https://advancedsermons.com/" target="_blank">Advanced Sermons Pro</a>
 
 == Thank You ==
 
 Thank you for your support and we hope you enjoy Advanced Sermons. If you have any suggested features we would love to hear them! You can contact us <a href="https://wpcodeus.com/contact/" target="_blank">here</a>.
-
 
 == Installation ==
 
@@ -135,7 +85,6 @@ e.g.
 1. Activate the plugin through the 'Plugins' menu in WordPress
 1. Configure settings by going to Sermons > General Settings
 
-
 == Frequently Asked Questions ==
 
 = How do I get support? =
@@ -146,8 +95,16 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
-
 == Changelog ==
+
+= 2.4 =
+* Updated: Ready for WordPress 5.5
+* Updated: Topics are now clickable.
+* Fix: Archive title bug displaying the incorrect title when multiple topics are applied to a sermon.
+* New: Pro Feature - New sermon layout! Choose to display your sermons in a grid view or list view.
+* New: Pro Feature - Customize related sermons count.
+* New: Pro Feature - New language settings tab. Customize the default text for elements in Advanced Sermons.
+* New: Pro Feature - New copy to clipboard button for shortcodes.
 
 = 2.3 =
 * Fix: Modified the_post_thumbnail default size to increase compatibility with some WordPress themes that had a set post thumbnail size defined
