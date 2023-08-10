@@ -53,7 +53,7 @@ global $asp_active_tab;
                         <p>'modified' - Order by last modified date.</p>
                     </li>
                     <li><code>[asp-sermons post="3"]</code>
-                        <p>'int' - Number of sermons to show. Use -1 to show all.</p>
+                        <p>'int' - Number of sermons to show. Use -1 to show all. Default 4.</p>
                     </li>
                     <li><code>[asp-sermons series="the-journey"]</code>
                         <p>'series-slug' - Enter series slug to display only that series. Seperate with comma to display multiple series.<br>I.e: the-journey,stronger</p>
@@ -73,7 +73,19 @@ global $asp_active_tab;
 
                 <tr class="asp-pro-version">
                 <th><code id="year">[asp-series]</code></th>
-                <td style="padding-bottom: 20px;"><p>Displays the latest series in a grid format.</p>
+                <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
+                <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
+                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-series order="DESC" number="4"]</code></p>
+                <p style="font-size: 17px!important;"><strong>Parameters</strong></p>
+                <ul>
+                    <li><code style="margin-top: 0px!important;">[asp-series order="DESC"]</code>
+                        <p>'DESC' - Ascending order from newest to oldest.</p>
+                        <p>'ASC' - Ascending order from oldest to newest.</p>
+                    </li>
+                    <li><code>[asp-series number="4"]</code>
+                        <p>'int' - Number of series to show. Use 0 or "" to show all. Default 4.</p>
+                    </li>
+                </ul>
                 </td>
                 </tr>
 
@@ -85,7 +97,19 @@ global $asp_active_tab;
 
                 <tr class="asp-pro-version">
                 <th><code id="year">[asp-speakers]</code></th>
-                <td style="padding-bottom: 20px;"><p>Display a beautiful grid view of all speakers.</p>
+                <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
+                <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
+                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-speakers order="DESC" number="4"]</code></p>
+                <p style="font-size: 17px!important;"><strong>Parameters</strong></p>
+                <ul>
+                    <li><code style="margin-top: 0px!important;">[asp-speakers order="DESC"]</code>
+                        <p>'DESC' - Ascending order from newest to oldest.</p>
+                        <p>'ASC' - Ascending order from oldest to newest.</p>
+                    </li>
+                    <li><code>[asp-speakers number="4"]</code>
+                        <p>'int' - Number of series to show. Use 0 or "" to show all. Default 0.</p>
+                    </li>
+                </ul>
                 </td>
                 </tr>
 

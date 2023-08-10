@@ -182,7 +182,7 @@ if (!empty($_GET['sermon_series'])) {
 
                 <li class='sermon-archive-single'>
 
-                    <a class="semon-thumbnail-link" itemprop="url" href="<?php the_permalink(); ?>" target="_self" title=""><div class='sermon-thumbnail'><?php the_post_thumbnail(); ?></div></a>
+                    <a class="semon-thumbnail-link" itemprop="url" href="<?php the_permalink(); ?>" target="_self" title=""><div class='sermon-thumbnail'><?php the_post_thumbnail('large'); ?></div></a>
                     <div class='sermon-media'>
                         <div class='preached-date'><p><?php if(!empty($asp_date_format)) { echo the_time($asp_date_format);  } else { echo the_time('j F Y'); } ?></p></div>
                         <?php if (isset($sermon_series[0])) { ?><div class='sermon-series'><p><?php _e( 'Series', 'advanced-sermons' ) ?>: <a href='<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_series=<?php echo $sermon_series_slug[0]?>'><?php print_r($sermon_series[0]); ?></a></p></div><?php } ?>

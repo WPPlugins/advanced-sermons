@@ -3,7 +3,7 @@ Contributors: wpcodeus
 Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.5.0
 Tested up to: 5.3
-Stable tag: 2.2
+Stable tag: 2.3
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -148,6 +148,10 @@ Not yet as a network activated plugin, however you can install it individually o
 
 
 == Changelog ==
+
+= 2.3 =
+* Fix: Modified the_post_thumbnail default size to increase compatibility with some WordPress themes that had a set post thumbnail size defined
+* Updated: CSS stylesheets to remove unwanted text padding and margin spacing that is automatically applied by some WordPress themes
 
 = 2.2 =
 * Updated: Font Awesome to 4.7

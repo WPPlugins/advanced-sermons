@@ -5,7 +5,7 @@ Plugin Name: Advanced Sermons
 Plugin URI: https://advancedsermons.com/
 Description: The most advanced sermon plugin for church website. Add audio and video sermons, manager speakers, series, and more.
 Author: WP Codeus
-Version: 2.2
+Version: 2.3
 Author URI: https://wpcodeus.com/
 License: GPL2
 Text Domain: advanced-sermons
@@ -40,15 +40,16 @@ $asp_plugin_version = $asp_plugin_data['Version'];
 global $asp_plugin_version;
 
 
-// Adds settings link to plugin list
+// Display additional links on UCD plugin action links
 
 function asp_plugin_add_settings_link( $links ) {
-    $settings_link = '<a href="edit.php?post_type=sermons&page=asp-settings">' . __( 'Settings', 'advanced-sermons' ) . '</a>';
-    array_push( $links, $settings_link );
-  	return $links;
+	$links = array_merge( array(
+		'<a href="' . esc_url( admin_url( 'edit.php?post_type=sermons&page=asp-settings' ) ) . '">' . __( 'Settings', 'advanced-sermons' ) . '</a>',
+    '<a href="https://advancedsermons.com/installation/" target="_blank" >' . __( 'Documentation', 'advanced-sermons' ) . '</a>'
+	), $links );
+	return $links;
 }
-$plugin = plugin_basename( __FILE__ );
-add_filter( "plugin_action_links_$plugin", 'asp_plugin_add_settings_link' );
+add_action( 'plugin_action_links_' . plugin_basename( __FILE__ ), 'asp_plugin_add_settings_link' );
 
 
 // Flush permalinks when plugin is activated

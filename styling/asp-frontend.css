@@ -114,7 +114,7 @@
   	display: inline-block;
   	border-right: 1px solid #e9e5de;
   	padding-right: 25px;
-  	padding-left: 25px;
+  	margin-right: 25px;
 }
 .sermon-wrapper .sermon-info .sermon-header-details div:last-of-type {
   	border-right: none!important;
@@ -363,9 +363,9 @@
   	width: 100%;
 }
 .sermon-archive-single .sermon-media {
-  	padding: 10px 0px;
-  	border-bottom: 1px solid #e9e5de;
-  	margin-bottom: 20px;
+    padding: 10px 0px;
+    border-bottom: 1px solid #e9e5de;
+    margin-bottom: 18px;
 }
 .asp-archive-container .sermon-speaker p, .asp-archive-container .sermon-topic p, .asp-archive-container .service-type p {
   	font-style:italic;
@@ -394,6 +394,23 @@
   	margin-top: 11px;
   	padding-top: 20px;
   	border-top: 1px solid #e9e5de;
+}
+.asp-archive-container .sermon-master-content p, .sermon-archive-single .sermon-media p {
+  	margin-top: 0px!important;
+  	margin-bottom: 0px!important;
+  	padding-top: 0px!important;
+  	padding-bottom: 0px!important;
+}
+.sermon-archive-details p {
+  	margin-top: 0px!important;
+  	margin-bottom: 0px!important;
+  	padding-top: 0px!important;
+  	padding-bottom: 5px!important;
+}
+.sermon-archive-single .sermon-title h2 {
+   	margin-top: 0px!important;
+  	padding-top: 0px!important;
+  	padding-bottom: 0px!important;
 }
 .asp-archive-container .sermon-master-content .button {
   	display: none;
