@@ -107,6 +107,14 @@ global $asp_active_tab;
 										</td>
 										</tr>
 
+										<tr>
+										<th><?php _e( 'Auto Pluralization', 'advanced-sermons' ); ?><p>Disable pluralization for Sermon, Topic, and Speaker labels.</p></th>
+										<td>
+										<label class="asp-switch"><input type="checkbox" name="asp_general_disable_plural" value="asp_general_disable_plural"<?php checked( 'asp_general_disable_plural', get_option( 'asp_general_disable_plural' ) ); ?> /><span class="asp-slider round"></span></label>Disable
+										<p>Toggle this option on if you're using a foreign language that does not use plural markings. Default unchecked.</p>
+										</td>
+										</tr>
+
 								<tr class="asp-title-holder">
 								<td>
 								<h2 class="asp-inner-title"><?php _e( 'Features', 'advanced-sermons' ); ?></h2>
@@ -118,7 +126,7 @@ global $asp_active_tab;
 										<td>
 										<label class="asp-switch"><input type="checkbox" name="asp_general_toolbar_menu" value="asp_general_toolbar_menu"<?php checked( 'asp_general_toolbar_menu', get_option( 'asp_general_toolbar_menu' ) ); ?> /><span class="asp-slider round"></span></label>Remove
 										<p>
-										Remove 'Manage Sermons' quick links from the WordPress top toolbar. Default Enabled.
+										Remove 'Manage Sermons' quick links from the WordPress top toolbar. Default unchecked.
 										</p>
 										</td>
 										</tr>

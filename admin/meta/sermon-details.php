@@ -17,7 +17,7 @@ add_action('admin_print_styles', 'asp_admin_styles');
 function asp_sermon_metaboxs() {
     // Customize label options
     $sermon_label = get_option( 'asp_general_sermon_label' );
-    if (!empty($sermon_label)) {
+    if ( !empty( $sermon_label ) ) {
         $sermon_label = $sermon_label;
         $sermon_label_slug = strtolower("$sermon_label");
     } else {
@@ -53,7 +53,7 @@ function asp_sermon_details_metabox_fields() {
 
     // Customize label options
     $sermon_label = get_option( 'asp_general_sermon_label' );
-    if (!empty($sermon_label)) {
+    if ( !empty( $sermon_label ) ) {
         $sermon_label = $sermon_label;
         $sermon_label_slug = strtolower("$sermon_label");
     } else {
@@ -67,14 +67,14 @@ function asp_sermon_details_metabox_fields() {
           <tbody>
 
             <tr>
-            <p class="asp-sermon-date-alert"><?php _e( "Reminder: You can change the $sermon_label_slug date by editing the published date", "advanced-sermons" ) ?></p>
+                <p class="asp-sermon-date-alert"><?php _e( "Reminder: You can change the $sermon_label_slug date by editing the published date", "advanced-sermons" ) ?></p>
             </tr>
 
             <?php do_action( 'asp_hook_sermon_details_metabox_top' ); ?>
 
             <!-- Bible Passage Meta Field -->
 
-            <?php if (empty($asp_hide_passage_meta)) { ?>
+            <?php if ( empty( $asp_hide_passage_meta ) ) { ?>
                 <tr class="asp-pro-version asp-meta-box">
                 <th><?php _e( 'Bible Passage', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_bible_passage" id="sermon_bible_passage" value="<?php echo $sermon_bible_passage; ?>" />
@@ -87,7 +87,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- YouTube Meta Field -->
 
-            <?php if (empty($asp_hide_youtube_meta)) { ?>
+            <?php if ( empty( $asp_hide_youtube_meta ) ) { ?>
                 <tr>
                 <th><?php _e( 'YouTube Video', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_youtube" id="sermon_youtube" value="<?php echo $sermonyoutube; ?>" />
@@ -100,7 +100,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- Vimeo Meta Field -->
 
-            <?php if (empty($asp_hide_vimeo_meta)) { ?>
+            <?php if ( empty( $asp_hide_vimeo_meta ) ) { ?>
                 <tr>
                 <th><?php _e( 'Vimeo Video', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_vimeo" id="sermon_vimeo" value="<?php echo $sermonvimeo; ?>" />
@@ -113,7 +113,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- Facebook Meta Field -->
 
-            <?php if (empty($asp_hide_facebook_meta)) { ?>
+            <?php if ( empty( $asp_hide_facebook_meta ) ) { ?>
                 <tr class="asp-pro-version asp-meta-box">
                 <th><?php _e( 'Facebook Video', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_facebook" id="sermon_facebook" value="<?php echo $sermonfacebook; ?>" />
@@ -126,7 +126,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- Audio Meta Field -->
 
-            <?php if (empty($asp_hide_audio_meta)) { ?>
+            <?php if ( empty( $asp_hide_audio_meta ) ) { ?>
                 <tr>
                 <th><?php _e( 'Audio File', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_mp4" id="sermon_mp4" value="<?php echo $sermonmp4; ?>" />
@@ -140,7 +140,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- SoundCloud Meta Field -->
 
-            <?php if (empty($asp_hide_soundcloud_meta)) { ?>
+            <?php if ( empty( $asp_hide_soundcloud_meta ) ) { ?>
                 <tr>
                 <th><?php _e( 'SoundCloud', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_soundcloud" id="sermon_soundcloud" value="<?php echo $soundcloud; ?>" />
@@ -155,7 +155,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- Sermon Notes Meta Field -->
 
-            <?php if (empty($asp_hide_pdf_meta)) { ?>
+            <?php if ( empty( $asp_hide_pdf_meta ) ) { ?>
                 <tr>
                 <th><?php _e( "$sermon_label Notes", "advanced-sermons" ) ?></th>
                 <td><input type="text" name="sermon_pdf" id="sermon_pdf" value="<?php echo $sermonpdf; ?>" />
@@ -169,7 +169,7 @@ function asp_sermon_details_metabox_fields() {
 
             <!-- Bulletin Meta Field -->
 
-            <?php if (empty($asp_hide_bulletin_meta)) { ?>
+            <?php if ( empty( $asp_hide_bulletin_meta ) ) { ?>
                 <tr class="asp-pro-version asp-meta-box">
                 <th><?php _e( "Bulletin", "advanced-sermons" ) ?></th>
                 <td><input type="text" name="sermon_bulletin" id="sermon_bulletin" value="<?php echo $sermon_bulletin; ?>" />
@@ -187,7 +187,6 @@ function asp_sermon_details_metabox_fields() {
         <!-- Meta Box JS -->
 
         <script type = "text/javascript">
-
                 // Uploading Sermon MP4
                 var file_frame;
             jQuery('#sermon_mp4_button').on('click', function(audio) {
@@ -216,7 +215,6 @@ function asp_sermon_details_metabox_fields() {
                 // Finally, open the modal
                 file_frame.open();
             });
-
             // Uploading Sermon Notes
             var file_frame;
         jQuery('#sermon_pdf_button').on('click', function(pdf) {
@@ -245,7 +243,6 @@ function asp_sermon_details_metabox_fields() {
             // Finally, open the modal
             file_frame.open();
             });
-
             // Uploading Bulletin
             var file_frame;
             jQuery('#sermon_bulletin_button').on('click', function(pdf) {
@@ -282,9 +279,8 @@ function asp_sermon_details_metabox_fields() {
 
 /* Do something with the sermon data entered */
 add_action('save_post', 'asp_save_sermon_details');
-
 function asp_save_sermon_details($post_id) {
-    if(defined("DOING_AJAX") AND DOING_AJAX)
+    if ( defined("DOING_AJAX") AND DOING_AJAX )
         return;
         if(!current_user_can('edit_post', $post_id ))
         return;
@@ -301,6 +297,5 @@ function asp_save_sermon_details($post_id) {
         update_post_meta ($post_id, 'asp_sermon_pdf', wp_kses( $_POST['sermon_pdf'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_bible_passage', wp_kses( $_POST['sermon_bible_passage'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_bulletin', wp_kses( $_POST['sermon_bulletin'], $allowed_html));
-
         do_action( 'asp_hook_sermon_details_metabox_save' );
 }

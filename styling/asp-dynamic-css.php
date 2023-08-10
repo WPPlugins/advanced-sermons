@@ -138,6 +138,12 @@ function asp_dynamic_css() { ?>
         <?php if (!empty($asp_heading_h1_height)) { ?> line-height: <?php echo get_option('asp_design_heading_h1_height') ?>px!important; <?php } ?>
         <?php if (!empty($asp_heading_h1_weight)) { ?> font-weight: <?php echo get_option('asp_design_heading_h1_weight') ?>!important; <?php } ?>
     }
+    @media (max-width: 780px) {
+        .sermon-wrapper .sermon-title-holder .sermon-title h1 {
+            font-size: 1.5em !important;
+            line-height: 1.5em !important;
+        }
+    }
     <?php $asp_design_body_color = get_option('asp_design_body_color'); ?>
     .sermon-wrapper {
         <?php if (!empty($asp_design_body_color)) { ?> background-color: <?php echo get_option('asp_design_body_color') ?>!important; <?php } ?>
@@ -174,7 +180,7 @@ function asp_dynamic_css() { ?>
     $asp_design_archive_details_height = get_option('asp_design_archive_details_height');
     $asp_design_archive_details_weight = get_option('asp_design_archive_details_weight');
     ?>
-    .asp-archive-container .sermon-speaker p, .asp-archive-container .sermon-topic p, .asp-archive-container .service-type p, .asp-archive-container .preached-date p, .asp-archive-container .sermon-series p, .asp-series-container .sermon-speaker p, .asp-series-container .sermon-topic p, .asp-series-container .service-type p, .asp-series-container .preached-date p, .asp-series-container .sermon-series p, .asp-related-sermons-holder .sermon-related-single .sermon-series p, .asp-related-sermons-holder .sermon-related-single .sermon-series, .asp-related-sermons-holder .sermon-related-single .preached-date p,
+    .asp-archive-container .sermon-speaker p, .asp-archive-container .sermon-topic p, .asp-archive-container .sermon-book p, .asp-archive-container .service-type p, .asp-archive-container .preached-date p, .asp-archive-container .sermon-series p, .asp-series-container .sermon-speaker p, .asp-series-container .sermon-topic p, .asp-series-container .sermon-book p, .asp-series-container .service-type p, .asp-series-container .preached-date p, .asp-series-container .sermon-series p, .asp-related-sermons-holder .sermon-related-single .sermon-series p, .asp-related-sermons-holder .sermon-related-single .sermon-series, .asp-related-sermons-holder .sermon-related-single .preached-date p,
     .asp-sermon-archive-single-list .asp-sermon-archive-top-list .asp-sermon-date-list p,
     .asp-sermon-archive-single-list .asp-sermon-speaker-list p,
     .asp-sermon-archive-single-list .asp-sermon-archive-bottom-list .asp-sermon-topic-list p,
@@ -184,9 +190,10 @@ function asp_dynamic_css() { ?>
         <?php if (!empty($asp_design_archive_details_height)) { ?> line-height: <?php echo get_option('asp_design_archive_details_height') ?>px!important; <?php } ?>
         <?php if (!empty($asp_design_archive_details_weight)) { ?> font-weight: <?php echo get_option('asp_design_archive_details_weight') ?>!important; <?php } ?>
     }
-    .asp-archive-container .sermon-speaker a, .asp-archive-container .sermon-topic a, .asp-archive-container .service-type a, .asp-archive-container .preached-date a, .asp-archive-container .sermon-series a, .asp-series-container .sermon-speaker a, .asp-series-container .sermon-topic a, .asp-series-container .service-type a, .asp-series-container .preached-date a, .asp-series-container .sermon-series a, .asp-related-sermons-holder .sermon-related-single .sermon-series a, .asp-related-sermons-holder .sermon-related-single .preached-date a, .sermon-archive-holder .sermon-archive-single .sermon-master-content a,
+    .asp-archive-container .sermon-speaker a, .asp-archive-container .sermon-topic a, .asp-archive-container .sermon-book a, .asp-archive-container .service-type a, .asp-archive-container .preached-date a, .asp-archive-container .sermon-series a, .asp-series-container .sermon-speaker a, .asp-series-container .sermon-topic a, .asp-series-container .sermon-book a, .asp-series-container .service-type a, .asp-series-container .preached-date a, .asp-series-container .sermon-series a, .asp-related-sermons-holder .sermon-related-single .sermon-series a, .asp-related-sermons-holder .sermon-related-single .preached-date a, .sermon-archive-holder .sermon-archive-single .sermon-master-content a,
     .asp-sermon-archive-single-list .asp-sermon-speaker-list a,
     .asp-sermon-archive-single-list .asp-sermon-archive-bottom-list .asp-sermon-topic-list a,
+    .asp-sermon-archive-single-list .asp-sermon-archive-bottom-list .asp-sermon-book-list a,
     .asp-sermon-archive-single-list .asp-sermon-archive-top-list .asp-sermon-series-list a {
         <?php if (!empty($asp_design_archive_details_link_color)) { ?> color: <?php echo get_option('asp_design_archive_details_link_color') ?>!important; <?php } ?>
     }
@@ -230,13 +237,14 @@ function asp_dynamic_css() { ?>
     $asp_design_sermon_details_height = get_option('asp_design_sermon_details_height');
     $asp_design_sermon_details_weight = get_option('asp_design_sermon_details_weight');
     ?>
-    .sermon-wrapper .sermon-info .preached-date, .sermon-wrapper .sermon-info .sermon-series, .sermon-wrapper .sermon-info .sermon-topic, .sermon-wrapper .sermon-info .service-type {
+    .sermon-wrapper .sermon-info .preached-date, .sermon-wrapper .sermon-info .sermon-series, .sermon-wrapper .sermon-info .sermon-topic, .sermon-wrapper .sermon-info .sermon-book, .sermon-wrapper .sermon-info .service-type {
         <?php if (!empty($asp_design_sermon_details_text_color)) { ?> color: <?php echo get_option('asp_design_sermon_details_text_color') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_sermon_details_size)) { ?> font-size: <?php echo get_option('asp_design_sermon_details_size') ?>px!important; <?php } ?>
         <?php if (!empty($asp_design_sermon_details_height)) { ?> line-height: <?php echo get_option('asp_design_sermon_details_height') ?>px!important; <?php } ?>
         <?php if (!empty($asp_design_sermon_details_weight)) { ?> font-weight: <?php echo get_option('asp_design_sermon_details_weight') ?>!important; <?php } ?>
     }
-    .sermon-wrapper .sermon-info .preached-date a , .sermon-wrapper .sermon-info .sermon-series a ,.sermon-wrapper .sermon-info .sermon-topic a , .sermon-wrapper .sermon-info .service-type a, .single-sermons .asp-sermon-archive-button  {
+    .sermon-wrapper .sermon-info .preached-date a, .sermon-wrapper .sermon-info .sermon-series a, .sermon-wrapper .sermon-info .sermon-topic a, .sermon-wrapper .sermon-info .sermon-book a, .sermon-wrapper .sermon-info .service-type a, .single-sermons .asp-sermon-archive-button, .asp-sermon-navigation .asp-previous-title,
+    .asp-sermon-navigation .asp-next-title, .asp-sermon-navigation .asp-next-sermon-arrow, .asp-sermon-navigation .asp-prev-sermon-arrow, .sermon-wrapper .asp-social-share-holder a, .asp-related-sermons-holder .sermon-related-single .sermon-series a, .single-sermons .asp-bible-passage-holder a  {
         <?php if (!empty($asp_design_sermon_details_link_color)) { ?> color: <?php echo get_option('asp_design_sermon_details_link_color') ?>!important; <?php } ?>
     }
 
@@ -325,7 +333,7 @@ function asp_dynamic_css() { ?>
     $asp_design_pagination_border_width = get_option('asp_design_pagination_border_width');
     $asp_design_pagination_border_radius = get_option('asp_design_pagination_border_radius');
     ?>
-    .asp-sermon-pagination .prev a, .asp-sermon-pagination .next a {
+    .asp-sermon-pagination a {
         <?php if (!empty($asp_design_pagination_text_color)) { ?> color: <?php echo get_option('asp_design_pagination_text_color') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_pagination_text_size)) { ?> font-size: <?php echo get_option('asp_design_pagination_text_size') ?>px!important; <?php } ?>
         <?php if (!empty($asp_design_pagination_text_height)) { ?> line-height: <?php echo get_option('asp_design_pagination_text_height') ?>px!important; <?php } ?>
@@ -338,7 +346,7 @@ function asp_dynamic_css() { ?>
         <?php if (!empty($asp_design_pagination_border_width)) { ?> border-width: <?php echo get_option('asp_design_pagination_border_width') ?>px!important; <?php } ?>
         <?php if (!empty($asp_design_pagination_border_radius)) { ?> border-radius: <?php echo get_option('asp_design_pagination_border_radius') ?>px!important; <?php } ?>
     }
-    .asp-sermon-pagination .prev a:hover, .asp-sermon-pagination .next a:hover {
+    .asp-sermon-pagination a:hover {
         <?php if (!empty($asp_design_pagination_text_color_hover)) { ?> color: <?php echo get_option('asp_design_pagination_text_color_hover') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_pagination_background_hover)) { ?> background-color: <?php echo get_option('asp_design_pagination_background_hover') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_pagination_border_hover)) { ?> border-color: <?php echo get_option('asp_design_pagination_border_hover') ?>!important; <?php } ?>

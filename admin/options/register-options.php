@@ -4,20 +4,17 @@
 add_action( 'admin_init', 'asp_register_options' );
 function asp_register_options() {
 
-
 // Register General Settings Fields
-
 register_setting( 'asp-general-settings', 'asp_general_sermon_layout' );
 register_setting( 'asp-general-settings', 'asp_general_date_format' );
 register_setting( 'asp-general-settings', 'asp_general_sermon_label' );
 register_setting( 'asp-general-settings', 'asp_general_speaker_label' );
+register_setting( 'asp-general-settings', 'asp_general_disable_plural' );
 register_setting( 'asp-general-settings', 'asp_general_topic_label' );
 register_setting( 'asp-general-settings', 'asp_general_toolbar_menu' );
 register_setting( 'asp-general-settings', 'asp_general_disable_view_count' );
 
-
 // Register Design Settings Fields
-
 register_setting( 'asp-design-settings', 'asp_design_body_color' );
 register_setting( 'asp-design-settings', 'asp_design_element_background' );
 register_setting( 'asp-design-settings', 'asp_design_heading_h1_color' );
@@ -89,25 +86,29 @@ register_setting( 'asp-design-settings', 'asp_design_sermon_details_size' );
 register_setting( 'asp-design-settings', 'asp_design_sermon_details_height' );
 register_setting( 'asp-design-settings', 'asp_design_sermon_details_weight' );
 
-
 // Register Single Sermon Settings Fields
-
 register_setting( 'asp-single-sermon-settings', 'asp_single_sermon_content_width' );
 register_setting( 'asp-single-sermon-settings', 'asp_single_sermon_all_sermons_button' );
+register_setting( 'asp-single-sermon-settings', 'asp_single_sermon_archive_button_url' );
 register_setting( 'asp-single-sermon-settings', 'asp_single_sermon_disable_comments' );
 
-
 // Register Archive Settings Fields
-
 register_setting( 'asp-archive-settings', 'asp_archive_read_more' );
 register_setting( 'asp-archive-settings', 'asp_archive_excerpt_length' );
 register_setting( 'asp-archive-settings', 'asp_archive_hide_filtering' );
 register_setting( 'asp-archive-settings', 'asp_archive_hide_criteria_box' );
-
+register_setting( 'asp-archive-settings', 'asp_archive_series_dropdown_orderby' );
+register_setting( 'asp-archive-settings', 'asp_archive_series_dropdown_order' );
+register_setting( 'asp-archive-settings', 'asp_archive_speaker_dropdown_orderby' );
+register_setting( 'asp-archive-settings', 'asp_archive_speaker_dropdown_order' );
+register_setting( 'asp-archive-settings', 'asp_archive_topic_dropdown_orderby' );
+register_setting( 'asp-archive-settings', 'asp_archive_topic_dropdown_order' );
+register_setting( 'asp-archive-settings', 'asp_archive_book_dropdown_orderby' );
+register_setting( 'asp-archive-settings', 'asp_archive_book_dropdown_order' );
 
 // Register Misc Settings Fields
-
 register_setting( 'asp-misc-settings', 'asp_misc_font_awesome' );
 register_setting( 'asp-misc-settings', 'asp_misc_facebook_assets' );
+register_setting( 'asp-misc-settings', 'asp_misc_media_player_style_kit' );
 
 }

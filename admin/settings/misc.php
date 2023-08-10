@@ -51,6 +51,14 @@ global $asp_active_tab;
                     </td>
                     </tr>
 
+                    <tr>
+                    <th><?php _e( 'Media Player Theme', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_media_player_style_kit" value="asp_misc_media_player_style_kit"<?php checked( 'asp_misc_media_player_style_kit', get_option( 'asp_misc_media_player_style_kit' ) ); ?> /><span class="asp-slider round"></span></label>Disable
+                    <p>If you're having issues with your theme and the Advanced Sermons media player style kit, you can enable this to prevent the assests from being loaded. Default unchecked.</p>
+                    </td>
+                    </tr>
+
                 <tr class="asp-title-holder">
                 <td>
                 <h2 class="asp-inner-title"><?php _e( 'Hide Meta Fields', 'advanced-sermons' ); ?></h2>

@@ -62,8 +62,8 @@ setSermonsViews(get_the_ID());
 
 								<?php do_action( 'asp_hook_filter_bar_fields' ); ?>
 
-								<input type='submit' name='asp_filter_submit' value='<?php if (empty($asp_language_filter_button)) { _e( 'Filter', 'advanced-sermons' ); } else { echo $asp_language_filter_button; } ?>'>
-								<?php if ( !empty( $_GET['sermon_speaker'] ) || !empty( $_GET['sermon_topics'] ) || !empty( $_GET['sermon_series'] ) ) { ?><a class="asp-clear-filter-criteria" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>" target="_self">Clear</a><?php } ?>
+								<input type='submit' name='asp_filter_submit' value='<?php if (empty($asp_language_filter_button)) { _e( 'Filter', 'advanced-sermons' ); } else { _e( "$asp_language_filter_button", "advanced-sermons" ); } ?>'>
+								<?php if ( !empty( $_GET['sermon_speaker'] ) || !empty( $_GET['sermon_topics'] ) || !empty( $_GET['sermon_series'] ) || !empty( $_GET['sermon_book'] ) ) { ?><a class="asp-clear-filter-criteria" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>" target="_self"><?php _e( 'Clear', 'advanced-sermons' ); ?></a><?php } ?>
 								</form>
 
 							 	<?php } ?>
@@ -77,9 +77,9 @@ setSermonsViews(get_the_ID());
 
             <div class="sermon-filter-error">
 		            <?php if (have_posts()) {
-		                // Do nothing
+		                // Display filtered sermons
 		            } else {
-		              	echo '<p>No results for your criteria. Please select a different filter combination.</p>';
+		              	?><p><?php _e( "No results for your criteria. Please select a different filter combination.", "advanced-sermons" ); ?></p><?php
 		            } ?>
             </div>
 
@@ -121,10 +121,7 @@ setSermonsViews(get_the_ID());
 
 						<!-- Archive Pagination -->
 
-						<div class="asp-sermon-pagination">
-								<div class="prev"><?php echo get_previous_posts_link( 'Previous', $articles->max_num_pages ); ?></div>
-								<div class="next"><?php echo get_next_posts_link( 'Next', $articles->max_num_pages ); ?></div>
-						</div>
+					  <?php asp_numeric_sermon_archive_nav(); ?>
 
 						<?php do_action( 'asp_hook_archive_bottom_container' ); ?>
 

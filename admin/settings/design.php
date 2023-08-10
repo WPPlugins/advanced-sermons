@@ -134,6 +134,15 @@ global $asp_active_tab;
                 			</td>
                 			</tr>
 
+                      <tr class="asp-pro-version">
+                      <th><?php _e( 'Always Default Image', 'advanced-sermons' ); ?>
+                      <p>Show default background image instead of sermon images</p></th>
+                      <td>
+                      <label class="asp-switch"><input type="checkbox" name="asp_design_hide_featured_image" value="asp_design_hide_featured_image"<?php checked( 'asp_design_hide_featured_image', get_option( 'asp_design_hide_featured_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                      <p>Enable to display the default title background image on the single sermon page instead of the sermon image. Default unchecked.</p>
+                      </td>
+                      </tr>
+
                       <tr>
                 			<th><?php _e( 'Disable Background Image', 'advanced-sermons' ); ?><p>
                       Display accent color instead of title background image
@@ -143,15 +152,6 @@ global $asp_active_tab;
                       <p>Enable to disable the title background image and display the accent color instead. Default unchecked.</p>
                 			</td>
                 			</tr>
-
-                      <tr class="asp-pro-version">
-                      <th><?php _e( 'Always Default Image', 'advanced-sermons' ); ?>
-                      <p>Show default background image instead of sermon images</p></th>
-                      <td>
-                      <label class="asp-switch"><input type="checkbox" name="asp_design_hide_featured_image" value="asp_design_hide_featured_image"<?php checked( 'asp_design_hide_featured_image', get_option( 'asp_design_hide_featured_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
-                      <p>Enable to display the default title background image on the single sermon page instead of the sermon image. Default unchecked.</p>
-                      </td>
-                      </tr>
 
                   <tr class="asp-title-holder">
                   <td>

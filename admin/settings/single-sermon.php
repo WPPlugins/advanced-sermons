@@ -62,6 +62,13 @@ global $asp_active_tab;
                   </td>
                   </tr>
 
+                  <tr>
+                  <th><?php _e( 'Archive Button URL', 'advanced-sermons' ); ?></th>
+                  <td><input type="text" placeholder="custom-slug" name="asp_single_sermon_archive_button_url" value="<?php echo esc_attr( get_option('asp_single_sermon_archive_button_url') ); ?>" size="50" />
+                  <p>Change the URL of the 'All Sermons' button for the single sermons page. Example: "browse-sermons". Default archive slug.</b></p>
+                  </td>
+                  </tr>
+
                   <tr class="asp-pro-version">
                   <th><?php _e( 'Bible Passage Link', 'advanced-sermons' ); ?></th>
                   <td>
@@ -86,6 +93,22 @@ global $asp_active_tab;
                   </td>
                   </tr>
 
+                  <tr class="asp-pro-version">
+                  <th><?php _e( 'Social Share', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_social_share" value="asp_single_sermon_disable_social_share"<?php checked( 'asp_single_sermon_disable_social_share', get_option( 'asp_single_sermon_disable_social_share' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                  <p>Enable Social Share section from sermon single page. Default unchecked.</p>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-pro-version">
+                  <th><?php _e( 'Navigation', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_enable_navigation" value="asp_single_sermon_enable_navigation"<?php checked( 'asp_single_sermon_enable_navigation', get_option( 'asp_single_sermon_enable_navigation' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                  <p>Enable to add a navigation section with "previous" and "next" buttons, which users can use to navigate through sermons. Default unchecked.</p>
+                  </td>
+                  </tr>
+
                   <tr>
                   <th><?php _e( 'Comments', 'advanced-sermons' ); ?></th>
                   <td>
@@ -93,14 +116,6 @@ global $asp_active_tab;
                   <p>
                   Enable comments on the single sermons page.
                   </p>
-                  </td>
-                  </tr>
-
-                  <tr class="asp-pro-version">
-                  <th><?php _e( 'Social Share', 'advanced-sermons' ); ?></th>
-                  <td>
-                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_social_share" value="asp_single_sermon_disable_social_share"<?php checked( 'asp_single_sermon_disable_social_share', get_option( 'asp_single_sermon_disable_social_share' ) ); ?> /><span class="asp-slider round"></span></label>Enable
-                  <p>Enable Social Share section from sermon single page. Default unchecked.</p>
                   </td>
                   </tr>
 

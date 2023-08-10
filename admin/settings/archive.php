@@ -119,8 +119,80 @@ global $asp_active_tab;
                     </tr>
 
                     <tr>
+                    <th><?php _e( 'Dropdown Orderby', 'advanced-sermons' ); ?>
+                    <p>Orderby preference for Series, Speaker, Topic, and Book filter dropdowns.</p>
+                    </th>
+                    <td>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Series</p>
+                      <select name="asp_archive_series_dropdown_orderby">
+                          <option value="name" <?php selected(get_option('asp_archive_series_dropdown_orderby'), "name"); ?>>Title</option>
+                          <option value="term_id" <?php selected(get_option('asp_archive_series_dropdown_orderby'), "term_id"); ?>>Term ID</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Speaker</p>
+                      <select name="asp_archive_speaker_dropdown_orderby">
+                          <option value="name" <?php selected(get_option('asp_archive_speaker_dropdown_orderby'), "name"); ?>>Title</option>
+                          <option value="term_id" <?php selected(get_option('asp_archive_speaker_dropdown_orderby'), "term_id"); ?>>Term ID</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Topic</p>
+                      <select name="asp_archive_topic_dropdown_orderby">
+                          <option value="name" <?php selected(get_option('asp_archive_topic_dropdown_orderby'), "name"); ?>>Title</option>
+                          <option value="term_id" <?php selected(get_option('asp_archive_topic_dropdown_orderby'), "term_id"); ?>>Term ID</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Book</p>
+                      <select name="asp_archive_book_dropdown_orderby">
+                          <option value="name" <?php selected(get_option('asp_archive_book_dropdown_orderby'), "name"); ?>>Title</option>
+                          <option value="term_id" <?php selected(get_option('asp_archive_book_dropdown_orderby'), "term_id"); ?>>Term ID</option>
+                      </select>
+                    </div>
+                    </td>
+                    </tr>
+
+                    <tr>
+                    <th><?php _e( 'Dropdown Order', 'advanced-sermons' ); ?>
+                    <p>Order preference for Series, Speaker, Topic, and Book filter dropdowns.</p>
+                    </th>
+                    <td>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Series</p>
+                      <select name="asp_archive_series_dropdown_order">
+                          <option value="ASC" <?php selected(get_option('asp_archive_series_dropdown_order'), "ASC"); ?>>Ascend</option>
+                          <option value="DESC" <?php selected(get_option('asp_archive_series_dropdown_order'), "DESC"); ?>>Descend</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Speaker</p>
+                      <select name="asp_archive_speaker_dropdown_order">
+                          <option value="ASC" <?php selected(get_option('asp_archive_speaker_dropdown_order'), "ASC"); ?>>Ascend</option>
+                          <option value="DESC" <?php selected(get_option('asp_archive_speaker_dropdown_order'), "DESC"); ?>>Descend</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Topic</p>
+                      <select name="asp_archive_topic_dropdown_order">
+                          <option value="ASC" <?php selected(get_option('asp_archive_topic_dropdown_order'), "ASC"); ?>>Ascend</option>
+                          <option value="DESC" <?php selected(get_option('asp_archive_topic_dropdown_order'), "DESC"); ?>>Descend</option>
+                      </select>
+                    </div>
+                    <div class="asp-inline-option">
+                    <p style="padding-bottom: 14px;">Book</p>
+                      <select name="asp_archive_book_dropdown_order">
+                          <option value="ASC" <?php selected(get_option('asp_archive_book_dropdown_order'), "ASC"); ?>>Ascend</option>
+                          <option value="DESC" <?php selected(get_option('asp_archive_book_dropdown_order'), "DESC"); ?>>Descend</option>
+                      </select>
+                    </div>
+                    </td>
+                    </tr>
+
+                    <tr>
                     <th><?php _e( 'Criteria Box', 'advanced-sermons' ); ?><p>
-                    Box that shows filter criteria above the filter bar
+                    Section that shows filter criteria after the filter bar
                     </p></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_criteria_box" value="asp_archive_hide_criteria_box"<?php checked( 'asp_archive_hide_criteria_box', get_option( 'asp_archive_hide_criteria_box' ) ); ?> /><span class="asp-slider round"></span></label>Hide
@@ -129,7 +201,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Orderby', 'advanced-sermons' ); ?></th>
+                    <th><?php _e( 'Orderby Downdown', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_orderby" value="asp_archive_hide_filter_orderby"<?php checked( 'asp_archive_hide_filter_orderby', get_option( 'asp_archive_hide_filter_orderby' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the orderby filter dropdown from the filter bar.</p>
@@ -137,7 +209,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Order', 'advanced-sermons' ); ?></th>
+                    <th><?php _e( 'Order Dropdown', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_order" value="asp_archive_hide_filter_order"<?php checked( 'asp_archive_hide_filter_order', get_option( 'asp_archive_hide_filter_order' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the order filter dropdown from the filter bar.</p>
@@ -145,7 +217,15 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php echo "{$speaker_label}s" ?></th>
+                    <th><?php _e( 'Series Dropdown', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_series" value="asp_archive_hide_filter_series"<?php checked( 'asp_archive_hide_filter_series', get_option( 'asp_archive_hide_filter_series' ) ); ?> /><span class="asp-slider round"></span></label>Remove
+                    <p>Remove the series filter dropdown from the filter bar.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( "{$speaker_label} Dropdown", "advanced-sermons" ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_speaker" value="asp_archive_hide_filter_speaker"<?php checked( 'asp_archive_hide_filter_speaker', get_option( 'asp_archive_hide_filter_speaker' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the <?php echo "{$speaker_label_lowercase}" ?> filter dropdown from the filter bar.</p>
@@ -153,7 +233,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php echo "{$topic_label}s" ?></th>
+                    <th><?php _e( "{$topic_label} Dropdown", "advanced-sermons" ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_topic" value="asp_archive_hide_filter_topic"<?php checked( 'asp_archive_hide_filter_topic', get_option( 'asp_archive_hide_filter_topic' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the <?php echo "{$topic_label_lowercase}" ?> filter dropdown from the filter bar.</p>
@@ -161,13 +241,12 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Series', 'advanced-sermons' ); ?></th>
+                    <th><?php _e( 'Book Dropdown', 'advanced-sermons' ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_series" value="asp_archive_hide_filter_series"<?php checked( 'asp_archive_hide_filter_series', get_option( 'asp_archive_hide_filter_series' ) ); ?> /><span class="asp-slider round"></span></label>Remove
-                    <p>Remove the series filter dropdown from the filter bar.</p>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_book" value="asp_archive_hide_filter_book"<?php checked( 'asp_archive_hide_filter_book', get_option( 'asp_archive_hide_filter_book' ) ); ?> /><span class="asp-slider round"></span></label>Remove
+                    <p>Remove the book filter dropdown from the filter bar.</p>
                     </td>
                     </tr>
-
 
         			<tr class="asp-float-option">
         			<th class="asp-save-section dashboard">

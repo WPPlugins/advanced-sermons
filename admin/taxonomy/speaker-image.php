@@ -49,8 +49,8 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
        <input type="hidden" id="speaker-taxonomy-image-id" name="speaker-taxonomy-image-id" class="custom_media_url" value="">
        <div id="category-image-wrapper"></div>
        <p>
-         <input type="button" class="button button-secondary speaker_tax_media_button" id="speaker_tax_media_button" name="speaker_tax_media_button" value="<?php _e( 'Add Image', 'speaker' ); ?>" />
-         <input type="button" class="button button-secondary speaker_tax_media_remove" id="speaker_tax_media_remove" name="speaker_tax_media_remove" value="<?php _e( 'Remove Image', 'speaker' ); ?>" />
+         <input type="button" class="button button-secondary speaker_tax_media_button" id="speaker_tax_media_button" name="speaker_tax_media_button" value="<?php _e( 'Add Image', 'advanced-sermons' ); ?>" />
+         <input type="button" class="button button-secondary speaker_tax_media_remove" id="speaker_tax_media_remove" name="speaker_tax_media_remove" value="<?php _e( 'Remove Image', 'advanced-sermons' ); ?>" />
        </p>
      </div>
    <?php }
@@ -59,10 +59,10 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
     * Save the form field
     * @since 1.0.0
     */
-   public function asp_save_category_image( $term_id, $tt_id ) {
-     if( isset( $_POST['speaker-taxonomy-image-id'] ) && '' !== $_POST['speaker-taxonomy-image-id'] ){
-       add_term_meta( $term_id, 'speaker-taxonomy-image-id', absint( $_POST['speaker-taxonomy-image-id'] ), true );
-     }
+    public function asp_save_category_image( $term_id, $tt_id ) {
+       if ( isset( $_POST['speaker-taxonomy-image-id'] ) ){
+          add_term_meta( $term_id, 'speaker-taxonomy-image-id', absint( $_POST['speaker-taxonomy-image-id'] ), true );
+       }
     }
 
     /**
@@ -94,8 +94,8 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
             <?php } ?>
           </div>
           <p>
-            <input type="button" class="button button-secondary speaker_tax_media_button" id="speaker_tax_media_button" name="speaker_tax_media_button" value="<?php _e( 'Add Image', 'speaker' ); ?>" />
-            <input type="button" class="button button-secondary speaker_tax_media_remove" id="speaker_tax_media_remove" name="speaker_tax_media_remove" value="<?php _e( 'Remove Image', 'speaker' ); ?>" />
+            <input type="button" class="button button-secondary speaker_tax_media_button" id="speaker_tax_media_button" name="speaker_tax_media_button" value="<?php _e( 'Add Image', 'advanced-sermons' ); ?>" />
+            <input type="button" class="button button-secondary speaker_tax_media_remove" id="speaker_tax_media_remove" name="speaker_tax_media_remove" value="<?php _e( 'Remove Image', 'advanced-sermons' ); ?>" />
           </p>
         </td>
       </tr>
@@ -106,11 +106,9 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
     * @since 1.0.0
     */
    public function asp_updated_category_image( $term_id, $tt_id ) {
-     if( isset( $_POST['speaker-taxonomy-image-id'] ) && '' !== $_POST['speaker-taxonomy-image-id'] ){
-       update_term_meta( $term_id, 'speaker-taxonomy-image-id', absint( $_POST['speaker-taxonomy-image-id'] ) );
-     } else {
-       update_term_meta( $term_id, 'speaker-taxonomy-image-id', '' );
-     }
+       if ( isset( $_POST['speaker-taxonomy-image-id'] ) ){
+            update_term_meta( $term_id, 'speaker-taxonomy-image-id', absint( $_POST['speaker-taxonomy-image-id'] ) );
+       }
    }
 
    /**
@@ -122,7 +120,7 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
        return;
      } ?>
      <script> jQuery(document).ready( function($) {
-       _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "speaker" ); ?>';
+       _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "advanced-sermons" ); ?>';
        function ct_media_upload(button_class) {
          var _custom_media = true, _orig_send_attachment = wp.media.editor.send.attachment;
          $('body').on('click', button_class, function(e) {

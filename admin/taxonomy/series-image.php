@@ -33,15 +33,15 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
     */
 
    public function asp_add_category_image( $taxonomy ) { ?>
-     <div class="form-field term-group series-thumbnail">
-       <label for="series-taxonomy-image-id"><?php _e( 'Series Image', 'series' ); ?></label>
-       <input type="hidden" id="series-taxonomy-image-id" name="series-taxonomy-image-id" class="custom_media_url" value="">
-       <div id="category-image-wrapper"></div>
-       <p>
-         <input type="button" class="button button-secondary series_tax_media_button" id="series_tax_media_button" name="series_tax_media_button" value="<?php _e( 'Add Image', 'series' ); ?>" />
-         <input type="button" class="button button-secondary series_tax_media_remove" id="series_tax_media_remove" name="series_tax_media_remove" value="<?php _e( 'Remove Image', 'series' ); ?>" />
-       </p>
-     </div>
+       <div class="form-field term-group series-thumbnail">
+           <label for="series-taxonomy-image-id"><?php _e( 'Image', 'advanced-sermons' ); ?></label>
+           <input type="hidden" id="series-taxonomy-image-id" name="series-taxonomy-image-id" class="custom_media_url" value="">
+           <div id="category-image-wrapper"></div>
+           <p>
+               <input type="button" class="button button-secondary series_tax_media_button" id="series_tax_media_button" name="series_tax_media_button" value="<?php _e( 'Add Image', 'advanced-sermons' ); ?>" />
+               <input type="button" class="button button-secondary series_tax_media_remove" id="series_tax_media_remove" name="series_tax_media_remove" value="<?php _e( 'Remove Image', 'advanced-sermons' ); ?>" />
+           </p>
+       </div>
    <?php }
 
    /**
@@ -49,9 +49,9 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
     * @since 1.0.0
     */
    public function asp_save_category_image( $term_id, $tt_id ) {
-     if( isset( $_POST['series-taxonomy-image-id'] ) && '' !== $_POST['series-taxonomy-image-id'] ){
-       add_term_meta( $term_id, 'series-taxonomy-image-id', absint( $_POST['series-taxonomy-image-id'] ), true );
-     }
+       if ( isset( $_POST['series-taxonomy-image-id'] ) ){
+          add_term_meta( $term_id, 'series-taxonomy-image-id', absint( $_POST['series-taxonomy-image-id'] ), true );
+       }
     }
 
     /**
@@ -61,7 +61,7 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
     public function asp_update_category_image( $term, $taxonomy ) { ?>
       <tr class="form-field term-group-wrap">
         <th scope="row">
-          <label for="series-taxonomy-image-id"><?php _e( 'Image', 'series' ); ?></label>
+          <label for="series-taxonomy-image-id"><?php _e( 'Image', 'advanced-sermons' ); ?></label>
         </th>
         <td>
           <?php $image_id = get_term_meta( $term->term_id, 'series-taxonomy-image-id', true ); ?>
@@ -72,8 +72,8 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
             <?php } ?>
           </div>
           <p>
-            <input type="button" class="button button-secondary series_tax_media_button" id="series_tax_media_button" name="series_tax_media_button" value="<?php _e( 'Add Image', 'series' ); ?>" />
-            <input type="button" class="button button-secondary series_tax_media_remove" id="series_tax_media_remove" name="series_tax_media_remove" value="<?php _e( 'Remove Image', 'series' ); ?>" />
+            <input type="button" class="button button-secondary series_tax_media_button" id="series_tax_media_button" name="series_tax_media_button" value="<?php _e( 'Add Image', 'advanced-sermons' ); ?>" />
+            <input type="button" class="button button-secondary series_tax_media_remove" id="series_tax_media_remove" name="series_tax_media_remove" value="<?php _e( 'Remove Image', 'advanced-sermons' ); ?>" />
           </p>
         </td>
       </tr>
@@ -84,11 +84,9 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
     * @since 1.0.0
     */
    public function asp_updated_category_image( $term_id, $tt_id ) {
-     if( isset( $_POST['series-taxonomy-image-id'] ) && '' !== $_POST['series-taxonomy-image-id'] ){
-       update_term_meta( $term_id, 'series-taxonomy-image-id', absint( $_POST['series-taxonomy-image-id'] ) );
-     } else {
-       update_term_meta( $term_id, 'series-taxonomy-image-id', '' );
-     }
+       if ( isset( $_POST['series-taxonomy-image-id'] ) ){
+          update_term_meta( $term_id, 'series-taxonomy-image-id', absint( $_POST['series-taxonomy-image-id'] ) );
+       }
    }
 
    /**
@@ -100,7 +98,7 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
        return;
      } ?>
      <script> jQuery(document).ready( function($) {
-       _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "series" ); ?>';
+       _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "advanced-sermons" ); ?>';
        function ct_media_upload(button_class) {
          var _custom_media = true, _orig_send_attachment = wp.media.editor.send.attachment;
          $('body').on('click', button_class, function(e) {

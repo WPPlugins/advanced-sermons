@@ -404,7 +404,7 @@
 }
 #asp_sermon_details tr {
     border-bottom: 1px solid #e8e8e8;
-    padding: 13px 0px;
+    padding: 10px 0px;
     display: block;
 }
 #asp_sermon_details th {
@@ -931,9 +931,9 @@ li.asp-tooltip {
     color: #292c4b!important;
 }
 
-/* Speaker Taxomony */
+/* Disable parent for taxonomies */
 
-.taxonomy-sermon_speaker .form-field.term-parent-wrap {
+.taxonomy-sermon_speaker .form-field.term-parent-wrap, .taxonomy-sermon_series .form-field.term-parent-wrap, .taxonomy-sermon_book .form-field.term-parent-wrap {
     display: none;
 }
 

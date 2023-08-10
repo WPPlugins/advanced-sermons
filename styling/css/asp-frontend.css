@@ -110,7 +110,7 @@
   	border-bottom: 1px solid #e9e5de;
   	padding-bottom: 10px;
 }
-.sermon-wrapper .sermon-info .preached-date, .sermon-wrapper .sermon-info .sermon-series,.sermon-wrapper .sermon-info .sermon-topic, .sermon-wrapper .sermon-info .service-type {
+.sermon-wrapper .sermon-info .preached-date, .sermon-wrapper .sermon-info .sermon-series, .sermon-wrapper .sermon-info .sermon-book, .sermon-wrapper .sermon-info .sermon-topic, .sermon-wrapper .sermon-info .service-type {
   	display: inline-block;
   	border-right: 1px solid #e9e5de;
     padding-right: 20px;
@@ -142,7 +142,7 @@
     display: inline-block!important;
 }
 .sermon-wrapper .sermon-info .sermon-title {
-    padding: 16px 0px 25px 0px;
+    padding: 21px 0px 25px 0px;
 }
 .sermon-wrapper .sermon-info .sermon-title h2 {
   	font-size: 1.65em!important;
@@ -182,8 +182,8 @@
     -webkit-box-align: center;
     vertical-align: middle;
     object-fit: cover;
-    width: 50px;
-    height: 50px;
+    width: 50px!important;
+    height: 50px!important;
 }
 .details-sermon-speaker p {
   	display: inline-block;
@@ -249,7 +249,7 @@
     }
     .sermon-details .details-sermon-speaker, .sermon-details .sermon-speaker-holder {
       	display:block;
-      	margin-bottom: 15px;
+      	margin-bottom: 20px;
     }
 }
 .sermon-wrapper .asp-social-share-holder {
@@ -349,12 +349,12 @@
     overflow:hidden;
 }
 .asp-archive-container {
-  	padding-top: 40px;
-  	padding-bottom: 50px;
+  padding-top: 45px;
+  padding-bottom: 50px;
 }
 .asp-archive-container .sermon-filter-holder.show-filter-bar {
   	text-align: center;
-  	margin-bottom: 38px;
+  	margin-bottom: 40px;
 }
 .asp-archive-container .sermon-thumbnail {
     overflow: hidden;
@@ -379,7 +379,7 @@
     vertical-align: middle;
     object-fit: cover;
 }
-.semon-thumbnail-link {
+.sermon-thumbnail-link {
   	display: block;
   	width: 100%;
 }
@@ -455,15 +455,23 @@
     }
 }
 .asp-archive-filter select {
-  	padding: 0px 25px;
+  	padding: 0px 30px 0px 25px !important;
     height: 43px!important;
-  	border: 1px solid #dfdfdf;
+  	border: 1px solid #dadada;
   	border-radius: 50px;
   	margin: 4px;
     width: auto;
-  	max-width: 175px;
+  	max-width: 185px;
   	display: inline-block;
   	font-size: 13.25px!important;
+    cursor: pointer;
+    -moz-appearance: none;
+    -webkit-appearance: none;
+    appearance: none;
+    background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' fill='%23192531'><polygon points='0,0 100,0 50,50'/></svg>") no-repeat !important;
+    background-repeat: no-repeat !important;
+    background-position: right 1em top 55%, 0 0 !important;
+    background-size: .65em auto, 100% !important;
 }
 .asp-archive-filter select:focus {
     outline: none;
@@ -481,6 +489,12 @@
     font-size: 13.25px;
   	border-radius: 50px!important;
 }
+.asp-archive-filter input[type="submit"]:hover {
+   opacity: 0.95;
+}
+.asp-archive-filter input[type="submit"]:focus {
+    outline: none;
+}
 .asp-archive-filter .asp-clear-filter-criteria {
     display: inline-block;
     margin-left: 7px;
@@ -494,9 +508,9 @@
   	margin: 0;
 }
 .single-sermons .sermon-audio-player-wrapper .sermon-audio-title {
-    padding-top: 25px;
+    padding-top: 30px;
     text-align: center;
-    padding-bottom: 15px;
+    padding-bottom: 12px;
     font-size: 1.2em;
     line-height: 2em;
     font-weight: 400;
@@ -506,10 +520,15 @@
 .sermon-archive-details div {
     display: inline-block!important;
 }
-.sermon-archive-details div:first-of-type {
+.sermon-archive-details div {
     border-right: 1px solid #e9e5de;
     padding-right: 20px;
     margin-right: 16px;
+}
+.sermon-archive-details div:last-of-type {
+    border-right: 0px solid #e9e5de;
+    padding-right: 0px;
+    margin-right: 0px;
 }
 .sermon-filter-error p {
     text-align: center;
@@ -517,6 +536,13 @@
     padding: 14px 20px;
     margin-left: 8px;
     margin-right: 8px;
+}
+@media (max-width: 780px) {
+    .sermon-archive-details div {
+        border-right: 0px solid #e9e5de !important;
+        padding-right: 14px!important;
+        margin-right: 14px!important;
+    }
 }
 
 
@@ -550,6 +576,12 @@
         margin-right: 10px;
     }
 }
+.asp-archive-container .asp-sermon-pagination ul {
+    margin-left: 0px;
+    padding-left: 0px;
+    margin-right: 0px;
+    padding-right: 0px;
+}
 
 
 /* All Sermons Button Styling */
@@ -566,9 +598,30 @@
     }
 }
 @media (max-width: 1000px) {
+    .sermon-header-details {
+        display: block;
+        position: relative;
+        overflow: hidden;
+    }
+    .sermon-header-details-left {
+        float: left;
+        width: 100%;
+        display: block;
+        padding-bottom: 15px;
+        border-bottom: 1px solid #e9e5de!important;
+    }
     .asp-sermon-archive-button {
         text-transform: capitalize;
         white-space: nowrap;
+        float: right;
+        max-width: 100%;
+        display: block;
+        margin-top: 11px;
+    }
+    .sermon-wrapper .sermon-info .preached-date, .sermon-wrapper .sermon-info .sermon-series, .sermon-wrapper .sermon-info .sermon-book, .sermon-wrapper .sermon-info .sermon-topic, .sermon-wrapper .sermon-info .service-type {
+        border-right: 0px solid #e9e5de!important;
+        padding-right: 14px!important;
+        margin-right: 14px!important;
     }
 }
 
@@ -581,17 +634,17 @@
     padding: 5px 20px;
     width: fit-content;
     margin: 0 auto;
-    margin-bottom: 35px;
+    margin-bottom: 30px;
     margin-top: -16px!important;
 }
 .asp-criteria-box p {
     display: inline-flex;
     padding: 10px 6px;
     color: #192531;
-    font-size: 14.75px;
-    opacity: 0.75;
+    font-size: 15px;
+    opacity: 0.95;
     line-height: 15px;
-    margin-bottom: 0px;
+    margin-bottom: 8px;
     margin-top: 0px;
 }
 .asp-criteria-box .asp-selected-title {
@@ -599,10 +652,67 @@
     font-weight: 500;
     opacity: 1;
 }
-.asp-criteria-box .asp-selected-speaker, .asp-criteria-box .asp-selected-topic, .asp-criteria-box .asp-selected-series {
+.asp-criteria-box .asp-selected-speaker, .asp-criteria-box .asp-selected-topic, .asp-criteria-box .asp-selected-series, .asp-criteria-box .asp-selected-book {
     background-color: #f8f8f8;
     border: 1px solid #e8e8e8;
     padding: 10px 25px;
     border-radius: 50px;
     margin-right: 3px;
+}
+
+
+/* Archive Numbered Navigation */
+
+.asp-sermon-pagination {
+  text-align: center;
+  line-height: 50px;
+}
+.asp-sermon-pagination li a,
+.asp-sermon-pagination li a:hover,
+.asp-sermon-pagination li.active a,
+.asp-sermon-pagination li.disabled {
+    color: #fff;
+    font-size: 15px !important;
+    text-decoration:none;
+}
+.asp-sermon-pagination li {
+    display: inline;
+    white-space: nowrap;
+}
+.asp-sermon-pagination li a,
+.asp-sermon-pagination li a:hover,
+.asp-sermon-pagination li.active a,
+.asp-sermon-pagination li.disabled {
+    background-color: #192531;
+    opacity: 0.85;
+    border-radius: 0px;
+    cursor: pointer;
+    padding: 12px;
+    padding: 0.75rem;
+}
+.asp-sermon-pagination li a:hover,
+.asp-sermon-pagination li.active a {
+    background-color: #192531;
+    opacity: 1;
+}
+.asp-sermon-pagination .asp-pagination-spacing {
+    position: relative;
+    top: 15px;
+    padding-left: 2px;
+    padding-right: 2px;
+}
+.asp-sermon-pagination .asp-pagination-spacing.first {
+    padding-right: 5px;
+}
+.asp-sermon-pagination .asp-prev-icon {
+    padding-right: 8px;
+    font-size: 12px;
+    position: relative;
+    bottom: 1px;
+}
+.asp-sermon-pagination .asp-next-icon {
+    padding-left: 8px;
+    font-size: 12px;
+    position: relative;
+    bottom: 1px;
 }
