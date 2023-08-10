@@ -3,7 +3,6 @@
 
 // Include function files
 
-require( plugin_dir_path( __FILE__ ) . '/taxonomy/taxonomy-functions.php');
 require( plugin_dir_path( __FILE__ ) . '/templates/template-functions.php');
 
 
@@ -21,7 +20,6 @@ function asp_register_cpts_sermons() {
 	} else {
 			$asp_archive_slug = 'sermons';
 	}
-
 
 	$sermon_label = get_option( 'asp_general_sermon_label' );
 	if (!empty($sermon_label)) {
@@ -69,8 +67,8 @@ function asp_register_cpts_sermons() {
 			"hierarchical" => true,
 			"rewrite" => array( "slug" => "$asp_archive_slug" ),
 			"query_var" => true,
-			"menu_position" => 3,
-	    "menu_icon" => 'dashicons-book',
+			"menu_position" => 49,
+	    "menu_icon" => 'dashicons-book-alt',
 			"supports" => array( "title", "editor", "thumbnail", "excerpt", "comments" ),
 	);
 } else {
@@ -105,12 +103,12 @@ function asp_register_cpts_sermons() {
 			"hierarchical" => true,
 			"rewrite" => array( "slug" => "$asp_archive_slug" ),
 			"query_var" => true,
-			"menu_position" => 3,
-	    "menu_icon" => 'dashicons-book',
+			"menu_position" => 49,
+	    "menu_icon" => 'dashicons-book-alt',
 			"supports" => array( "title", "editor", "thumbnail", "excerpt", "comments"  ),
 		);
 }
-	register_post_type( "sermons", $args );
+   register_post_type( "sermons", $args );
 }
 add_action( 'init', 'asp_register_cpts_sermons' );
 

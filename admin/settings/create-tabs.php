@@ -46,12 +46,12 @@ function asp_shortcodes_tab(){
 <?php }
 
 
-// Customization shortcodes tab
+// Misc shortcodes tab
 
-add_action( 'asp_settings_tab', 'asp_customization_tab', 6 );
-function asp_customization_tab(){
+add_action( 'asp_settings_tab', 'asp_misc_tab', 6 );
+function asp_misc_tab(){
 		global $asp_active_tab; ?>
-		<a class="asp-nav-tab <?php echo $asp_active_tab == 'customization' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=customization' ); ?>"><?php _e( 'Customization', 'advanced-sermons' ); ?> </a>
+		<a class="asp-nav-tab <?php echo $asp_active_tab == 'misc' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=misc' ); ?>"><?php _e( 'Misc', 'advanced-sermons' ); ?> </a>
 <?php }
 
 

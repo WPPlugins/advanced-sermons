@@ -44,7 +44,7 @@ global $asp_active_tab;
 
 								<tr class="asp-title-holder">
 								<td>
-								<h2 class="asp-inner-title"><?php _e( 'Customization', 'advanced-sermons' ); ?></h2>
+								<h2 class="asp-inner-title"><?php _e( 'Personalize', 'advanced-sermons' ); ?></h2>
 								</td>
 								</tr>
 

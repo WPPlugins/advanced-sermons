@@ -22,14 +22,21 @@
 }
 .asp-settings-wrapper .color-field.wp-color-picker {
     width: 70px!important;
+    margin-right: 9px!important;
+    position: relative;
+    bottom: 1.75px!important;
+}
+.asp-settings-wrapper .wp-picker-clear {
+    position: relative;
+    top: 2px!important;
 }
 .asp-inner-wrapper textarea {
     width: 100%!important
 }
 @media (min-width: 1000px) {
-.asp-inner-wrapper  td {
-    width: 82%!important;
-}
+    .asp-inner-wrapper  td {
+        width: 82%!important;
+    }
 }
 .asp-inner-wrapper th {
     min-width: 250px!important;
@@ -71,9 +78,9 @@
     top: 11px;
 }
 @media (max-width: 780px) {
-.asp-settings-wrapper th {
-    padding-bottom: 20px!important;
-}
+    .asp-settings-wrapper th {
+        padding-bottom: 20px!important;
+    }
 }
 .asp-settings-wrapper input[type=radio], .asp-settings-wrapper input[type=checkbox] {
     margin-right: 8px;
@@ -125,32 +132,32 @@
     vertical-align: text-top!important;
 }
 @media (min-width: 1600px) {
-.asp-access.two {
-    position: relative;
-    right: 20%;
-    bottom: 0px;
-}
+    .asp-access.two {
+        position: relative;
+        right: 20%;
+        bottom: 0px;
+    }
 }
 @media (min-width: 1400px) and (max-width: 1600px) {
-.asp-access.two {
-    position: relative;
-    right: 10%;
-    bottom: 0px;
-}
+    .asp-access.two {
+        position: relative;
+        right: 10%;
+        bottom: 0px;
+    }
 }
 @media (min-width: 1200px) and (max-width: 1400px) {
-.asp-access.two {
-    position: relative;
-    right: 10%;
-    bottom: 0px;
-}
+    .asp-access.two {
+        position: relative;
+        right: 10%;
+        bottom: 0px;
+    }
 }
 @media (min-width: 1000px) and (max-width: 1200px) {
-.asp-access.two {
-    position: relative;
-    right: 10%;
-    bottom: 0px;
-}
+    .asp-access.two {
+        position: relative;
+        right: 10%;
+        bottom: 0px;
+    }
 }
 .asp-footer a {
     color: #fff !important;
@@ -218,9 +225,9 @@
     display: none;
 }
 @media (min-width: 1000px) {
-.asp-settings-wrapper th {
-    width: 250px!important;
-}
+    .asp-settings-wrapper th {
+        width: 250px!important;
+    }
 }
 .asp-disable-option-wrapper {
     padding-bottom: 12px;
@@ -231,27 +238,27 @@
     top: 0px!important;
 }
 @media (min-width: 780px) {
-.asp-settings-wrapper h4 {
-    margin-left: -10px!important;
-    font-size: 19px!important;
-    color: #3aafa9;
-    line-height: 29px!important;
-    padding-bottom: 12px;
-    border-bottom: 1.4px dashed #333333;
-    margin-bottom: 0px;
-    margin-top: 5px!important;
-}
+    .asp-settings-wrapper h4 {
+        margin-left: -10px!important;
+        font-size: 19px!important;
+        color: #3aafa9;
+        line-height: 29px!important;
+        padding-bottom: 12px;
+        border-bottom: 1.4px dashed #333333;
+        margin-bottom: 0px;
+        margin-top: 5px!important;
+    }
 }
 @media (max-width: 780px) {
-.asp-settings-wrapper h4 {
-    margin-left: 0px!important;
-    font-size: 19px!important;
-    color: #3aafa9;
-    line-height: 29px!important;
-    padding-bottom: 12px;
-    border-bottom: 1.4px dashed #333333;
-    margin-bottom: 0px;
-}
+    .asp-settings-wrapper h4 {
+        margin-left: 0px!important;
+        font-size: 19px!important;
+        color: #3aafa9;
+        line-height: 29px!important;
+        padding-bottom: 12px;
+        border-bottom: 1.4px dashed #333333;
+        margin-bottom: 0px;
+    }
 }
 
 /* Nav Styling */
@@ -303,16 +310,16 @@
     margin-bottom: -3px!important;
 }
 @media (max-width: 780px) and (min-width:600px) {
-.asp-settings-wrapper .nav-tab {
-    width: 94%;
-}
+    .asp-settings-wrapper .nav-tab {
+        width: 94%;
+    }
 }
 @media (max-width: 600px) {
-.asp-settings-wrapper .nav-tab {
-    width: 92%;
-    margin-bottom: 0px!important;
-    margin-top: 0px!important;
-}
+    .asp-settings-wrapper .nav-tab {
+        width: 92%;
+        margin-bottom: 0px!important;
+        margin-top: 0px!important;
+    }
 }
 
 /* Preview Button Styling */
@@ -340,10 +347,10 @@
     vertical-align: top;
 }
 @media (min-width: 782px) {
-.asp-general-wrapper .asp-leftside, .asp-general-wrapper .asp-rightside {
-    width: 49.5%!important;
-    display: inline-block;
-}
+    .asp-general-wrapper .asp-leftside, .asp-general-wrapper .asp-rightside {
+        width: 49.5%!important;
+        display: inline-block;
+    }
 }
 
 /* Sermon Taxomony Thumbnail */
@@ -367,28 +374,28 @@
 /* Sermon Metabox Styling */
 
 @media (min-width: 920px) {
-#asp_sermon_details input {
-   width: 450px;
-   padding: 6px 10px;
-}
-#asp_sermon_details textarea {
-   width: 450px;
-   padding: 6px 10px;
-}
+    #asp_sermon_details input {
+       width: 450px;
+       padding: 6px 10px;
+    }
+    #asp_sermon_details textarea {
+       width: 450px;
+       padding: 6px 10px;
+    }
 }
 @media (max-width: 920px) {
-#asp_sermon_details input {
-   width: 100%;
-   padding: 6px 10px;
-}
-#asp_sermon_details textarea {
-   width: 100%;
-   padding: 6px 10px;
-}
-#asp_sermon_details input[type="button" i] {
-    margin-left: 0px!important;
-    margin-top: 5px!important;
-}
+    #asp_sermon_details input {
+       width: 100%;
+       padding: 6px 10px;
+    }
+    #asp_sermon_details textarea {
+       width: 100%;
+       padding: 6px 10px;
+    }
+    #asp_sermon_details input[type="button" i] {
+        margin-left: 0px!important;
+        margin-top: 5px!important;
+    }
 }
 #asp_sermon_details input {
     border: 1px solid #ccd0d4 !important;
@@ -437,42 +444,42 @@
     z-index: 2!important;
 }
 @media (min-width: 960px) {
-.asp-float-option .asp-save-section {
-    margin-left: 206px!important;
-    position: relative;
-    display: block!important;
-    padding-bottom: 27px!important;
-    min-width: 600px!important;
-}
-.asp-float-option .asp-save-section p.submit {
-    margin-top: 10px!important;
-    padding-top: 10px;
-}
+    .asp-float-option .asp-save-section {
+        margin-left: 206px!important;
+        position: relative;
+        display: block!important;
+        padding-bottom: 27px!important;
+        min-width: 600px!important;
+    }
+    .asp-float-option .asp-save-section p.submit {
+        margin-top: 10px!important;
+        padding-top: 10px;
+    }
 }
 @media (max-width: 960px) {
-.asp-float-option .asp-save-section {
-    margin-left: 73px!important;
-    position: relative;
-    display: block!important;
-    padding-bottom: 27px!important;
-    min-width: 600px!important;
-}
-.asp-float-option .asp-save-section p.submit {
-    margin-top: 10px!important;
-    padding-top: 10px;
-}
+    .asp-float-option .asp-save-section {
+        margin-left: 73px!important;
+        position: relative;
+        display: block!important;
+        padding-bottom: 27px!important;
+        min-width: 600px!important;
+    }
+    .asp-float-option .asp-save-section p.submit {
+        margin-top: 10px!important;
+        padding-top: 10px;
+    }
 }
 @media (max-width: 780px) {
-.asp-float-option .asp-save-section {
-    margin-left: 41px!important;
-    position: relative;
-    display: block!important;
-    padding-bottom: 27px!important;
-}
-.asp-float-option .asp-save-section p.submit {
-    margin-top: 11px!important;
-    padding-top: 10px;
-}
+    .asp-float-option .asp-save-section {
+        margin-left: 41px!important;
+        position: relative;
+        display: block!important;
+        padding-bottom: 27px!important;
+    }
+    .asp-float-option .asp-save-section p.submit {
+        margin-top: 11px!important;
+        padding-top: 10px;
+    }
 }
 .asp-float-option .asp-save-section p.submit {
     display: inline!important;
@@ -483,9 +490,9 @@
     margin-bottom: 10px;
 }
 @media (max-width: 768px) {
-.asp-inline-option {
-    margin-bottom: 20px;
-}
+    .asp-inline-option {
+        margin-bottom: 20px;
+    }
 }
 .asp-page-navigation.vertical.left .asp-tabs-navigation-wrapper {
     float: left;
@@ -649,6 +656,7 @@ input:checked + .asp-slider:before {
 }
 
 /* Rounded sliders */
+
 .asp-slider.round {
     border-radius: 34px;
 }
@@ -667,6 +675,7 @@ input:checked + .asp-slider:before {
 }
 
 /* License Activation Message */
+
 .asp-activation-message {
     margin-top: 0px;
     background-color: #f5f5f5 !important;
@@ -679,6 +688,7 @@ input:checked + .asp-slider:before {
 }
 
 /* Buy Pro Version Page */
+
 .asp-upgrade-body {
     background-color: #1c2a36;
     padding: 65px 30px 90px 30px;
@@ -746,9 +756,9 @@ input:checked + .asp-slider:before {
     border-radius: 2px;
 }
 @media(min-width: 1400px) {
-.asp-upgrade-body .compare-section .compare-table {
-    width: 75%;
-}
+    .asp-upgrade-body .compare-section .compare-table {
+        width: 75%;
+    }
 }
 .asp-upgrade-body .compare-section .compare-table .asp-column {
     width: 33%!important;
@@ -795,15 +805,15 @@ input:checked + .asp-slider:before {
     box-sizing: border-box;
 }
 @media(max-width: 1250px) {
-.asp-upgrade-body .compare-section .compare-table .asp-column.title {
-    width: 75%!important;
-}
-.asp-upgrade-body .compare-section .compare-table .asp-column.free,.asp-upgrade-body .compare-section .compare-table .asp-column.pro {
-    width: 24%!important;
-}
-.asp-upgrade-body .compare-section .compare-table .asp-column.pro {
-    border-bottom: 0px solid #dadada !important;
-}
+    .asp-upgrade-body .compare-section .compare-table .asp-column.title {
+        width: 75%!important;
+    }
+    .asp-upgrade-body .compare-section .compare-table .asp-column.free,.asp-upgrade-body .compare-section .compare-table .asp-column.pro {
+        width: 24%!important;
+    }
+    .asp-upgrade-body .compare-section .compare-table .asp-column.pro {
+        border-bottom: 0px solid #dadada !important;
+    }
 }
 
 .asp-upgrade-body .compare-section .compare-table .asp-row {
@@ -821,6 +831,7 @@ input:checked + .asp-slider:before {
 }
 
 /* Tooltips */
+
 .asp-tooltip {
     position: relative;
     display: inline-block;
@@ -918,4 +929,10 @@ li.asp-tooltip {
     margin-bottom: 3px !important;
     margin-top: 10px !important;
     color: #292c4b!important;
+}
+
+/* Speaker Taxomony */
+
+.taxonomy-sermon_speaker .form-field.term-parent-wrap {
+    display: none;
 }

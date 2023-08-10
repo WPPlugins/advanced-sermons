@@ -31,7 +31,7 @@ global $asp_active_tab;
 
               <tr class="asp-title-holder">
               <td>
-              <h2 class="asp-inner-title"><?php _e( 'Single Sermon', 'advanced-sermons' ); ?></h2>
+              <h2 class="asp-inner-title"><?php _e( 'Sermon Settings', 'advanced-sermons' ); ?></h2>
               </td>
               </tr>
 
@@ -59,6 +59,30 @@ global $asp_active_tab;
                   <p>
                   Remove the 'All Sermons' button from the single sermons page.
                   </p>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-pro-version">
+                  <th><?php _e( 'Bible Passage Link', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_passage_link" value="asp_single_sermon_disable_passage_link"<?php checked( 'asp_single_sermon_disable_passage_link', get_option( 'asp_single_sermon_disable_passage_link' ) ); ?> /><span class="asp-slider round"></span></label>Disable
+                  <p>
+                  Remove the bible passage hyperlink to <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a>.
+                  </p>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-pro-version">
+                  <th><?php _e( 'Bible Version and Translation', 'advanced-sermons' ); ?></th>
+                  <td><input type="text" placeholder="ESV" name="asp_single_sermon_passage_version" value="<?php echo esc_attr( get_option('asp_single_sermon_passage_version') ); ?>" size="50" />
+                  <p>Customize the bible passage <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a> version. Default: ESV (English Standard Version). </b></p>
+                  </td>
+                  </tr>
+
+
+                  <tr class="asp-title-holder">
+                  <td>
+                  <h2 class="asp-inner-title"><?php _e( 'Template Sections', 'advanced-sermons' ); ?></h2>
                   </td>
                   </tr>
 

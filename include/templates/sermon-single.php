@@ -156,6 +156,10 @@ setSermonsViews(get_the_ID());
 
                     <?php do_action( 'asp_hook_sermon_single_before_content' ); ?>
 
+                    <!-- Bible Passage -->
+
+    								<?php do_action( 'asp_bible_passage' ); ?>
+
                     <?php the_content(); ?>
 
                     <?php do_action( 'asp_hook_sermon_single_after_content' ); ?>

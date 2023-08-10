@@ -45,7 +45,7 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
    ?>
 
      <div class="form-field term-group speaker-thumbnail">
-       <label for="speaker-taxonomy-image-id"><?php _e( "$speaker_label Image", "advanced-sermons" ); ?></label>
+       <label for="speaker-taxonomy-image-id"><?php _e( "Image", "advanced-sermons" ); ?></label>
        <input type="hidden" id="speaker-taxonomy-image-id" name="speaker-taxonomy-image-id" class="custom_media_url" value="">
        <div id="category-image-wrapper"></div>
        <p>
@@ -83,7 +83,7 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
 
       <tr class="form-field term-group-wrap">
         <th scope="row">
-          <label for="speaker-taxonomy-image-id"><?php _e( "$speaker_label Image", "advanced-sermons" ); ?></label>
+          <label for="speaker-taxonomy-image-id"><?php _e( "Image", "advanced-sermons" ); ?></label>
         </th>
         <td>
           <?php $image_id = get_term_meta( $term->term_id, 'speaker-taxonomy-image-id', true ); ?>

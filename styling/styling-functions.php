@@ -21,8 +21,11 @@ add_action( 'wp_enqueue_scripts', 'asp_frontend_styling' );
 // Register Fontawesome Font
 
 function aps_register_fontawesome_font() {
-    wp_register_style( 'fontawesome', '//maxcdn.bootstrapcdn.com/font-awesome/4.2.0/css/font-awesome.min.css', array(), '4.2.0' );
-    wp_enqueue_style( 'fontawesome' );
+    $asp_misc_font_awesome = get_option('asp_misc_font_awesome');
+    if (empty($asp_misc_font_awesome)) {
+        wp_register_style( 'fontawesome', '//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), '4.7.0' );
+        wp_enqueue_style( 'fontawesome' );
+    }
 }
 add_action( 'wp_enqueue_scripts', 'aps_register_fontawesome_font' );
 

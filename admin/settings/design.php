@@ -48,7 +48,16 @@ global $asp_active_tab;
                       <th><?php _e( 'Page Background Color', 'advanced-sermons' ); ?></th>
                       <td><input type="text" placeholder="" class="color-field" name="asp_design_body_color" value="<?php echo esc_attr( get_option('asp_design_body_color') ?: '#ffffff'); ?>" size="50" />
                       <p>
-                      Choose a page background color for sermon archive and single sermon templates.
+                      Choose a custom page background color for sermon archive and single sermon templates.
+                      </p>
+                      </td>
+                      </tr>
+
+                      <tr>
+                      <th><?php _e( 'Element Background Color', 'advanced-sermons' ); ?></th>
+                      <td><input type="text" placeholder="" class="color-field" name="asp_design_element_background" value="<?php echo esc_attr( get_option('asp_design_element_background') ?: '#f8f8f8'); ?>" size="50" />
+                      <p>
+                      Choose a custom background color for elements like the filter criteria box, series details, and bible passage. Default: #f8f8f8.
                       </p>
                       </td>
                       </tr>

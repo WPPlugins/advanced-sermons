@@ -77,6 +77,42 @@ global $asp_active_tab;
                 </td>
                 </tr>
 
+            <tr class="asp-title-holder">
+            <td>
+            <h2 class="asp-inner-title"><?php _e( 'Speakers Shortcode', 'advanced-sermons' ); ?></h2>
+            </td>
+            </tr>
+
+                <tr class="asp-pro-version">
+                <th><code id="year">[asp-speakers]</code></th>
+                <td style="padding-bottom: 20px;"><p>Display a beautiful grid view of all speakers.</p>
+                </td>
+                </tr>
+
+            <tr class="asp-title-holder">
+            <td>
+            <h2 class="asp-inner-title"><?php _e( 'Widgets Shortcode', 'advanced-sermons' ); ?></h2>
+            </td>
+            </tr>
+
+                <tr class="asp-pro-version">
+                <th><code id="year">[asp-widgets]</code></th>
+                <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
+                <p style="font-size: 17px!important;"><strong>Shortcode Options</strong></p>
+                <ul>
+                    <li><code style="margin-top: 0px!important;">[asp-widgets style="sermon-list"]</code>
+                        <p>Display most recent sermons in a beautiful sidebar list format.</p>
+                    </li>
+                    <li><code>[asp-widgets style="series-list"]</code>
+                        <p>Display the 5 most recent series in a beautiful sidebar list format.</p>
+                    </li>
+                    <li><code>[asp-widgets style="speaker-list"]</code>
+                        <p>Display the 5 most recent speakers in a beautiful sidebar list format.</p>
+                    </li>
+                </ul>
+                </td>
+                </tr>
+
 
     			  </tbody>
             </table>

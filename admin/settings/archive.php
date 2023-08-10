@@ -58,9 +58,25 @@ global $asp_active_tab;
 
                 <tr class="asp-title-holder">
                 <td>
-                <h2 class="asp-inner-title"><?php _e( 'Customization', 'advanced-sermons' ); ?></h2>
+                <h2 class="asp-inner-title"><?php _e( 'Design Settings', 'advanced-sermons' ); ?></h2>
                 </td>
                 </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Series Details', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_series_details" value="none"<?php checked( 'none', get_option( 'asp_archive_series_details' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                    <p>Enable to display series image, title, and description above sermons on the single series page.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( "$speaker_label Details", "advanced-sermons" ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_speaker_details" value="none"<?php checked( 'none', get_option( 'asp_archive_speaker_details' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                    <p>Enable to display <?php echo $speaker_label_lowercase ?> image, position, name, and description above sermons on the single <?php echo $speaker_label_lowercase ?> page.</p>
+                    </td>
+                    </tr>
 
                     <tr class="asp-pro-version">
                     <th><?php _e( 'Per Page Count', 'advanced-sermons' ); ?></th>
@@ -113,7 +129,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Orberby', 'advanced-sermons' ); ?></th>
+                    <th><?php _e( 'Orderby', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_orderby" value="asp_archive_hide_filter_orderby"<?php checked( 'asp_archive_hide_filter_orderby', get_option( 'asp_archive_hide_filter_orderby' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the orderby filter dropdown from the filter bar.</p>
@@ -121,7 +137,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Orber', 'advanced-sermons' ); ?></th>
+                    <th><?php _e( 'Order', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_order" value="asp_archive_hide_filter_order"<?php checked( 'asp_archive_hide_filter_order', get_option( 'asp_archive_hide_filter_order' ) ); ?> /><span class="asp-slider round"></span></label>Remove
                     <p>Remove the order filter dropdown from the filter bar.</p>

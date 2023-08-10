@@ -46,6 +46,11 @@ global $asp_active_tab;
                                               <span class="asp-tooltip-text">Create a custom name and slug for sermons. Example: messages</span>
                                           </div>
                                         </li>
+                                        <li class="asp-tooltip">Sermon Label
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Change the default Sermon label. Example: "Messages"</span>
+                                          </div>
+                                        </li>
                                         <li class="asp-tooltip">Speaker Label
                                           <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
                                               <span class="asp-tooltip-text">Change the default Speaker label. Example: "Preacher"</span>
@@ -88,6 +93,16 @@ global $asp_active_tab;
                                           </div>
                                         </li>
                                         <li class="table-header">Single Sermon</li>
+                                        <li class="asp-tooltip">Bible Passages
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Add a bible passage reference to sermons that automatically links to Bible Gateway.</span>
+                                          </div>
+                                        </li>
+                                        <li class="asp-tooltip">Bible Version and Translation
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Customize the bible passage version and translation.</span>
+                                          </div>
+                                        </li>
                                         <li class="asp-tooltip">Sermon Sidebar
                                           <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
                                               <span class="asp-tooltip-text">Display a sibebar on the sermon single page.</span>
@@ -104,6 +119,16 @@ global $asp_active_tab;
                                           </div>
                                         </li>
                                         <li class="table-header">Archive</li>
+                                        <li class="asp-tooltip">Display Series Details
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Display series image, title, and description above sermons on the single series page.</span>
+                                          </div>
+                                        </li>
+                                        <li class="asp-tooltip">Display Speaker Details
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Display speaker image, position, social links, name, and description above sermons on the single speaker page.</span>
+                                          </div>
+                                        </li>
                                         <li class="asp-tooltip">Per Page Count
                                           <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
                                               <span class="asp-tooltip-text">The number of sermons you would like to display before pagination is enabled.</span>
@@ -139,6 +164,12 @@ global $asp_active_tab;
                                               <span class="asp-tooltip-text">Remove the series filter dropdown from the filter bar.</span>
                                           </div>
                                         </li>
+                                        <li class="table-header">Misc</li>
+                                        <li class="asp-tooltip">Hide Meta Box Fields
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Simplify the edit sermon page by hiding meta fields your church doesn't use.</span>
+                                          </div>
+                                        </li>
                                         <li class="table-header">Shortcodes</li>
                                         <li class="asp-tooltip">Sermon Shortcodes
                                           <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
@@ -148,6 +179,16 @@ global $asp_active_tab;
                                         <li class="asp-tooltip">Series Shortcodes
                                           <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
                                               <span class="asp-tooltip-text">Display latest series anywhere on your website using our parameter shortodes.</span>
+                                          </div>
+                                        </li>
+                                        <li class="asp-tooltip">Speakers Shortcodes
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Display a beautiful grid view of all speakers that links to their sermons.</span>
+                                          </div>
+                                        </li>
+                                        <li class="asp-tooltip">Widget Shortcodes
+                                          <div class="asp-tooltip"><img src="<?php echo plugins_url( 'assets/information.png', __FILE__ ); ?>"/>
+                                              <span class="asp-tooltip-text">Display beautiful widgets to add throughout your churches website.</span>
                                           </div>
                                         </li>
                                     </ul>
@@ -160,24 +201,33 @@ global $asp_active_tab;
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li class="table-header" style="color: #f2eee3!important;">-</li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li class="table-header" style="color: #f2eee3!important;">-</li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
-                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li class="table-header" style="color: #f2eee3!important;">-</li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li class="table-header" style="color: #f2eee3!important;">-</li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li class="table-header" style="color: #f2eee3!important;">-</li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li class="table-header" style="color: #f2eee3!important;">-</li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li class="table-header" style="color: #f2eee3!important;">-</li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
+                                        <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                         <li><img src="<?php echo plugins_url( 'assets/check.png', __FILE__ ); ?>"/></li>
                                     </ul>

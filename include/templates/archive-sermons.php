@@ -120,19 +120,6 @@ if (!empty($_GET['sermon_series'])) {
 
 						?>
 
-						<!-- Criteria box -->
-
-            <?php if(empty($asp_hide_filtering) && empty($asp_hide_criteria_box)) { ?>
-						<?php if(isset($selected_speaker_name) || isset($selected_topics_name) || isset($selected_series_name)) { ?>
-								<div class="asp-criteria-box">
-								<p class="asp-selected-title"><?php _e( 'Filtered by', 'advanced-sermons' ) ?>:</p>
-								<?php if(isset($selected_speaker_name)) { echo "<p class='asp-selected-speaker'>$speaker_label: $selected_speaker_name</p>"; } ?>
-								<?php if(isset($selected_topics_name)) { echo "<p class='asp-selected-topic'>$topic_label: $selected_topics_name</p>"; } ?>
-								<?php if(isset($selected_series_name)) { echo "<p class='asp-selected-series'>Series: $selected_series_name</p>"; } ?>
-								</div>
-						<?php } ?>
-            <?php } ?>
-
 						<!-- Filter bar -->
 
             <div class="sermon-filter-holder <?php if(empty($asp_hide_filtering)) { echo 'show-filter-bar'; } ?>">
@@ -148,10 +135,23 @@ if (!empty($_GET['sermon_series'])) {
 							 	<?php } ?>
             </div>
 
+						<!-- Criteria box -->
+
+						<?php if(empty($asp_hide_filtering) && empty($asp_hide_criteria_box)) { ?>
+						<?php if(isset($selected_speaker_name) || isset($selected_topics_name) || isset($selected_series_name)) { ?>
+								<div class="asp-criteria-box">
+								<p class="asp-selected-title"><?php _e( 'Filtered by', 'advanced-sermons' ) ?>:</p>
+								<?php if(isset($selected_speaker_name)) { echo "<p class='asp-selected-speaker'>$speaker_label: $selected_speaker_name</p>"; } ?>
+								<?php if(isset($selected_topics_name)) { echo "<p class='asp-selected-topic'>$topic_label: $selected_topics_name</p>"; } ?>
+								<?php if(isset($selected_series_name)) { echo "<p class='asp-selected-series'>Series: $selected_series_name</p>"; } ?>
+								</div>
+						<?php } ?>
+						<?php } ?>
+
             <!-- Archive filter error message -->
 
             <div class="sermon-filter-error">
-            <?php if ($post->post_type == 'sermons') {
+            <?php if (have_posts()) {
                   // Do nothing
             } else {
               echo '<p>No results for your criteria. Please select a different filter combination.</p>';
@@ -160,6 +160,8 @@ if (!empty($_GET['sermon_series'])) {
 
 						<?php do_action( 'asp_hook_archive_after_filter_bar' ); ?>
 
+						<!-- Filter Details -->
+						<?php do_action( 'asp_filter_details' ); ?>
 
             <!-- Archive Content Section -->
 

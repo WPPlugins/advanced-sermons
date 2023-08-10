@@ -18,6 +18,7 @@ register_setting( 'asp-general-settings', 'asp_general_disable_view_count' );
 // Register Design Settings Fields
 
 register_setting( 'asp-design-settings', 'asp_design_body_color' );
+register_setting( 'asp-design-settings', 'asp_design_element_background' );
 register_setting( 'asp-design-settings', 'asp_design_heading_h1_color' );
 register_setting( 'asp-design-settings', 'asp_design_heading_h1_size' );
 register_setting( 'asp-design-settings', 'asp_design_heading_h1_height' );
@@ -101,5 +102,11 @@ register_setting( 'asp-archive-settings', 'asp_archive_read_more' );
 register_setting( 'asp-archive-settings', 'asp_archive_excerpt_length' );
 register_setting( 'asp-archive-settings', 'asp_archive_hide_filtering' );
 register_setting( 'asp-archive-settings', 'asp_archive_hide_criteria_box' );
+
+
+// Register Misc Settings Fields
+
+register_setting( 'asp-misc-settings', 'asp_misc_font_awesome' );
+
 
 }

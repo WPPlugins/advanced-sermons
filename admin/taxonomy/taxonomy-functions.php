@@ -3,6 +3,7 @@
 // File that creates image upload for sermon taxamonies
 
 require( plugin_dir_path( __FILE__ ) . 'speaker-image.php');
+require( plugin_dir_path( __FILE__ ) . 'speaker-meta.php');
 require( plugin_dir_path( __FILE__ ) . 'series-image.php');
 
 
