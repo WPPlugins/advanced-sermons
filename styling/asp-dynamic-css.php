@@ -1,6 +1,5 @@
 <?php
 
-
 // Dynamic Sermon CSS Styling
 
 function asp_dynamic_css() { ?>

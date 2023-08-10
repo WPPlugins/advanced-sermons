@@ -5,7 +5,7 @@ Plugin Name: Advanced Sermons
 Plugin URI: https://advancedsermons.com/
 Description: A beautiful. mordern WordPress sermon plugin for church websites. Add audio and video sermons, manager speakers, series, and more.
 Author: WP Codeus
-Version: 2.6
+Version: 2.7
 Author URI: https://wpcodeus.com/
 License: GPL2
 Text Domain: advanced-sermons

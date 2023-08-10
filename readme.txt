@@ -2,14 +2,16 @@
 Contributors: wpcodeus
 Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.5.0
-Tested up to: 5.7
-Stable tag: 2.6
+Tested up to: 6.2
+Stable tag: 2.7
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a new beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
+<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
 
-Would you like to see the plugin in action before installing it? We have a <a href="https://advancedsermons.com/sermons/" target="_blank">Advanced Sermons demo website</a> showcasing all of it features!
+Would you like to see Advanced Sermons in action before installing it? We have a <a href="https://advancedsermons.com/sermons/" target="_blank">Advanced Sermons demo website</a> showcasing all of it features!
+
+Have a feature idea or want to see our roadmap? Submit your ideas and view our future development plans <a href="https://feedback.advancedsermons.com/b/507lrxm1/feature-requests" target="_blank">here</a>.
 
 == Multiple Sermon Layouts ==
 
@@ -97,6 +99,9 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
 == Changelog ==
+
+= 2.7 =
+* Fix: Modified sermon post type rewrite rules.
 
 = 2.6 =
 * Updated: Optimized translatable text.
