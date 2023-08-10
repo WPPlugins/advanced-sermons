@@ -1,16 +1,10 @@
 <?php
 
-function asp_archive_filter_template() {
+// Archive Filter Orderby
 
-$asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' );
-$asp_hide_filter_order = get_option( 'asp_archive_hide_filter_order' );
-$asp_hide_filter_speaker = get_option( 'asp_archive_hide_filter_speaker' );
-$asp_hide_filter_topic = get_option( 'asp_archive_hide_filter_topic' );
-$asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
-
-?>
-
-<form class='asp-archive-filter'>
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_orderby', 10 );
+function asp_archive_filter_orderby() {
+$asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' ); ?>
 
 		<!-- Orderby Filter -->
 		<?php if (empty($asp_hide_filter_orderby)) { ?>
@@ -26,7 +20,16 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
 				}
 				?>
 		</select>
-		<?php } ?>
+
+		<?php }
+}
+
+
+// Archive Filter Order
+
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_order', 20 );
+function asp_archive_filter_order() {
+$asp_hide_filter_order = get_option( 'asp_archive_hide_filter_order' ); ?>
 
 		<!-- Order Filter -->
 		<?php if (empty($asp_hide_filter_order)) { ?>
@@ -41,9 +44,17 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
 				}
 				?>
 		</select>
-		<?php } ?>
+
+	<?php }
+}
 
 
+// Archive Filter Paged
+
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_paged', 20 );
+function asp_archive_filter_paged() { ?>
+
+		<!-- Paged Filter -->
 		<select name="paged" class="asp-filter-paged" style="display: none!important;">
 			  <?php
 				global $paged;
@@ -56,6 +67,15 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
 			  ?>
 		</select>
 
+<?php }
+
+
+// Archive Filter Speaker
+
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_speaker', 30 );
+function asp_archive_filter_speaker() {
+$asp_hide_filter_speaker = get_option( 'asp_archive_hide_filter_speaker' ); ?>
+
 		<!-- Get sermon speaker data -->
     <?php
 		if (empty($asp_hide_filter_speaker)) {
@@ -63,9 +83,17 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
     $args = array('orderby'=>'name','hide_empty'=>true);
     $select = asp_filter_terms_dropdown_speaker($taxonomies, $args);
     $select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
-    					echo $select;
+    			echo $select;
 		}
-		?>
+}
+
+
+// Archive Filter Topic
+
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_topic', 40 );
+function asp_archive_filter_topic() {
+$asp_hide_filter_topic = get_option( 'asp_archive_hide_filter_topic' ); ?>
+
 
 		<!-- Get sermon topic data -->
 		<?php
@@ -74,9 +102,16 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
 		$args = array('orderby'=>'name','hide_empty'=>true);
 		$select = asp_filter_terms_dropdown_topic($taxonomies, $args);
 		$select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
-							echo $select;
-	  }
-		?>
+					echo $select;
+		}
+}
+
+
+// Archive Filter Series
+
+add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_series', 50 );
+function asp_archive_filter_series() {
+$asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' ); ?>
 
 		<!-- Get sermon series data -->
     <?php
@@ -86,13 +121,5 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
     $select = asp_filter_terms_dropdown_series($taxonomies, $args);
     $select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
     			echo $select;
-	  }
-		?>
-
-		<!-- Action hook to add new fields to filter bar -->
-		<?php do_action( 'asp_hook_filter_bar_fields' ); ?>
-
-		<input type='submit' name='asp_filter_submit' value='<?php _e( 'Filter', 'advanced-sermons' ); ?>'>
-</form>
-
-<?php }
+		}
+}

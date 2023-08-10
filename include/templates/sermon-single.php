@@ -94,6 +94,8 @@ setSermonsViews(get_the_ID());
 						}
 						?>
 
+                <?php do_action( 'asp_hook_sermon_single_top' ); ?>
+
                 <!-- Sermon Header Section -->
 
                 <div class='sermon-info'>

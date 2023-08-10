@@ -8,6 +8,7 @@ include( plugin_dir_path( __FILE__ ) . 'design.php');
 include( plugin_dir_path( __FILE__ ) . 'single-sermon.php');
 include( plugin_dir_path( __FILE__ ) . 'archive.php');
 include( plugin_dir_path( __FILE__ ) . 'shortcodes.php');
+include( plugin_dir_path( __FILE__ ) . 'customization.php');
 
 // Pro Feature template files
 

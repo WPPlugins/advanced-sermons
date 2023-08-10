@@ -2,8 +2,8 @@
 Contributors: wpcodeus
 Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.5.0
-Tested up to: 5.2.3
-Stable tag: 1.9
+Tested up to: 5.3
+Stable tag: 2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -132,6 +132,10 @@ Not yet as a network activated plugin, however you can install it individually o
 
 
 == Changelog ==
+
+= 2.1 =
+* New: Customization menu items for developers to add custom options to Advanced Sermons
+* New: Added more hooks for developers
 
 = 2.0 =
 * Updated: Ready for WordPress 5.3

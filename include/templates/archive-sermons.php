@@ -43,6 +43,7 @@ if (!empty($sermon_label)) {
 }
 global $post;
 
+
 // Handles archive excerpt length
 asp_sermon_excerpt_functions();
 // Handles sermon view count
@@ -52,19 +53,19 @@ setSermonsViews(get_the_ID());
 // Get filtered criteria values
 
 if (!empty($_GET['sermon_speaker'])) {
-$selected_speaker = $_GET['sermon_speaker'];
-$selected_speaker_slug = get_term_by('slug', "$selected_speaker", 'sermon_speaker');
-$selected_speaker_name = $selected_speaker_slug->name;
+		$selected_speaker = $_GET['sermon_speaker'];
+		$selected_speaker_slug = get_term_by('slug', "$selected_speaker", 'sermon_speaker');
+		$selected_speaker_name = $selected_speaker_slug->name;
 }
 if (!empty($_GET['sermon_topics'])) {
-$selected_topics = $_GET['sermon_topics'];
-$selected_topics_slug = get_term_by('slug', "$selected_topics", 'sermon_topics');
-$selected_topics_name = $selected_topics_slug->name;
+		$selected_topics = $_GET['sermon_topics'];
+		$selected_topics_slug = get_term_by('slug', "$selected_topics", 'sermon_topics');
+		$selected_topics_name = $selected_topics_slug->name;
 }
 if (!empty($_GET['sermon_series'])) {
-$selected_series = $_GET['sermon_series'];
-$selected_series_slug = get_term_by('slug', "$selected_series", 'sermon_series');
-$selected_series_name = $selected_series_slug->name;
+		$selected_series = $_GET['sermon_series'];
+		$selected_series_slug = get_term_by('slug', "$selected_series", 'sermon_series');
+		$selected_series_name = $selected_series_slug->name;
 }
 
 
@@ -80,18 +81,18 @@ $selected_series_name = $selected_series_slug->name;
     <div class="sermon-title-holder">
         <div class="sermon-featured-image">
             <?php if ( is_post_type_archive( 'sermons' ) && !is_tax( 'sermon_speaker' ) && !is_tax( 'sermon_topics' ) &&  !is_tax( 'sermon_series' ) ) { ?>
-            <div class="sermon-title"><h1><?php _e( "{$sermon_label}s", "advanced-sermons" ) ?></h1></div>
+            		<div class="sermon-title"><h1><?php _e( "{$sermon_label}s", "advanced-sermons" ) ?></h1></div>
             <?php } ?>
             <?php if ( is_post_type_archive( 'sermons' ) && is_tax( 'sermon_speaker' ) ) { ?>
-            <div class="sermon-title"><h1><?php _e( "$speaker_label", 'advanced-sermons' ); ?>: <?php if(!empty($selected_speaker)) { echo $selected_speaker_name; } ?></h1></div>
+            		<div class="sermon-title"><h1><?php _e( "$speaker_label", 'advanced-sermons' ); ?>: <?php if(!empty($selected_speaker)) { echo $selected_speaker_name; } ?></h1></div>
             <?php } ?>
             <?php if ( is_post_type_archive( 'sermons' ) && is_tax( 'sermon_topics' ) ) {
-            $sermon_topic = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "names")); ?>
-            <div class="sermon-title"><h1><?php _e( "$topic_label", 'advanced-sermons' ); ?>: <?php if(!empty($sermon_topic[0])) { print_r($sermon_topic[0]); } ?></h1></div>
+            		$sermon_topic = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "names")); ?>
+            		<div class="sermon-title"><h1><?php _e( "$topic_label", 'advanced-sermons' ); ?>: <?php if(!empty($sermon_topic[0])) { print_r($sermon_topic[0]); } ?></h1></div>
             <?php } ?>
             <?php if ( is_post_type_archive( 'sermons' ) && is_tax( 'sermon_series' ) ) {
-            $sermon_series = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "names")); ?>
-            <div class="sermon-title"><h1><?php _e( 'Series:', 'advanced-sermons' ) ?> <?php if(!empty($sermon_series[0])) { print_r($sermon_series[0]); } ?></h1></div>
+            		$sermon_series = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "names")); ?>
+            		<div class="sermon-title"><h1><?php _e( 'Series:', 'advanced-sermons' ) ?> <?php if(!empty($sermon_series[0])) { print_r($sermon_series[0]); } ?></h1></div>
             <?php } ?>
         </div>
     </div>
@@ -119,25 +120,32 @@ $selected_series_name = $selected_series_slug->name;
 
 						?>
 
-            <!-- Archive filter section -->
-
 						<!-- Criteria box -->
 
             <?php if(empty($asp_hide_filtering) && empty($asp_hide_criteria_box)) { ?>
 						<?php if(isset($selected_speaker_name) || isset($selected_topics_name) || isset($selected_series_name)) { ?>
-						<div class="asp-criteria-box">
-						<p class="asp-selected-title"><?php _e( 'Filtered by', 'advanced-sermons' ) ?>:</p>
-						<?php if(isset($selected_speaker_name)) { echo "<p class='asp-selected-speaker'>$speaker_label: $selected_speaker_name</p>"; } ?>
-						<?php if(isset($selected_topics_name)) { echo "<p class='asp-selected-topic'>$topic_label: $selected_topics_name</p>"; } ?>
-						<?php if(isset($selected_series_name)) { echo "<p class='asp-selected-series'>Series: $selected_series_name</p>"; } ?>
-						</div>
+								<div class="asp-criteria-box">
+								<p class="asp-selected-title"><?php _e( 'Filtered by', 'advanced-sermons' ) ?>:</p>
+								<?php if(isset($selected_speaker_name)) { echo "<p class='asp-selected-speaker'>$speaker_label: $selected_speaker_name</p>"; } ?>
+								<?php if(isset($selected_topics_name)) { echo "<p class='asp-selected-topic'>$topic_label: $selected_topics_name</p>"; } ?>
+								<?php if(isset($selected_series_name)) { echo "<p class='asp-selected-series'>Series: $selected_series_name</p>"; } ?>
+								</div>
 						<?php } ?>
             <?php } ?>
 
 						<!-- Filter bar -->
 
             <div class="sermon-filter-holder <?php if(empty($asp_hide_filtering)) { echo 'show-filter-bar'; } ?>">
-            <?php if (empty($asp_hide_filtering)) { asp_archive_filter_template(); } ?>
+            		<?php if (empty($asp_hide_filtering)) { ?>
+
+								<form class='asp-archive-filter'>
+
+								<?php do_action( 'asp_hook_filter_bar_fields' ); ?>
+
+								<input type='submit' name='asp_filter_submit' value='<?php _e( 'Filter', 'advanced-sermons' ); ?>'>
+								</form>
+
+							 	<?php } ?>
             </div>
 
             <!-- Archive filter error message -->
@@ -150,6 +158,9 @@ $selected_series_name = $selected_series_slug->name;
             } ?>
             </div>
 
+						<?php do_action( 'asp_hook_archive_after_filter_bar' ); ?>
+
+
             <!-- Archive Content Section -->
 
             <ul class="sermon-archive-holder">
@@ -160,6 +171,9 @@ $selected_series_name = $selected_series_slug->name;
             <?php  $sermon_topic = wp_get_post_terms($post->ID, 'sermon_topics', array("fields" => "names")); ?>
             <?php  $sermon_speaker_slug = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "slugs")); ?>
             <?php  $sermon_series_slug = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "slugs")); ?>
+
+
+								<?php do_action( 'asp_hook_archive_have_posts_top' ); ?>
 
 
                 <!-- Archive single template -->
@@ -193,10 +207,14 @@ $selected_series_name = $selected_series_slug->name;
 
                 </li>
 
+								<?php do_action( 'asp_hook_archive_have_posts_bottom' ); ?>
+
 		            <?php endwhile; ?>
 		            <?php wp_reset_postdata(); ?>
 		            <?php endif; ?>
+
 	          </ul>
+
 
 						<!-- Sermon Pagination -->
 
@@ -214,6 +232,7 @@ $selected_series_name = $selected_series_slug->name;
 		<?php do_action( 'asp_hook_archive_bottom_holder' ); ?>
 
 </div>
+
 
 <!-- Archive get footer -->
 

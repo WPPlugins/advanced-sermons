@@ -3,8 +3,8 @@
 
 // Include sermon sidebar template
 
-include( plugin_dir_path( __FILE__ ) . 'sections/archive-filter.php');
-include( plugin_dir_path( __FILE__ ) . 'sections/sermon-video-template.php');
+require( plugin_dir_path( __FILE__ ) . 'sections/archive-filter.php');
+require( plugin_dir_path( __FILE__ ) . 'sections/sermon-video-template.php');
 
 
 // Template for displaying a single sermons
