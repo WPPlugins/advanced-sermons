@@ -23,7 +23,7 @@ function asp_backend_javascript() {
 add_action('admin_menu', 'asp_setup_settings_menu');
 function asp_setup_settings_menu()
 {
-		add_submenu_page( 'edit.php?post_type=sermons', 'General Settings', 'General Settings', 'manage_options', 'asp-settings', 'asp_settings');
+		add_submenu_page( 'edit.php?post_type=sermons', 'Settings', 'Settings', 'manage_options', 'asp-settings', 'asp_settings');
 
 		// Show Buy Pro Version if pro version is not installed
 		if (!is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
@@ -140,47 +140,24 @@ add_action( 'admin_enqueue_scripts', 'asp_load_media_files' );
 
 add_action('admin_bar_menu', 'asp_admin_bar_manage_sermons', 70);
 function asp_admin_bar_manage_sermons($admin_bar){
+		global $asp_archive_slug, $asp_speaker_label, $asp_topic_label, $asp_sermon_label;
 		$asp_toolbar_menu = get_option( 'asp_general_toolbar_menu' );
-		$sermon_label = get_option( 'asp_general_sermon_label' );
-		$speaker_label = get_option( 'asp_general_speaker_label' );
-		$topic_label = get_option( 'asp_general_topic_label' );
-		if (!empty($sermon_label)) {
-				$sermon_label = $sermon_label;
-				$sermon_label_slug = strtolower("$sermon_label");
-		} else {
-				$sermon_label = 'Sermon';
-				$sermon_label_slug = strtolower("Sermon");
-		}
-		if (!empty($speaker_label)) {
-				$speaker_label = $speaker_label;
-				$speaker_label_slug = strtolower($speaker_label);
-		} else {
-				$speaker_label = 'Speaker';
-				$speaker_label_slug = strtolower("Speaker");
-		}
-		if (!empty($topic_label)) {
-				$topic_label = $topic_label;
-				$topic_label_slug = strtolower("$topic_label");
-		} else {
-				$topic_label = 'Topic';
-				$topic_label_slug = strtolower("Topic");
-		}
 		if (empty($asp_toolbar_menu)) {
 		    $admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons',
-		        'title' => "Manage {$sermon_label}s",
+		        'title' => "Manage {$asp_sermon_label}s",
 		        'href'  => '/wp-admin/edit.php?post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("Manage {$sermon_label}s"),
+		            'title' => __("Manage {$asp_sermon_label}s"),
 		        ),
 		    ));
 		    $admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-all',
 		        'parent' => 'asp-sermons',
-		        'title' => "All {$sermon_label}s",
+		        'title' => "All {$asp_sermon_label}s",
 		        'href'  => '/wp-admin/edit.php?post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("All {$sermon_label}s"),
+		            'title' => __("All {$asp_sermon_label}s"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-all-link'
 		        ),
@@ -188,10 +165,10 @@ function asp_admin_bar_manage_sermons($admin_bar){
 		    $admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-new',
 		        'parent' => 'asp-sermons',
-		        'title' => "Add $sermon_label",
+		        'title' => "Add $asp_sermon_label",
 		        'href'  => '/wp-admin/post-new.php?post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("Add $sermon_label"),
+		            'title' => __("Add $asp_sermon_label"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-new-link'
 		        ),
@@ -199,10 +176,10 @@ function asp_admin_bar_manage_sermons($admin_bar){
 				$admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-speakers',
 		        'parent' => 'asp-sermons',
-		        'title' => "{$speaker_label}s",
+		        'title' => "{$asp_speaker_label}s",
 		        'href'  => '/wp-admin/edit-tags.php?taxonomy=sermon_speaker&post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("{$speaker_label}s"),
+		            'title' => __("{$asp_speaker_label}s"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-speakers-link'
 		        ),
@@ -210,10 +187,10 @@ function asp_admin_bar_manage_sermons($admin_bar){
 				$admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-topics',
 		        'parent' => 'asp-sermons',
-		        'title' => "{$topic_label}s",
+		        'title' => "{$asp_topic_label}s",
 		        'href'  => '/wp-admin/edit-tags.php?taxonomy=sermon_topics&post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("{$topic_label}s"),
+		            'title' => __("{$asp_topic_label}s"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-topics-link'
 		        ),
@@ -234,14 +211,40 @@ function asp_admin_bar_manage_sermons($admin_bar){
 						$admin_bar->add_menu( array(
 								'id'    => 'asp-sermons-settings',
 								'parent' => 'asp-sermons',
-								'title' => 'General Settings',
+								'title' => 'Settings',
 								'href'  => '/wp-admin/edit.php?post_type=sermons&page=asp-settings',
 								'meta'  => array(
-										'title' => __('General Settings'),
+										'title' => __('Settings'),
 										'target' => '_self',
 										'class' => 'asp-sermons-settings-link'
 								),
 						));
 				}
+				$admin_bar->add_menu( array(
+						'id'    => 'asp-sermons-archive',
+						'parent' => 'asp-sermons',
+						'title' => "Archive Page",
+						'href'  => get_home_url(). "/" . "$asp_archive_slug",
+						'meta'  => array(
+								'title' => __("Archive Page"),
+								'target' => '_self',
+								'class' => 'asp-sermons-archive-link'
+						),
+				));
 		}
 }
+
+
+// Display sermons by date in admin
+
+function asp_admin_order_sermons($query) {
+  if($query->is_admin) {
+
+        if ($query->get('post_type') == 'sermons') {
+          $query->set('orderby', 'date');
+          $query->set('order', 'DESC');
+        }
+  }
+  return $query;
+}
+add_filter('pre_get_posts', 'asp_admin_order_sermons');

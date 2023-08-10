@@ -17,7 +17,11 @@ $asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' ); ?>
 						'rand' => __('Random Order', 'advanced-sermons'),
 				);
 				foreach( $orderby_options as $value => $label ) {
-					 	 echo "<option ".selected( $_GET['orderby'], $value )." value='$value'>$label</option>";
+				    if ( !empty( $_GET['orderby'] ) ) {
+					 	 		echo "<option ".selected( $_GET['orderby'], $value )." value='$value'>$label</option>";
+					 } else {
+						    echo "<option value='$value'>$label</option>";
+					 }
 				}
 				?>
 		</select>
@@ -41,7 +45,11 @@ $asp_hide_filter_order = get_option( 'asp_archive_hide_filter_order' ); ?>
 						'ASC' => __('Asc', 'advanced-sermons'),
 				);
 				foreach( $order_options as $value => $label ) {
-						 echo "<option ".selected( $_GET['order'], $value )." value='$value'>$label</option>";
+					 if ( !empty( $_GET['order'] ) ) {
+								echo "<option ".selected( $_GET['order'], $value )." value='$value'>$label</option>";
+					 } else {
+								echo "<option value='$value'>$label</option>";
+					 }
 				}
 				?>
 		</select>
@@ -63,7 +71,11 @@ function asp_archive_filter_paged() { ?>
 		         'paged' => $paged,
 				);
 				foreach( $order_options as $value => $label ) {
-						  echo "<option ".selected( $_GET['order'], $value )." value='$value'>$label</option>";
+						if ( !empty( $_GET['order'] ) ) {
+								 echo "<option ".selected( $_GET['order'], $value )." value='$value'>$label</option>";
+						} else {
+								 echo "<option value='$value'>$label</option>";
+						}
 				}
 			  ?>
 		</select>
@@ -80,8 +92,8 @@ $asp_hide_filter_speaker = get_option( 'asp_archive_hide_filter_speaker' ); ?>
 		<!-- Get sermon speaker data -->
     <?php
 		if (empty($asp_hide_filter_speaker)) {
-    $taxonomies = array('sermon_speaker'); //CHANGE ME!
-    $args = array('orderby'=>'name','hide_empty'=>true);
+    $taxonomies = array('sermon_speaker');
+    $args = array('orderby'=>'name','hide_empty'=>true, 'order' => 'ASC');
     $select = asp_filter_terms_dropdown_speaker($taxonomies, $args);
     $select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
     			echo $select;
@@ -99,8 +111,8 @@ $asp_hide_filter_topic = get_option( 'asp_archive_hide_filter_topic' ); ?>
 		<!-- Get sermon topic data -->
 		<?php
 		if (empty($asp_hide_filter_topic)) {
-		$taxonomies = array('sermon_topics'); //CHANGE ME!
-		$args = array('orderby'=>'name','hide_empty'=>true);
+		$taxonomies = array('sermon_topics');
+		$args = array('orderby'=>'term_id','hide_empty'=>true, 'order' => 'DESC');
 		$select = asp_filter_terms_dropdown_topic($taxonomies, $args);
 		$select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
 					echo $select;
@@ -117,10 +129,35 @@ $asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' ); ?>
 		<!-- Get sermon series data -->
     <?php
 		if (empty($asp_hide_filter_series)) {
-    $taxonomies = array('sermon_series'); //CHANGE ME!
-    $args = array('orderby'=>'name','hide_empty'=>true);
+    $taxonomies = array('sermon_series');
+    $args = array('orderby'=>'term_id','hide_empty'=>true, 'order' => 'DESC');
     $select = asp_filter_terms_dropdown_series($taxonomies, $args);
     $select = preg_replace("#<select([^>]*)>#", "<select$1>", $select);
     			echo $select;
 		}
+}
+
+
+// Archive Filter Criteria Box
+
+add_action( 'asp_hook_filter_criteria_box', 'asp_filter_criteria_box', 10 );
+function asp_filter_criteria_box() {
+
+global $post, $asp_speaker_label, $asp_topic_label;
+$asp_hide_filtering = get_option( 'asp_archive_hide_filtering' );
+$asp_hide_criteria_box = get_option( 'asp_archive_hide_criteria_box' );
+if (!empty($_GET['sermon_speaker'])) { $selected_speaker = $_GET['sermon_speaker']; $selected_speaker_slug = get_term_by('slug', "$selected_speaker", 'sermon_speaker'); $selected_speaker_name = $selected_speaker_slug->name; }
+if (!empty($_GET['sermon_topics'])) { $selected_topics = $_GET['sermon_topics']; $selected_topics_slug = get_term_by('slug', "$selected_topics", 'sermon_topics'); $selected_topics_name = $selected_topics_slug->name; }
+if (!empty($_GET['sermon_series'])) { $selected_series = $_GET['sermon_series']; $selected_series_slug = get_term_by('slug', "$selected_series", 'sermon_series'); $selected_series_name = $selected_series_slug->name; }
+
+if(empty($asp_hide_filtering) && empty($asp_hide_criteria_box)) {
+if(isset($selected_speaker_name) || isset($selected_topics_name) || isset($selected_series_name)) { ?>
+		<div class="asp-criteria-box">
+				<p class="asp-selected-title"><?php _e( 'Filtered by', 'advanced-sermons' ); ?>:</p>
+				<?php if(isset($selected_speaker_name)) { ?><p class='asp-selected-speaker'><?php _e( "$asp_speaker_label", "advanced-sermons" ); ?>: <?php echo $selected_speaker_name ?></p><?php } ?>
+				<?php if(isset($selected_topics_name)) { ?><p class='asp-selected-topic'><?php _e( "$asp_topic_label", "advanced-sermons" ); ?>: <?php echo $selected_topics_name ?></p><?php } ?>
+				<?php if(isset($selected_series_name)) { ?><p class='asp-selected-series'><?php _e( "Series", "advanced-sermons" ); ?>: <?php echo $selected_series_name ?></p><?php } ?>
+		</div>
+<?php }
+	 }
 }

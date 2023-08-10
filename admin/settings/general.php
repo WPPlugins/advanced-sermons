@@ -82,7 +82,7 @@ global $asp_active_tab;
 
 										<tr class="asp-pro-version">
 										<th><?php _e( 'Sermon Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
-										<td><input type="text" placeholder="" name="asp_general_sermon_label" value="<?php echo esc_attr( get_option('asp_general_sermon_label') ?: 'Sermon' ); ?>" size="50" />
+										<td><input type="text" placeholder="" name="asp_general_sermon_label" value="<?php echo esc_attr( get_option('asp_general_sermon_label') ); ?>" size="50" />
 										<p>
 										Change the default Sermon label. Example: "Message".
 										</p>
@@ -91,7 +91,7 @@ global $asp_active_tab;
 
 										<tr class="asp-pro-version">
 										<th><?php _e( 'Speaker Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
-										<td><input type="text" placeholder="" name="asp_general_speaker_label" value="<?php echo esc_attr( get_option('asp_general_speaker_label') ?: 'Speaker' ); ?>" size="50" />
+										<td><input type="text" placeholder="" name="asp_general_speaker_label" value="<?php echo esc_attr( get_option('asp_general_speaker_label') ); ?>" size="50" />
 										<p>
 										Change the default Speaker label. Example: "Preacher".
 										</p>
@@ -100,7 +100,7 @@ global $asp_active_tab;
 
 										<tr class="asp-pro-version">
 										<th><?php _e( 'Topic Label', 'advanced-sermons' ); ?><p>Enter capitalized <strong>nonplural</strong> label</p></th>
-										<td><input type="text" placeholder="" name="asp_general_topic_label" value="<?php echo esc_attr( get_option('asp_general_topic_label') ?: 'Topic' ); ?>" size="50" />
+										<td><input type="text" placeholder="" name="asp_general_topic_label" value="<?php echo esc_attr( get_option('asp_general_topic_label') ); ?>" size="50" />
 										<p>
 										Change the default Topic label. Example: "Passage".
 										</p>

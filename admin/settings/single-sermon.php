@@ -122,11 +122,11 @@ global $asp_active_tab;
                   </tr>
 
                   <tr class="asp-pro-version">
-                  <th><?php _e( 'Sermon Sibebar', 'advanced-sermons' ); ?></th>
+                  <th><?php _e( 'Sermon Sidebar', 'advanced-sermons' ); ?></th>
                   <td>
                   <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_enable_sidebar" value="enable-sidebar"<?php checked( 'enable-sidebar', get_option( 'asp_single_sermon_enable_sidebar' ) ); ?> /><span class="asp-slider round"></span></label>Enable
                   <p>
-                  Enable this if you would like to display a sibebar on the sermon single page. (You can customize the 'Sermon Sibebar' under <a href="/wp-admin/widgets.php" target="_blank">Widgets</a>)
+                  Enable this if you would like to display a sidebar on the sermon single page. (You can customize the 'Sermon Sidebar' under <a href="/wp-admin/widgets.php" target="_blank">Widgets</a>)
                   </p>
                   </td>
                   </tr>

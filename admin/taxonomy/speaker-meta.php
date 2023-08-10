@@ -30,8 +30,8 @@ function asp_speaker_details_add_new_meta() { ?>
         <input type="text" placeholder="Twitter profile URL" name="asp_speaker_meta[speaker_twitter]" id="asp_speaker_meta[speaker_twitter]" value="">
     </div>
     <div class="form-field">
-        <label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'Youtube', 'advanced-sermons' ); ?></label>
-        <input type="text" placeholder="Youtube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="">
+        <label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'YouTube', 'advanced-sermons' ); ?></label>
+        <input type="text" placeholder="YouTube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="">
     </div>
 
 
@@ -87,16 +87,16 @@ function asp_speaker_details_edit_meta($term) {
     </tr>
 
     <tr class="form-field">
-    <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_twitter]"><?php _e( 'Twiiter', 'advanced-sermons' ); ?></label></th>
+    <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_twitter]"><?php _e( 'Twitter', 'advanced-sermons' ); ?></label></th>
         <td>
             <input type="text" placeholder="Twitter profile URL" name="asp_speaker_meta[speaker_twitter]" id="asp_speaker_meta[speaker_twitter]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_twitter'] ) ? esc_attr( $asp_speaker_meta['speaker_twitter'] ) : '' ; ?>">
         </td>
     </tr>
 
     <tr class="form-field">
-    <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'Youtube', 'advanced-sermons' ); ?></label></th>
+    <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'YouTube', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" placeholder="Youtube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_youtube'] ) ? esc_attr( $asp_speaker_meta['speaker_youtube'] ) : '' ; ?>">
+            <input type="text" placeholder="YouTube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_youtube'] ) ? esc_attr( $asp_speaker_meta['speaker_youtube'] ) : '' ; ?>">
         </td>
     </tr>
 

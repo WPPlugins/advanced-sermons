@@ -34,18 +34,22 @@ function asp_sermon_details_metabox_fields() {
     wp_nonce_field( 'wpp_meta_box_nonce', 'meta_box_nonce' );
     $sermonyoutube = get_post_meta($post->ID, 'asp_sermon_youtube', true);
     $sermonvimeo = get_post_meta($post->ID, 'asp_sermon_vimeo', true);
+    $sermonfacebook = get_post_meta($post->ID, 'asp_sermon_facebook', true);
     $sermonmp4 = get_post_meta($post->ID, 'asp_sermon_mp4', true);
     $sermonpdf = get_post_meta($post->ID, 'asp_sermon_pdf', true);
     $soundcloud = get_post_meta($post->ID, 'asp_sermon_soundcloud', true);
     $sermon_bible_passage = get_post_meta($post->ID, 'asp_sermon_bible_passage', true);
+    $sermon_bulletin = get_post_meta($post->ID, 'asp_sermon_bulletin', true);
 
     // Hide meta field options
     $asp_hide_passage_meta = get_option( 'asp_misc_passage_meta' );
     $asp_hide_pdf_meta = get_option( 'asp_misc_pdf_meta' );
     $asp_hide_youtube_meta = get_option( 'asp_misc_youtube_meta' );
     $asp_hide_vimeo_meta = get_option( 'asp_misc_vimeo_meta' );
+    $asp_hide_facebook_meta = get_option( 'asp_misc_facebook_meta' );
     $asp_hide_audio_meta = get_option( 'asp_misc_audio_meta' );
     $asp_hide_soundcloud_meta = get_option( 'asp_misc_soundcloud_meta' );
+    $asp_hide_bulletin_meta = get_option( 'asp_misc_bulletin_meta' );
 
     // Customize label options
     $sermon_label = get_option( 'asp_general_sermon_label' );
@@ -72,24 +76,10 @@ function asp_sermon_details_metabox_fields() {
 
             <?php if (empty($asp_hide_passage_meta)) { ?>
                 <tr class="asp-pro-version asp-meta-box">
-                <th><?php _e( 'Bible Passage', 'advanced-sermons' ) ?>:</th>
+                <th><?php _e( 'Bible Passage', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_bible_passage" id="sermon_bible_passage" value="<?php echo $sermon_bible_passage; ?>" />
                 <p>
                 <?php _e( "Enter the Bible passage for this sermon. Seperate multiple passages with a comma. Example: 1 Corinthians 13:4-8, John 3:16", "advanced-sermons" ) ?>
-                </p>
-                </td>
-                </tr>
-            <?php } ?>
-
-            <!-- PDF Meta Field -->
-
-            <?php if (empty($asp_hide_pdf_meta)) { ?>
-                <tr>
-                <th><?php _e( "$sermon_label PDF", "advanced-sermons" ) ?>:</th>
-                <td><input type="text" name="sermon_pdf" id="sermon_pdf" value="<?php echo $sermonpdf; ?>" />
-                    <input type="button" name="sermon_pdf_button" id="sermon_pdf_button" value="<?php _e( 'Add File' ) ?>" />
-                <p>
-                <?php _e( "Add or paste a PDF link for this $sermon_label_slug.", "advanced-sermons" ) ?>
                 </p>
                 </td>
                 </tr>
@@ -99,7 +89,7 @@ function asp_sermon_details_metabox_fields() {
 
             <?php if (empty($asp_hide_youtube_meta)) { ?>
                 <tr>
-                <th><?php _e( 'YouTube Video', 'advanced-sermons' ) ?>:</th>
+                <th><?php _e( 'YouTube Video', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_youtube" id="sermon_youtube" value="<?php echo $sermonyoutube; ?>" />
                 <p>
                 <?php _e( "Paste a YouTube video link for this $sermon_label_slug.", "advanced-sermons" ) ?>
@@ -108,11 +98,11 @@ function asp_sermon_details_metabox_fields() {
                 </tr>
             <?php } ?>
 
-            <!-- Audio Meta Field -->
+            <!-- Vimeo Meta Field -->
 
             <?php if (empty($asp_hide_vimeo_meta)) { ?>
                 <tr>
-                <th><?php _e( 'Vimeo Video', 'advanced-sermons' ) ?>:</th>
+                <th><?php _e( 'Vimeo Video', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_vimeo" id="sermon_vimeo" value="<?php echo $sermonvimeo; ?>" />
                 <p>
                 <?php _e( "Paste a Vimeo video link for this $sermon_label_slug.", "advanced-sermons" ) ?>
@@ -121,9 +111,24 @@ function asp_sermon_details_metabox_fields() {
                 </tr>
             <?php } ?>
 
+            <!-- Facebook Meta Field -->
+
+            <?php if (empty($asp_hide_facebook_meta)) { ?>
+                <tr class="asp-pro-version asp-meta-box">
+                <th><?php _e( 'Facebook Video', 'advanced-sermons' ) ?></th>
+                <td><input type="text" name="sermon_facebook" id="sermon_facebook" value="<?php echo $sermonfacebook; ?>" />
+                <p>
+                <?php _e( "Paste a Facebook video link for this $sermon_label_slug.", "advanced-sermons" ) ?>
+                </p>
+                </td>
+                </tr>
+            <?php } ?>
+
+            <!-- Audio Meta Field -->
+
             <?php if (empty($asp_hide_audio_meta)) { ?>
                 <tr>
-                <th><?php _e( 'Audio File', 'advanced-sermons' ) ?>:</th>
+                <th><?php _e( 'Audio File', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_mp4" id="sermon_mp4" value="<?php echo $sermonmp4; ?>" />
                   <input type="button" name="sermon_mp4_button" id="sermon_mp4_button" value="<?php _e( 'Add Sermon Audio' ) ?>" />
                 <p>
@@ -137,7 +142,7 @@ function asp_sermon_details_metabox_fields() {
 
             <?php if (empty($asp_hide_soundcloud_meta)) { ?>
                 <tr>
-                <th><?php _e( 'SoundCloud', 'advanced-sermons' ) ?>:</th>
+                <th><?php _e( 'SoundCloud', 'advanced-sermons' ) ?></th>
                 <td><input type="text" name="sermon_soundcloud" id="sermon_soundcloud" value="<?php echo $soundcloud; ?>" />
                 <p>
                 <?php _e( "Paste a SoundCloud audio link for this $sermon_label_slug.", "advanced-sermons" ) ?>
@@ -148,13 +153,42 @@ function asp_sermon_details_metabox_fields() {
 
             <?php do_action( 'asp_hook_sermon_details_metabox_bottom' ); ?>
 
+            <!-- Sermon Notes Meta Field -->
+
+            <?php if (empty($asp_hide_pdf_meta)) { ?>
+                <tr>
+                <th><?php _e( "$sermon_label Notes", "advanced-sermons" ) ?></th>
+                <td><input type="text" name="sermon_pdf" id="sermon_pdf" value="<?php echo $sermonpdf; ?>" />
+                    <input type="button" name="sermon_pdf_button" id="sermon_pdf_button" value="<?php _e( 'Add File' ) ?>" />
+                <p>
+                <?php _e( "Add or paste a sermon notes file link for this $sermon_label_slug.", "advanced-sermons" ) ?>
+                </p>
+                </td>
+                </tr>
+            <?php } ?>
+
+            <!-- Bulletin Meta Field -->
+
+            <?php if (empty($asp_hide_bulletin_meta)) { ?>
+                <tr class="asp-pro-version asp-meta-box">
+                <th><?php _e( "Bulletin", "advanced-sermons" ) ?></th>
+                <td><input type="text" name="sermon_bulletin" id="sermon_bulletin" value="<?php echo $sermon_bulletin; ?>" />
+                    <input type="button" name="sermon_bulletin_button" id="sermon_bulletin_button" value="<?php _e( 'Add File' ) ?>" />
+                <p>
+                <?php _e( "Add or paste a bulletin file link for this $sermon_label_slug.", "advanced-sermons" ) ?>
+                </p>
+                </td>
+                </tr>
+            <?php } ?>
+
 
         </table>
 
         <!-- Meta Box JS -->
 
         <script type = "text/javascript">
-                // Uploading files
+
+                // Uploading Sermon MP4
                 var file_frame;
             jQuery('#sermon_mp4_button').on('click', function(audio) {
                 audio.preventDefault();
@@ -183,7 +217,7 @@ function asp_sermon_details_metabox_fields() {
                 file_frame.open();
             });
 
-            // Uploading files
+            // Uploading Sermon Notes
             var file_frame;
         jQuery('#sermon_pdf_button').on('click', function(pdf) {
             pdf.preventDefault();
@@ -210,7 +244,36 @@ function asp_sermon_details_metabox_fields() {
             });
             // Finally, open the modal
             file_frame.open();
-        });
+            });
+
+            // Uploading Bulletin
+            var file_frame;
+            jQuery('#sermon_bulletin_button').on('click', function(pdf) {
+            pdf.preventDefault();
+            // If the media frame already exists, reopen it.
+            // if (file_frame) {
+            //    file_frame.open();
+            //    return;
+            // }
+            // Create the media frame.
+            file_frame = wp.media.frames.file_frame = wp.media({
+                title: jQuery(this).data('uploader_title'),
+                button: {
+                    text: jQuery(this).data('uploader_button_text'),
+                },
+                multiple: false // Set to true to allow multiple files to be selected
+            });
+            // When a file is selected, run a callback.
+            file_frame.on('select', function(){
+                // We set multiple to false so only get one image from the uploader
+                attachment = file_frame.state().get('selection').first().toJSON();
+                var url = attachment.url;
+                var field = document.getElementById("sermon_bulletin");
+                field.value = url; //set which variable you want the field to have
+            });
+            // Finally, open the modal
+            file_frame.open();
+            });
         </script>
         <?php
         wp_nonce_field ( 'c_nonce_field', 'c_wpnonce');
@@ -232,10 +295,12 @@ function asp_save_sermon_details($post_id) {
                 ));
         update_post_meta ($post_id, 'asp_sermon_youtube', wp_kses( $_POST['sermon_youtube'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_vimeo', wp_kses( $_POST['sermon_vimeo'], $allowed_html));
+        update_post_meta ($post_id, 'asp_sermon_facebook', wp_kses( $_POST['sermon_facebook'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_mp4', wp_kses( $_POST['sermon_mp4'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_soundcloud', wp_kses( $_POST['sermon_soundcloud'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_pdf', wp_kses( $_POST['sermon_pdf'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_bible_passage', wp_kses( $_POST['sermon_bible_passage'], $allowed_html));
+        update_post_meta ($post_id, 'asp_sermon_bulletin', wp_kses( $_POST['sermon_bulletin'], $allowed_html));
 
         do_action( 'asp_hook_sermon_details_metabox_save' );
 }

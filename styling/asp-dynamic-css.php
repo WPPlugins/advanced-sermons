@@ -146,7 +146,7 @@ function asp_dynamic_css() { ?>
     /* Element Design Settings */
 
     <?php $asp_design_element_background = get_option('asp_design_element_background'); ?>
-    .asp-criteria-box .asp-selected-speaker, .asp-criteria-box .asp-selected-topic, .asp-criteria-box .asp-selected-series, .asp-archive-container .asp-series-top-holder, .single-sermons .asp-bible-passage-holder, .sermon-filter-error p, .asp-sermon-archive-single-list {
+    .asp-criteria-box .asp-selected-speaker, .asp-criteria-box .asp-selected-topic, .asp-criteria-box .asp-selected-series, .asp-archive-container .asp-series-top-holder, .asp-archive-container .asp-speaker-top-holder, .single-sermons .asp-bible-passage-holder, .sermon-filter-error p, .asp-sermon-archive-single-list {
         <?php if (!empty($asp_design_element_background)) { ?> background-color: <?php echo get_option('asp_design_element_background') ?>!important; <?php } ?>
     }
 

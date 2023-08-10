@@ -78,13 +78,19 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Download', 'advanced-sermons' ); ?><p>Customize sermon details download</p></th>
+                    <th><?php _e( 'Notes', 'advanced-sermons' ); ?><p>Customize sermon details notes</p></th>
                     <td><input type="text" placeholder="" name="asp_language_sermon_details_download" value="<?php echo esc_attr( get_option('asp_language_sermon_details_download') ); ?>" size="50" />
                     </td>
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Listen', 'advanced-sermons' ); ?><p>Customize sermon details listen</p></th>
+                    <th><?php _e( 'Bulletin', 'advanced-sermons' ); ?><p>Customize sermon details bulletin</p></th>
+                    <td><input type="text" placeholder="" name="asp_language_sermon_details_bulletin" value="<?php echo esc_attr( get_option('asp_language_sermon_details_bulletin') ); ?>" size="50" />
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Audio', 'advanced-sermons' ); ?><p>Customize sermon details audio</p></th>
                     <td><input type="text" placeholder="" name="asp_language_sermon_details_listen" value="<?php echo esc_attr( get_option('asp_language_sermon_details_listen') ); ?>" size="50" />
                     </td>
                     </tr>

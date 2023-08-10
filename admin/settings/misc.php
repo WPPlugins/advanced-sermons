@@ -31,7 +31,7 @@ global $asp_active_tab;
 
                 <tr class="asp-title-holder">
                 <td>
-                <h2 class="asp-inner-title"><?php _e( 'Misc', 'advanced-sermons' ); ?></h2>
+                <h2 class="asp-inner-title"><?php _e( 'Performance', 'advanced-sermons' ); ?></h2>
                 </td>
                 </tr>
 
@@ -43,6 +43,20 @@ global $asp_active_tab;
                     </td>
                     </tr>
 
+                    <tr>
+                    <th><?php _e( 'Facebook Videos', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_facebook_assets" value="asp_misc_facebook_assets"<?php checked( 'asp_misc_facebook_assets', get_option( 'asp_misc_facebook_assets' ) ); ?> /><span class="asp-slider round"></span></label>Disable
+                    <p>If you're not utilizing Facebook videos, you can enable this to prevent the required JavaScript assets from being loaded. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                <tr class="asp-title-holder">
+                <td>
+                <h2 class="asp-inner-title"><?php _e( 'Hide Meta Fields', 'advanced-sermons' ); ?></h2>
+                </td>
+                </tr>
+
                     <tr class="asp-pro-version">
                     <th><?php _e( 'Bible Passage Field', 'advanced-sermons' ); ?></th>
                     <td>
@@ -52,18 +66,10 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Sermon PDF Field', 'advanced-sermons' ); ?></th>
-                    <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_misc_pdf_meta" value="asp_misc_pdf_meta"<?php checked( 'asp_misc_pdf_meta', get_option( 'asp_misc_pdf_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
-                    <p>Switch to hide the sermon PDF meta field on the edit sermons page. Default unchecked.</p>
-                    </td>
-                    </tr>
-
-                    <tr class="asp-pro-version">
                     <th><?php _e( 'YouTube Video Field', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_youtube_meta" value="asp_misc_youtube_meta"<?php checked( 'asp_misc_youtube_meta', get_option( 'asp_misc_youtube_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
-                    <p>Switch to hide the youtube video meta field on the edit sermons page. Default unchecked.</p>
+                    <p>Switch to hide the YouTube video meta field on the edit sermons page. Default unchecked.</p>
                     </td>
                     </tr>
 
@@ -71,7 +77,15 @@ global $asp_active_tab;
                     <th><?php _e( 'Vimeo Video Field', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_vimeo_meta" value="asp_misc_vimeo_meta"<?php checked( 'asp_misc_vimeo_meta', get_option( 'asp_misc_vimeo_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
-                    <p>Switch to hide the vimeo video meta field on the edit sermons page. Default unchecked.</p>
+                    <p>Switch to hide the Vimeo video meta field on the edit sermons page. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Facebook Video Field', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_facebook_meta" value="asp_misc_facebook_meta"<?php checked( 'asp_misc_facebook_meta', get_option( 'asp_misc_facebook_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                    <p>Switch to hide the Facebook video meta field on the edit sermons page. Default unchecked.</p>
                     </td>
                     </tr>
 
@@ -88,6 +102,22 @@ global $asp_active_tab;
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_soundcloud_meta" value="asp_misc_soundcloud_meta"<?php checked( 'asp_misc_soundcloud_meta', get_option( 'asp_misc_soundcloud_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
                     <p>Switch to hide the soundcloude meta field on the edit sermons page. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Sermon Notes Field', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_pdf_meta" value="asp_misc_pdf_meta"<?php checked( 'asp_misc_pdf_meta', get_option( 'asp_misc_pdf_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                    <p>Switch to hide the sermon notes meta field on the edit sermons page. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Bulletin Field', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_bulletin_meta" value="asp_misc_bulletin_meta"<?php checked( 'asp_misc_bulletin_meta', get_option( 'asp_misc_bulletin_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                    <p>Switch to hide the bulletin meta field on the edit sermons page. Default unchecked.</p>
                     </td>
                     </tr>
 

@@ -5,6 +5,7 @@ function asp_sermon_video_template() {
       global $post;
       $sermonyoutube = get_post_meta($post->ID, 'asp_sermon_youtube', true);
       $sermonvimeo = get_post_meta($post->ID, 'asp_sermon_vimeo', true);
+      $sermonfacebook = get_post_meta($post->ID, 'asp_sermon_facebook', true);
       $url = "$sermonyoutube";
       $vimeourl = "$sermonvimeo";
       $youtube_id = '';
@@ -19,11 +20,16 @@ function asp_sermon_video_template() {
               $vimeo_id = $vimeo_match[3];
           }
       }
-      if (!empty($sermonyoutube) && empty($sermonvimeo)) {
+      if (!empty($sermonyoutube)) {
           echo '<div class="sermon-youtube-player"><iframe src="https://www.youtube.com/embed/'.$youtube_id.'" frameborder="0" allowfullscreen></iframe></div>';
       }
-      if (!empty($sermonvimeo)) {
+      if (!empty($sermonvimeo) && empty($sermonyoutube) && empty($sermonfacebook)) {
           echo '<div class="sermon-vimeo-player"><iframe src="https://player.vimeo.com/video/'.$vimeo_id.'" frameborder="0" allowfullscreen></iframe></div>';
       }
-
+      if (!empty($sermonfacebook) && empty($sermonyoutube) && empty($sermovimeo)) { ?>
+      <div class="sermon-vimeo-player">
+          <div id="fb-root"></div>
+          <div class="fb-video" data-href="<?php echo $sermonfacebook ?>" data-allowfullscreen="true"></div>
+      </div>
+      <?php }
 }

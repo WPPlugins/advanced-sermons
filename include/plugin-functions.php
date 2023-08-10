@@ -11,7 +11,7 @@ require( plugin_dir_path( __FILE__ ) . '/templates/template-functions.php');
 function asp_register_cpts_sermons() {
 
 
-	// Change sermon slug. Requires pro version install and activation
+	// Change sermon slug. Requires pro version to be installed and activation
 
 	$asp_archive_slug = get_option( 'asp_general_archive_slug' );
 	if (!empty($asp_archive_slug)) {
@@ -119,7 +119,52 @@ function asp_register_cpts_sermons() {
 add_action( 'init', 'asp_register_cpts_sermons' );
 
 
-// Create sermon speaker taxonomy label
+// Create sermon series taxonomy
+
+function asp_register_taxes_series() {
+
+	/**
+	 * Taxonomy: Sermon Series.
+	 */
+
+	$labels = array(
+		"name" => __( "Series", "advanced-sermons" ),
+		"singular_name" => __( "Series", "advanced-sermons" ),
+		"menu_name" => __( "Series", "advanced-sermons" ),
+		"search_items" => __( "Search Series", "advanced-sermons" ),
+		"popular_items" => __( "Most popular series", "advanced-sermons" ),
+		"all_items" => __( "All Series", "advanced-sermons" ),
+		"edit_item" => __( "Edit Series", "advanced-sermons" ),
+		"update_item" => __( "Update Series", "advanced-sermons" ),
+		"add_new" => __( "Add New Series", "advanced-sermons" ),
+		"add_new_item" => __( "Add New Series", "advanced-sermons" ),
+		'view_item'             => __( "View Series", "advanced-sermons" ),
+		"back_to_items" => __( "Back to Series", "advanced-sermons" ),
+		"parent_item" => __( "Parent Series", "advanced-sermons" ),
+	);
+
+	$args = array(
+		"label" => __( "Series", "advanced-sermons" ),
+		"labels" => $labels,
+		"public" => true,
+		"hierarchical" => true,
+		"label" => "Series",
+		"show_ui" => true,
+		"show_in_menu" => true,
+		"show_in_nav_menus" => true,
+		"query_var" => true,
+		"has_archive" => true,
+		"rewrite" => array( "slug" => 'series', 'with_front' => true ),
+		"show_admin_column" => true,
+		"show_in_rest" => false,
+		"show_in_quick_edit" => true,
+	);
+	register_taxonomy( "sermon_series", array( "sermons" ), $args );
+}
+add_action( 'init', 'asp_register_taxes_series' );
+
+
+// Create sermon speaker taxonomy
 
 function asp_register_taxes_sermon_speaker() {
 
@@ -173,7 +218,7 @@ if (!empty($speaker_label)) {
 add_action( 'init', 'asp_register_taxes_sermon_speaker' );
 
 
-// Create sermon topic taxonomy
+// Create sermon topics taxonomy
 
 function asp_register_taxes_topics() {
 
@@ -212,7 +257,7 @@ if (!empty($sermon_label)) {
 		"add_new_item" => __( "Add New $topic_label", "advanced-sermons" ),
 		'view_item'             => __( "View $topic_label", "advanced-sermons" ),
 		"back_to_items" => __( "Back to {$topic_label}s", "advanced-sermons" ),
-		"separate_items_with_commas" => __( "Add a $topic_label to this $sermon_label_slug. Limited one $topic_label per $sermon_label_slug.", "advanced-sermons" ),
+		"separate_items_with_commas" => __( "Seperate {$topic_label_slug}s with commas. Limited five {$topic_label_slug}s.", "advanced-sermons" ),
 	  "choose_from_most_used" => __( "Choose from the most used {$topic_label}s", "advanced-sermons" ),
 	);
 
@@ -236,52 +281,7 @@ if (!empty($sermon_label)) {
 add_action( 'init', 'asp_register_taxes_topics' );
 
 
-// Create sermon speaker taxonomy
-
-function asp_register_taxes_series() {
-
-	/**
-	 * Taxonomy: Sermon Series.
-	 */
-
-	$labels = array(
-		"name" => __( "Series", "advanced-sermons" ),
-		"singular_name" => __( "Series", "advanced-sermons" ),
-		"menu_name" => __( "Series", "advanced-sermons" ),
-		"search_items" => __( "Search Series", "advanced-sermons" ),
-		"popular_items" => __( "Most popular series", "advanced-sermons" ),
-		"all_items" => __( "All Series", "advanced-sermons" ),
-		"edit_item" => __( "Edit Series", "advanced-sermons" ),
-		"update_item" => __( "Update Series", "advanced-sermons" ),
-		"add_new" => __( "Add New Series", "advanced-sermons" ),
-		"add_new_item" => __( "Add New Series", "advanced-sermons" ),
-		'view_item'             => __( "View Series", "advanced-sermons" ),
-		"back_to_items" => __( "Back to Series", "advanced-sermons" ),
-		"parent_item" => __( "Parent Series", "advanced-sermons" ),
-	);
-
-	$args = array(
-		"label" => __( "Series", "advanced-sermons" ),
-		"labels" => $labels,
-		"public" => true,
-		"hierarchical" => true,
-		"label" => "Series",
-		"show_ui" => true,
-		"show_in_menu" => true,
-		"show_in_nav_menus" => true,
-		"query_var" => true,
-		"has_archive" => true,
-		"rewrite" => array( "slug" => 'series', 'with_front' => true ),
-		"show_admin_column" => true,
-		"show_in_rest" => false,
-		"show_in_quick_edit" => true,
-	);
-	register_taxonomy( "sermon_series", array( "sermons" ), $args );
-}
-add_action( 'init', 'asp_register_taxes_series' );
-
-
-// Set sermon title placeholder text
+// Change new sermon title placeholder text
 
 add_filter('enter_title_here', 'asp_sermon_title_place_holder' , 20 , 2 );
 function asp_sermon_title_place_holder($title , $post){
@@ -306,10 +306,10 @@ function asp_sermons_per_page_archive( $query ) {
 			// Function is controlled by pro version
     }
 }
-add_action( 'pre_get_posts', 'asp_sermons_per_page_archive' );
+add_action( 'pre_get_posts', 'asp_sermons_per_page_archive', 99 );
 
 
-// Adds Advanced Sermons custom css to Wordpress theme head
+// Adds advanced sermons custom css to Wordpress theme head
 
 function asp_frontend_custom_css(){
 $asp_frontend_custom_css = get_option('asp_design_custom_css');
@@ -321,3 +321,15 @@ $asp_frontend_custom_css = get_option('asp_design_custom_css');
     <?php }
 }
 add_action('wp_head', 'asp_frontend_custom_css');
+
+
+// Load Facebook Video Assets
+
+function asp_load_facebook_video_assets(){
+$asp_misc_facebook_assets = get_option('asp_misc_facebook_assets');
+    if (empty($asp_misc_facebook_assets)) { ?>
+        <div id="fb-root"></div>
+        <script async defer src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&version=v3.2"></script>
+<?php }
+}
+add_action('wp_head', 'asp_load_facebook_video_assets');

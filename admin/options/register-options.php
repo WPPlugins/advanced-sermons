@@ -108,6 +108,6 @@ register_setting( 'asp-archive-settings', 'asp_archive_hide_criteria_box' );
 // Register Misc Settings Fields
 
 register_setting( 'asp-misc-settings', 'asp_misc_font_awesome' );
-
+register_setting( 'asp-misc-settings', 'asp_misc_facebook_assets' );
 
 }

@@ -18,16 +18,15 @@ function asp_frontend_styling() {
 add_action( 'wp_enqueue_scripts', 'asp_frontend_styling' );
 
 
-// Register Fontawesome Font
+// Load FontAwesome 4 Icons
 
-function aps_register_fontawesome_font() {
+function asp_register_fontawesome_icons() {
     $asp_misc_font_awesome = get_option('asp_misc_font_awesome');
     if (empty($asp_misc_font_awesome)) {
-        wp_register_style( 'fontawesome', '//maxcdn.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css', array(), '4.7.0' );
-        wp_enqueue_style( 'fontawesome' );
+        wp_enqueue_style( 'asp-font-awesome-free', '//use.fontawesome.com/releases/v5.14.0/css/all.css', array(), '5.14.0'  );
     }
 }
-add_action( 'wp_enqueue_scripts', 'aps_register_fontawesome_font' );
+add_action( 'wp_enqueue_scripts', 'asp_register_fontawesome_icons' );
 
 
 // Include Dynamic CSS PHP File
