@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Required admin function files
 require( plugin_dir_path( __FILE__ ) . '/settings/settings-functions.php');
 require( plugin_dir_path( __FILE__ ) . '/meta/meta-functions.php');
@@ -69,9 +73,9 @@ function getSermonsViews($post_id){
 		    if ( empty( $count ) ) {
 		        delete_post_meta($post_id, $count_key);
 		        add_post_meta($post_id, $count_key, '0');
-		        return __('0 Views', 'advanced-sermons');
+		        return __('0', 'advanced-sermons');
 		    }
-		    return $count. __(' Views', 'advanced-sermons');
+		    return $count;
 		}
 }
 
@@ -79,7 +83,7 @@ function getSermonsViews($post_id){
 // Add sermon views count to WordPress admon column
 add_filter('manage_sermons_posts_columns', 'asp_sermons_column_views');
 add_action('manage_sermons_posts_custom_column', 'asp_sermons_custom_column_views',5,2);
-function asp_sermons_column_views($defaults) { $defaults['post_views'] = __('View Count', 'advanced-sermons'); return $defaults; } function asp_sermons_custom_column_views($column_name, $id){ if($column_name === 'post_views'){ echo getSermonsViews(get_the_ID()); } }
+function asp_sermons_column_views($defaults) { $defaults['post_views'] = __('Views', 'advanced-sermons'); return $defaults; } function asp_sermons_custom_column_views($column_name, $id){ if($column_name === 'post_views'){ echo getSermonsViews(get_the_ID()); } }
 
 
 // Adds dropdown options to filter sermon by series, topics, and speakers

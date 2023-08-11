@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Design page content
 
 add_action( 'asp_settings_content', 'asp_render_archive_page' );
@@ -58,7 +62,7 @@ global $asp_active_tab;
 
                 <tr class="asp-title-holder">
                 <td>
-                <h2 class="asp-inner-title"><?php _e( 'Design Settings', 'advanced-sermons' ); ?></h2>
+                <h2 class="asp-inner-title"><?php _e( 'General Settings', 'advanced-sermons' ); ?></h2>
                 </td>
                 </tr>
 
@@ -77,6 +81,18 @@ global $asp_active_tab;
                     <p>Enable to display <?php echo $speaker_label_lowercase ?> image, position, name, and description above sermons on the single <?php echo $speaker_label_lowercase ?> page.</p>
                     </td>
                     </tr>
+
+                    <tr class="asp-pro-version">
+										<th><?php _e( 'Link Target Control', 'advanced-sermons' ); ?></th>
+										<td><select name="asp_archive_target_control">
+                        <option value="_self" <?php selected(get_option('asp_archive_target_control'), "_self"); ?>>Same Window</option>
+												<option value="_blank" <?php selected(get_option('asp_archive_target_control'), "_blank"); ?>>New Tab</option>
+										</select>
+										<p>
+										Select for sermons to open in a new tab or same window on the sermon archive page. Default 'Same Window'.
+										</p>
+										</td>
+										</tr>
 
                     <tr class="asp-pro-version">
                     <th><?php _e( 'Per Page Count', 'advanced-sermons' ); ?></th>
@@ -197,14 +213,6 @@ global $asp_active_tab;
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_criteria_box" value="asp_archive_hide_criteria_box"<?php checked( 'asp_archive_hide_criteria_box', get_option( 'asp_archive_hide_criteria_box' ) ); ?> /><span class="asp-slider round"></span></label>Hide
                     <p>Master switch to remove the criteria box on the archive page. Default unchecked.</p>
-                    </td>
-                    </tr>
-
-                    <tr class="asp-pro-version">
-                    <th><?php _e( 'Orderby Downdown', 'advanced-sermons' ); ?></th>
-                    <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_orderby" value="asp_archive_hide_filter_orderby"<?php checked( 'asp_archive_hide_filter_orderby', get_option( 'asp_archive_hide_filter_orderby' ) ); ?> /><span class="asp-slider round"></span></label>Remove
-                    <p>Remove the orderby filter dropdown from the filter bar.</p>
                     </td>
                     </tr>
 

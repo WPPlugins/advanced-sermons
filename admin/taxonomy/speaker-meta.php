@@ -1,8 +1,11 @@
 <?php
 
 
-// Add the speaker detail fields to the add new speaker page
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Add the speaker detail fields to the add new speaker page
 function asp_speaker_details_add_new_meta() { ?>
 
     <div class="form-field">
@@ -29,7 +32,7 @@ function asp_speaker_details_add_new_meta() { ?>
         <label for="asp_speaker_meta[speaker_twitter]"><?php _e( 'Twitter', 'advanced-sermons' ); ?></label>
         <input type="text" placeholder="Twitter profile URL" name="asp_speaker_meta[speaker_twitter]" id="asp_speaker_meta[speaker_twitter]" value="">
     </div>
-    <div class="form-field">
+    <div class="form-field" style="padding-bottom: 8px;">
         <label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'YouTube', 'advanced-sermons' ); ?></label>
         <input type="text" placeholder="YouTube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="">
     </div>
@@ -54,49 +57,49 @@ function asp_speaker_details_edit_meta($term) {
     <tr class="form-field">
     <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_position]"><?php _e( 'Position', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" name="asp_speaker_meta[speaker_position]" id="asp_speaker_meta[speaker_position]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_position'] ) ? esc_attr( $asp_speaker_meta['speaker_position'] ) : '' ; ?>">
+            <input type="text" name="asp_speaker_meta[speaker_position]" id="asp_speaker_meta[speaker_position]" value="<?php if ( !empty($asp_speaker_meta['speaker_position'])) { echo esc_attr( $asp_speaker_meta['speaker_position'] ) ? esc_attr( $asp_speaker_meta['speaker_position'] ) : '' ; } ?>">
         </td>
     </tr>
 
     <tr class="form-field">
 		<th scope="row" valign="top"><label for="asp_speaker_meta[speaker_phone]"><?php _e( 'Phone', 'advanced-sermons' ); ?></label></th>
   			<td>
-    				<input type="text" name="asp_speaker_meta[speaker_phone]" id="asp_speaker_meta[speaker_phone]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_phone'] ) ? esc_attr( $asp_speaker_meta['speaker_phone'] ) : '' ; ?>">
+    				<input type="text" name="asp_speaker_meta[speaker_phone]" id="asp_speaker_meta[speaker_phone]" value="<?php if ( !empty($asp_speaker_meta['speaker_phone'])) { echo esc_attr( $asp_speaker_meta['speaker_phone'] ) ? esc_attr( $asp_speaker_meta['speaker_phone'] ) : '' ; } ?>">
   			</td>
 		</tr>
 
 		<tr class="form-field">
 		<th scope="row" valign="top"><label for="asp_speaker_meta[speaker_email]"><?php _e( 'Email', 'advanced-sermons' ); ?></label></th>
   			<td>
-    				<input type="text" name="asp_speaker_meta[speaker_email]" id="asp_speaker_meta[speaker_email]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_email'] ) ? esc_attr( $asp_speaker_meta['speaker_email'] ) : '' ; ?>">
+    				<input type="text" name="asp_speaker_meta[speaker_email]" id="asp_speaker_meta[speaker_email]" value="<?php if ( !empty($asp_speaker_meta['speaker_email'])) { echo esc_attr( $asp_speaker_meta['speaker_email'] ) ? esc_attr( $asp_speaker_meta['speaker_email'] ) : '' ; } ?>">
   			</td>
 		</tr>
 
     <tr class="form-field">
     <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_facebook]"><?php _e( 'Facebook', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" placeholder="Facebook profile URL" name="asp_speaker_meta[speaker_facebook]" id="asp_speaker_meta[speaker_facebook]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_facebook'] ) ? esc_attr( $asp_speaker_meta['speaker_facebook'] ) : '' ; ?>">
+            <input type="text" placeholder="Facebook profile URL" name="asp_speaker_meta[speaker_facebook]" id="asp_speaker_meta[speaker_facebook]" value="<?php if ( !empty($asp_speaker_meta['speaker_facebook'])) { echo esc_attr( $asp_speaker_meta['speaker_facebook'] ) ? esc_attr( $asp_speaker_meta['speaker_facebook'] ) : '' ; } ?>">
         </td>
     </tr>
 
     <tr class="form-field">
     <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_linkedin]"><?php _e( 'LinkedIn', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" placeholder="LinkedIn profile URL" name="asp_speaker_meta[speaker_linkedin]" id="asp_speaker_meta[speaker_linkedin]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_linkedin'] ) ? esc_attr( $asp_speaker_meta['speaker_linkedin'] ) : '' ; ?>">
+            <input type="text" placeholder="LinkedIn profile URL" name="asp_speaker_meta[speaker_linkedin]" id="asp_speaker_meta[speaker_linkedin]" value="<?php if ( !empty($asp_speaker_meta['speaker_linkedin'])) { echo esc_attr( $asp_speaker_meta['speaker_linkedin'] ) ? esc_attr( $asp_speaker_meta['speaker_linkedin'] ) : '' ; } ?>">
         </td>
     </tr>
 
     <tr class="form-field">
     <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_twitter]"><?php _e( 'Twitter', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" placeholder="Twitter profile URL" name="asp_speaker_meta[speaker_twitter]" id="asp_speaker_meta[speaker_twitter]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_twitter'] ) ? esc_attr( $asp_speaker_meta['speaker_twitter'] ) : '' ; ?>">
+            <input type="text" placeholder="Twitter profile URL" name="asp_speaker_meta[speaker_twitter]" id="asp_speaker_meta[speaker_twitter]" value="<?php if ( !empty($asp_speaker_meta['speaker_twitter'])) { echo esc_attr( $asp_speaker_meta['speaker_twitter'] ) ? esc_attr( $asp_speaker_meta['speaker_twitter'] ) : '' ; } ?>">
         </td>
     </tr>
 
     <tr class="form-field">
     <th scope="row" valign="top"><label for="asp_speaker_meta[speaker_youtube]"><?php _e( 'YouTube', 'advanced-sermons' ); ?></label></th>
         <td>
-            <input type="text" placeholder="YouTube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="<?php echo esc_attr( $asp_speaker_meta['speaker_youtube'] ) ? esc_attr( $asp_speaker_meta['speaker_youtube'] ) : '' ; ?>">
+            <input type="text" placeholder="YouTube profile URL" name="asp_speaker_meta[speaker_youtube]" id="asp_speaker_meta[speaker_youtube]" value="<?php if ( !empty($asp_speaker_meta['speaker_youtube'])) { echo esc_attr( $asp_speaker_meta['speaker_youtube'] ) ? esc_attr( $asp_speaker_meta['speaker_youtube'] ) : '' ; } ?>">
         </td>
     </tr>
 
@@ -136,12 +139,12 @@ function asp_taxonomy_columns_speaker_details($columns) {
     return $columns;
 }
 function asp_taxonomy_columns_speaker_details_manage( $out ,$column_name, $term_id) {
-    if ($column_name == 'speaker-position') {
-        global $wp_version;
-        $asp_speaker_id = $term_id;
-        $asp_speaker_meta = get_option( "taxonomy_$asp_speaker_id" );
-        $asp_speaker_postion = $asp_speaker_meta['speaker_position'];
-        if(((float)$wp_version)<3.1)
+	global $wp_version;
+	$asp_speaker_id = $term_id;
+	$asp_speaker_meta = get_option( "taxonomy_$asp_speaker_id" );
+    if ( $column_name == 'speaker-position' && !empty($asp_speaker_meta) ) {
+		    $asp_speaker_postion = $asp_speaker_meta['speaker_position'];
+        if( ( ( float )$wp_version )<3.1 )
             return $asp_speaker_postion;
         else
             echo "$asp_speaker_postion";

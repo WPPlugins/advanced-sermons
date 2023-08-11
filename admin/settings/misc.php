@@ -1,8 +1,11 @@
 <?php
 
 
-// Design page content
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Design page content
 add_action( 'asp_settings_content', 'asp_render_misc_page' );
 function asp_render_misc_page() {
 global $asp_active_tab;
@@ -102,6 +105,14 @@ global $asp_active_tab;
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_audio_meta" value="asp_misc_audio_meta"<?php checked( 'asp_misc_audio_meta', get_option( 'asp_misc_audio_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
                     <p>Switch to hide the audio meta field on the edit sermons page. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                    <th><?php _e( 'Audio Embed Field', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_audio_embed_meta" value="asp_misc_audio_embed_meta"<?php checked( 'asp_misc_audio_embed_meta', get_option( 'asp_misc_audio_embed_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                    <p>Switch to hide the audio embed meta field on the edit sermons page. Default unchecked.</p>
                     </td>
                     </tr>
 

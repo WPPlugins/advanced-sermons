@@ -1,8 +1,11 @@
 <?php
 
 
-// General page content
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// General page content
 add_action( 'asp_settings_content', 'asp_render_general_page' );
 function asp_render_general_page() {
 global $asp_active_tab;
@@ -63,12 +66,16 @@ global $asp_active_tab;
 										<tr>
 										<th><?php _e( 'Sermon Date Format', 'advanced-sermons' ); ?></th>
 										<td><select name="asp_general_date_format">
-												<option value="j F Y" <?php selected(get_option('asp_general_date_format'), "j F Y"); ?>>Day/Month/Year</option>
-												<option value="F j Y" <?php selected(get_option('asp_general_date_format'), "F j Y"); ?>>Month/Day/Year</option>
-												<option value="F j" <?php selected(get_option('asp_general_date_format'), "F j"); ?>>Month/Day</option>
+												<option value="F j, Y" <?php selected(get_option('asp_general_date_format'), "F j, Y"); ?>>Month Day, Year</option>
+												<option value="j F, Y" <?php selected(get_option('asp_general_date_format'), "j F, Y"); ?>>Day, Month Year</option>
+												<option value="F/j/Y" <?php selected(get_option('asp_general_date_format'), "F/j/Y"); ?>>Month/Day/Year</option>
+												<option value="j/F/Y" <?php selected(get_option('asp_general_date_format'), "j/F/Y"); ?>>Day/Month/Year</option>
+												<option value="F-j-Y" <?php selected(get_option('asp_general_date_format'), "F-j-Y"); ?>>Month-Day-Year</option>
+												<option value="j-F-Y" <?php selected(get_option('asp_general_date_format'), "j-F-Y"); ?>>Day-Month-Year</option>
+												<option value="F j" <?php selected(get_option('asp_general_date_format'), "F j"); ?>>Month Day</option>
 										</select>
 										<p>
-				            Customize the preached date format for sermons.
+				            Customize the preached date format for sermons. Default 'Month Day, Year'.
 										</p>
 										</td>
 										</tr>

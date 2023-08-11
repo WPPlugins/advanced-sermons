@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Design page content
 
 add_action( 'asp_settings_content', 'asp_render_single_sermon_page' );

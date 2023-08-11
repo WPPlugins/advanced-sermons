@@ -1,29 +1,8 @@
 <?php
 
-// Archive Filter Orderby
-function asp_archive_filter_orderby() {
-		$asp_hide_filter_orderby = get_option( 'asp_archive_hide_filter_orderby' ); ?>
-		<!-- Orderby Filter -->
-		<?php if ( empty( $asp_hide_filter_orderby ) ) { ?>
-		<select name="orderby" class="asp-filter-orderby">
-				<?php
-				$orderby_options = array(
-						'post_date' => __('Order By Date', 'advanced-sermons'),
-						'post_title' => __('Order By Title', 'advanced-sermons'),
-						'rand' => __('Random Order', 'advanced-sermons'),
-				);
-				foreach( $orderby_options as $value => $label ) {
-					  if ( !empty( $_GET['orderby'] ) ) {
-						 	 	echo "<option ".selected( $_GET['orderby'], $value )." value='$value'>$label</option>";
-						} else {
-							   echo "<option value='$value'>$label</option>";
-						}
-				}
-				?>
-		</select>
-		<?php }
-}
-add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_orderby', 10 );
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
 
 // Archive Filter Order
@@ -31,6 +10,7 @@ function asp_archive_filter_order() {
 		$asp_hide_filter_order = get_option( 'asp_archive_hide_filter_order' ); ?>
 		<!-- Order Filter -->
 		<?php if (empty($asp_hide_filter_order)) { ?>
+		<div class="sermon-field-container order-container">
 		<select name="order" class="asp-filter-order">
 				<?php
 				$order_options = array(
@@ -46,6 +26,7 @@ function asp_archive_filter_order() {
 				}
 				?>
 		</select>
+		</div>
 	<?php }
 }
 add_action( 'asp_hook_filter_bar_fields', 'asp_archive_filter_order', 20 );

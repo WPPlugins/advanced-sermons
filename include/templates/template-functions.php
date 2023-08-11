@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Get required section and layout files
 require( plugin_dir_path( __FILE__ ) . 'sections/archive-filter.php');
 require( plugin_dir_path( __FILE__ ) . 'sections/archive-title-template.php');
@@ -9,21 +13,33 @@ require( plugin_dir_path( __FILE__ ) . 'layouts/grid-view.php');
 
 
 // Assign the single sermon template
-add_filter( 'single_template', 'asp_sermon_single_template') ;
+add_filter( 'single_template', 'asp_sermon_single_template' ) ;
 function asp_sermon_single_template($single_template) {
     global $post;
-    if ($post->post_type == 'sermons')
-          $single_template = dirname( __FILE__ ) . '/sermon-single.php';
+    if ( $post->post_type == 'sermons' ) {
+        $single_template = get_stylesheet_directory() . '/advanced-sermons/sermon-single.php';
+
+        if ( ! file_exists( $single_template ) ) {
+            // If the override template does NOT exist, fallback to the default single sermon template.
+            $single_template = dirname( __FILE__ ) . '/sermon-single.php';
+        }
+    }
     return $single_template;
 }
 
 
 // Assign the sermon archive template
-add_filter( 'archive_template', 'asp_sermon_archive_template') ;
+add_filter( 'archive_template', 'asp_sermon_archive_template' ) ;
 function asp_sermon_archive_template($archive_template) {
     global $post;
-    if (is_post_type_archive( 'sermons' ))
-          $archive_template = dirname( __FILE__ ) . '/archive-sermons.php';
+    if ( is_post_type_archive ( 'sermons' ) ) {
+        $archive_template = get_stylesheet_directory() . '/advanced-sermons/archive-sermons.php';
+
+        if ( ! file_exists( $archive_template ) ) {
+            // If the override template does NOT exist, fallback to the default archive sermon template.
+            $archive_template = dirname( __FILE__ ) . '/archive-sermons.php';
+        }
+    }
     return $archive_template;
 }
 
@@ -33,10 +49,10 @@ function asp_sermon_excerpt_functions() {
     // Sermon archive read more function
     function asp_sermon_excerpt_more( $more ) {
     $asp_disable_read_more = get_option( 'asp_archive_read_more' );
-    global $post;
+    global $post, $asp_target_control;
         if (empty($asp_disable_read_more)) {
             if( $post->post_type == 'sermons' ){
-                return sprintf( '<a class="read-more" href="%1$s"> %2$s</a>', get_permalink( get_the_ID() ), __( 'read more...', 'advanced-sermons' ) );
+                return sprintf( '<a class="read-more" href="%1$s" target="' . $asp_target_control . '"> %2$s</a>', get_permalink( get_the_ID() ), __( 'read more...', 'advanced-sermons' ) );
             }
         }
     }
@@ -58,6 +74,7 @@ function asp_filter_terms_dropdown_speaker($taxonomies, $args) {
     global $asp_speaker_label;
     $asp_speaker_terms = get_terms($taxonomies, $args);
     if ( !empty( $asp_speaker_terms ) ) {
+        echo '<div class="sermon-field-container series-container">';
         echo "<select name='sermon_speaker' class='asp-filter-speaker'>";
         echo '<option value="">' . __("All", "advanced-sermons") . " " . __( asp_speaker_plural( $asp_speaker_label ), "advanced-sermons") . '</option>';
         foreach( $asp_speaker_terms as $term ){
@@ -65,14 +82,16 @@ function asp_filter_terms_dropdown_speaker($taxonomies, $args) {
                 $term_taxonomy = $term->taxonomy;
                 $term_slug = $term->slug;
                 $term_name = $term->name;
+                $term_count = $term->count;
                 $link = $term_slug;
                 if ( !empty( $_GET['sermon_speaker'] ) ) {
-                     echo "<option ".selected( $_GET['sermon_speaker'], $link )." value='$link'>$term_name</option>";
+                     echo "<option ".selected( $_GET['sermon_speaker'], $link )." value='$link'>$term_name ($term_count)</option>";
                 } else {
-                     echo "<option value='$link'>$term_name</option>";
+                     echo "<option value='$link'>$term_name ($term_count)</option>";
                 }
         }
         echo "</select>";
+        echo "</div>";
     }
 }
 
@@ -82,6 +101,7 @@ function asp_filter_terms_dropdown_topic($taxonomies, $args) {
     global $asp_topic_label;
     $asp_topic_terms = get_terms($taxonomies, $args);
     if ( !empty( $asp_topic_terms ) ) {
+        echo '<div class="sermon-field-container series-container">';
         echo "<select name='sermon_topics' class='asp-filter-topic'>";
         echo '<option value="">' . __("All", "advanced-sermons") . " " . __( asp_topic_plural( $asp_topic_label ), "advanced-sermons") . '</option>';
         foreach( $asp_topic_terms as $term ){
@@ -89,14 +109,16 @@ function asp_filter_terms_dropdown_topic($taxonomies, $args) {
                 $term_taxonomy = $term->taxonomy;
                 $term_slug = $term->slug;
                 $term_name = $term->name;
+                $term_count = $term->count;
                 $link = $term_slug;
                 if ( !empty( $_GET['sermon_topics'] ) ) {
-                     echo "<option ".selected( $_GET['sermon_topics'], $link )." value='$link'>$term_name</option>";
+                     echo "<option ".selected( $_GET['sermon_topics'], $link )." value='$link'>$term_name ($term_count)</option>";
                 } else {
-                     echo "<option value='$link'>$term_name</option>";
+                     echo "<option value='$link'>$term_name ($term_count)</option>";
                 }
         }
         echo "</select>";
+        echo "</div>";
     }
 }
 
@@ -105,6 +127,7 @@ function asp_filter_terms_dropdown_topic($taxonomies, $args) {
 function asp_filter_terms_dropdown_series($taxonomies, $args) {
     $asp_series_terms = get_terms($taxonomies, $args);
     if ( !empty( $asp_series_terms ) ) {
+        echo '<div class="sermon-field-container series-container">';
         echo "<select name='sermon_series' class='asp-filter-series'>";
         echo '<option value="">' . __("All Series", "advanced-sermons") . '</option>';
         foreach( $asp_series_terms as $term ){
@@ -112,14 +135,16 @@ function asp_filter_terms_dropdown_series($taxonomies, $args) {
                 $term_taxonomy = $term->taxonomy;
                 $term_slug = $term->slug;
                 $term_name = $term->name;
+                $term_count = $term->count;
                 $link = $term_slug;
                 if ( !empty( $_GET['sermon_series'] ) ) {
-                     echo "<option ".selected( $_GET['sermon_series'], $link )." value='$link'>$term_name</option>";
+                     echo "<option ".selected( $_GET['sermon_series'], $link )." value='$link'>$term_name ($term_count)</option>";
                 } else {
-                     echo "<option value='$link'>$term_name</option>";
+                     echo "<option value='$link'>$term_name ($term_count)</option>";
                 }
         }
         echo "</select>";
+        echo "</div>";
     }
 }
 
@@ -128,6 +153,7 @@ function asp_filter_terms_dropdown_series($taxonomies, $args) {
 function asp_filter_terms_dropdown_book($taxonomies, $args) {
     $asp_book_terms = get_terms($taxonomies, $args);
     if ( !empty( $asp_book_terms ) ) {
+        echo '<div class="sermon-field-container series-container">';
         echo "<select name='sermon_book' class='asp-filter-book'>";
         echo '<option value="">' . __("All Books", "advanced-sermons") . '</option>';
         foreach( $asp_book_terms as $term ){
@@ -135,14 +161,16 @@ function asp_filter_terms_dropdown_book($taxonomies, $args) {
                 $term_taxonomy = $term->taxonomy;
                 $term_slug = $term->slug;
                 $term_name = $term->name;
+                $term_count = $term->count;
                 $link = $term_slug;
                 if ( !empty( $_GET['sermon_book'] ) ) {
-                     echo "<option ".selected( $_GET['sermon_book'], $link )." value='$link'>$term_name</option>";
+                     echo "<option ".selected( $_GET['sermon_book'], $link )." value='$link'>$term_name ($term_count)</option>";
                 } else {
-                     echo "<option value='$link'>$term_name</option>";
+                     echo "<option value='$link'>$term_name ($term_count)</option>";
                 }
         }
         echo "</select>";
+        echo "</div>";
     }
 }
 
@@ -178,7 +206,7 @@ function asp_numeric_sermon_archive_nav() {
         $class = 1 == $paged ? ' class="active"' : '';
         printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, esc_url( get_pagenum_link( 1 ) ), '1' );
         if ( ! in_array( 2, $links ) )
-            echo '<li class="asp-pagination-spacing first">..</li>';
+            echo '<li class="asp-pagination-spacing first">...</li>';
     }
     /* Link to current page, plus 2 pages in either direction if necessary */
     sort( $links );
@@ -189,7 +217,7 @@ function asp_numeric_sermon_archive_nav() {
     /* Link to last page, plus ellipses if necessary */
     if ( ! in_array( $max, $links ) ) {
         if ( ! in_array( $max - 1, $links ) )
-            echo '<li class="asp-pagination-spacing second">..</li>' . "\n";
+            echo '<li class="asp-pagination-spacing second">...</li>' . "\n";
         $class = $paged == $max ? ' class="active"' : '';
         printf( '<li%s><a href="%s">%s</a></li>' . "\n", $class, esc_url( get_pagenum_link( $max ) ), $max );
     }

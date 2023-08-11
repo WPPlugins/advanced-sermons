@@ -1,5 +1,10 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Dynamic Sermon CSS Styling
 
 function asp_dynamic_css() { ?>
@@ -151,7 +156,7 @@ function asp_dynamic_css() { ?>
     /* Element Design Settings */
 
     <?php $asp_design_element_background = get_option('asp_design_element_background'); ?>
-    .asp-criteria-box .asp-selected-speaker, .asp-criteria-box .asp-selected-topic, .asp-criteria-box .asp-selected-series, .asp-archive-container .asp-series-top-holder, .asp-archive-container .asp-speaker-top-holder, .single-sermons .asp-bible-passage-holder, .sermon-filter-error p, .asp-sermon-archive-single-list {
+    .asp-archive-container .asp-series-top-holder, .asp-archive-container .asp-speaker-top-holder, .sermon-filter-error p, .asp-sermon-archive-single-list {
         <?php if (!empty($asp_design_element_background)) { ?> background-color: <?php echo get_option('asp_design_element_background') ?>!important; <?php } ?>
     }
 
@@ -267,7 +272,7 @@ function asp_dynamic_css() { ?>
     <?php
     $asp_design_sermon_details_color = get_option('asp_design_sermon_details_color');
     ?>
-    .asp-archive-filter input[type="submit"], .sermon-details .details-sermon-speaker a, .sermon-details .details-sermon-speaker p, .sermon-details .sermon-soundcloud a, .sermon-details .sermon-mp4-file a, .sermon-details .sermon-pdf-file a {
+    .sermon-details .details-sermon-speaker a, .sermon-details .details-sermon-speaker p, .sermon-details .sermon-soundcloud a, .sermon-details .sermon-mp4-file a, .sermon-details .sermon-pdf-file a, .sermon-details .sermon-bulletin-file a {
         <?php if (!empty($asp_design_sermon_details_color)) { ?> color: <?php echo get_option('asp_design_sermon_details_color') ?>!important; <?php } ?>
     }
 
@@ -276,12 +281,9 @@ function asp_dynamic_css() { ?>
     <?php
     $asp_design_filter_dropdown_text_color = get_option('asp_design_filter_dropdown_text_color');
     $asp_design_filter_dropdown_text_color_hover = get_option('asp_design_filter_dropdown_text_color_hover');
-    $asp_design_filter_dropdown_background = get_option('asp_design_filter_dropdown_background');
-    $asp_design_filter_dropdown_background_hover = get_option('asp_design_filter_dropdown_background_hover');
     $asp_design_filter_dropdown_border = get_option('asp_design_filter_dropdown_border');
     $asp_design_filter_dropdown_border_hover = get_option('asp_design_filter_dropdown_border_hover');
     $asp_design_filter_dropdown_border_width = get_option('asp_design_filter_dropdown_border_width');
-    $asp_design_filter_dropdown_border_radius = get_option('asp_design_filter_dropdown_border_radius');
     $asp_design_filter_button_text_color = get_option('asp_design_filter_button_text_color');
     $asp_design_filter_button_text_color_hover = get_option('asp_design_filter_button_text_color_hover');
     $asp_design_filter_button_background = get_option('asp_design_filter_button_background');
@@ -293,14 +295,11 @@ function asp_dynamic_css() { ?>
     ?>
     .asp-archive-filter select {
         <?php if (!empty($asp_design_filter_dropdown_text_color)) { ?> color: <?php echo get_option('asp_design_filter_dropdown_text_color') ?>!important; <?php } ?>
-        <?php if (!empty($asp_design_filter_dropdown_background)) { ?> background-color: <?php echo get_option('asp_design_filter_dropdown_background') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_filter_dropdown_border)) { ?> border-color: <?php echo get_option('asp_design_filter_dropdown_border') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_filter_dropdown_border_width)) { ?> border-width: <?php echo get_option('asp_design_filter_dropdown_border_width') ?>px!important; <?php } ?>
-        <?php if (!empty($asp_design_filter_dropdown_border_radius || $asp_design_filter_dropdown_border_radius == 0)) { ?> border-radius: <?php echo get_option('asp_design_filter_dropdown_border_radius') ?>px!important; <?php } ?>
     }
     .asp-archive-filter select:hover {
         <?php if (!empty($asp_design_filter_dropdown_text_color_hover)) { ?> color: <?php echo get_option('asp_design_filter_dropdown_text_color_hover') ?>!important; <?php } ?>
-        <?php if (!empty($asp_design_filter_dropdown_background_hover)) { ?> background-color: <?php echo get_option('asp_design_filter_dropdown_background_hover') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_filter_dropdown_border_hover)) { ?> border-color: <?php echo get_option('asp_design_filter_dropdown_border_hover') ?>!important; <?php } ?>
     }
     .asp-archive-filter input[type="submit"] {
@@ -314,6 +313,9 @@ function asp_dynamic_css() { ?>
         <?php if (!empty($asp_design_filter_button_text_color_hover)) { ?> color: <?php echo get_option('asp_design_filter_button_text_color_hover') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_filter_button_background_hover)) { ?> background-color: <?php echo get_option('asp_design_filter_button_background_hover') ?>!important; <?php } ?>
         <?php if (!empty($asp_design_filter_button_border_hover)) { ?> border-color: <?php echo get_option('asp_design_filter_button_border_hover') ?>!important; <?php } ?>
+    }
+    .asp-archive-filter .sermon-field-container label {
+        <?php if (!empty($asp_design_filter_dropdown_text_color)) { ?> color: <?php echo get_option('asp_design_filter_dropdown_text_color') ?>!important; <?php } ?>
     }
 
     /* Pagination Button Styling */

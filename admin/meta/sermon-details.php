@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 add_action ('admin_init', 'asp_sermon_metaboxs');
 
 function asp_admin_scripts() {
@@ -36,6 +40,7 @@ function asp_sermon_details_metabox_fields() {
     $sermonvimeo = get_post_meta($post->ID, 'asp_sermon_vimeo', true);
     $sermonfacebook = get_post_meta($post->ID, 'asp_sermon_facebook', true);
     $sermonmp4 = get_post_meta($post->ID, 'asp_sermon_mp4', true);
+    $sermon_audio_embed = get_post_meta($post->ID, 'asp_sermon_audio_embed', true);
     $sermonpdf = get_post_meta($post->ID, 'asp_sermon_pdf', true);
     $soundcloud = get_post_meta($post->ID, 'asp_sermon_soundcloud', true);
     $sermon_bible_passage = get_post_meta($post->ID, 'asp_sermon_bible_passage', true);
@@ -48,6 +53,7 @@ function asp_sermon_details_metabox_fields() {
     $asp_hide_vimeo_meta = get_option( 'asp_misc_vimeo_meta' );
     $asp_hide_facebook_meta = get_option( 'asp_misc_facebook_meta' );
     $asp_hide_audio_meta = get_option( 'asp_misc_audio_meta' );
+    $asp_hide_audio_embed_meta = get_option( 'asp_misc_audio_embed_meta' );
     $asp_hide_soundcloud_meta = get_option( 'asp_misc_soundcloud_meta' );
     $asp_hide_bulletin_meta = get_option( 'asp_misc_bulletin_meta' );
 
@@ -133,6 +139,19 @@ function asp_sermon_details_metabox_fields() {
                   <input type="button" name="sermon_mp4_button" id="sermon_mp4_button" value="<?php _e( 'Add Sermon Audio' ) ?>" />
                 <p>
                 <?php _e( "Add or paste an audio file link for this $sermon_label_slug. Supported formats: .mp3 and .mp4.", "advanced-sermons" ) ?>
+                </p>
+                </td>
+                </tr>
+            <?php } ?>
+
+            <!-- Audio Embed Meta Field -->
+
+            <?php if ( empty( $asp_hide_audio_embed_meta ) ) { ?>
+                <tr class="asp-pro-version asp-meta-box">
+                <th><?php _e( 'Audio Embed', 'advanced-sermons' ) ?></th>
+                <td><textarea name="sermon_audio_embed" id="sermon_audio_embed" value="" ><?php echo $sermon_audio_embed; ?></textarea>
+                <p>
+                <?php _e( "Paste an audio embed code for this $sermon_label_slug.", "advanced-sermons" ) ?>
                 </p>
                 </td>
                 </tr>
@@ -293,6 +312,7 @@ function asp_save_sermon_details($post_id) {
         update_post_meta ($post_id, 'asp_sermon_vimeo', wp_kses( $_POST['sermon_vimeo'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_facebook', wp_kses( $_POST['sermon_facebook'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_mp4', wp_kses( $_POST['sermon_mp4'], $allowed_html));
+        update_post_meta ($post_id, 'asp_sermon_audio_embed', $_POST['sermon_audio_embed']);
         update_post_meta ($post_id, 'asp_sermon_soundcloud', wp_kses( $_POST['sermon_soundcloud'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_pdf', wp_kses( $_POST['sermon_pdf'], $allowed_html));
         update_post_meta ($post_id, 'asp_sermon_bible_passage', wp_kses( $_POST['sermon_bible_passage'], $allowed_html));

@@ -1,5 +1,10 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Archive Title Template
 function asp_archive_title_template() {
     global $post, $asp_speaker_label, $asp_topic_label, $asp_sermon_label;

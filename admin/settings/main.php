@@ -1,8 +1,11 @@
 <?php
 
 
-// Include template files
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Include template files
 include( plugin_dir_path( __FILE__ ) . 'general.php');
 include( plugin_dir_path( __FILE__ ) . 'design.php');
 include( plugin_dir_path( __FILE__ ) . 'single-sermon.php');

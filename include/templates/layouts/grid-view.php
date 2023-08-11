@@ -1,10 +1,15 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Sermon Archive Grid View
 add_action( 'asp_archive_grid_view', 'asp_archive_grid_view_layout' );
 function asp_archive_grid_view_layout() {
 
-    global $post, $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format;
+    global $post, $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $asp_target_control;
 
     $asp_sermon_speaker = wp_get_post_terms($post->ID, 'sermon_speaker', array("fields" => "names"));
     $asp_sermon_series = wp_get_post_terms($post->ID, 'sermon_series', array("fields" => "names"));
@@ -17,12 +22,12 @@ function asp_archive_grid_view_layout() {
     ?>
 
     <li class='sermon-archive-single'>
-        <a class="semon-thumbnail-link" itemprop="url" href="<?php the_permalink(); ?>" target="_self" title=""><div class='sermon-thumbnail'><?php the_post_thumbnail('large'); ?></div></a>
+        <?php if ( has_post_thumbnail() ) { ?><a class="semon-thumbnail-link" itemprop="url" href="<?php the_permalink(); ?>" target="<?php echo $asp_target_control ?>" title=""><div class='sermon-thumbnail'><?php the_post_thumbnail('large'); ?></div></a><?php } ?>
         <div class='sermon-media'>
-            <div class='preached-date'><p><?php if(!empty($asp_date_format)) { echo the_time($asp_date_format);  } else { echo the_time('j F Y'); } ?></p></div>
+            <div class='preached-date'><p><?php if(!empty($asp_date_format)) { echo the_time($asp_date_format);  } else { echo the_time('F j, Y'); } ?></p></div>
             <?php if (isset($asp_sermon_series[0])) { ?><div class='sermon-series'><p><?php _e( 'Series', 'advanced-sermons' ); ?>: <a href='<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/?sermon_series=<?php echo $asp_sermon_series_slug[0]?>'><?php print_r($asp_sermon_series[0]); ?></a></p></div><?php } ?>
         </div>
-        <div class="sermon-title"><h2><a itemprop="url" href="<?php the_permalink(); ?>" target="_self" title="<?php the_title();  ?>"><?php the_title();  ?></a></h2></div>
+        <div class="sermon-title"><h2><a itemprop="url" href="<?php the_permalink(); ?>" target="<?php echo $asp_target_control ?>" title="<?php the_title();  ?>"><?php the_title();  ?></a></h2></div>
         <div class="sermon-archive-details">
 
             <?php if (isset($asp_sermon_speaker[0])) { ?>
@@ -50,7 +55,9 @@ function asp_archive_grid_view_layout() {
             <?php do_action( 'asp_hook_sermon_archive_header_details' ); ?>
         </div>
         <?php do_action( 'asp_hook_sermon_archive_before_excerpt' ); ?>
-        <div class='sermon-master-content'><p><?php the_excerpt(); ?></p></div>
+        <?php if ( !empty( get_the_excerpt() ) ) { ?>
+            <div class='sermon-master-content'><p><?php the_excerpt(); ?></p></div>
+        <?php } ?>
         <?php do_action( 'asp_hook_sermon_archive_after_excerpt' ); ?>
     </li>
 <?php }

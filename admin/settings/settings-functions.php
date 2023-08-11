@@ -1,14 +1,16 @@
 <?php
 
 
-// Include template function file
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Include template function file
 require( plugin_dir_path( __FILE__ ) . 'main.php');
 require( plugin_dir_path( __FILE__ ) . 'create-tabs.php');
 
 
 // Include color picker assets
-
 add_action( 'admin_enqueue_scripts', 'asp_color_picker' );
 function asp_color_picker( $hook ) {
     if( is_admin() ) {

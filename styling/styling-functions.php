@@ -1,5 +1,10 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Link Advanced Sermons backend stylesheet
 function asp_backend_styling() {
     global $asp_plugin_version;

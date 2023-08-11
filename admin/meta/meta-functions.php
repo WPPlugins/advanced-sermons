@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Include metabox templates
 require( plugin_dir_path( __FILE__ ) . 'sermon-details.php');
 

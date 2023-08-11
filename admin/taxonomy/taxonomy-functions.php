@@ -1,8 +1,14 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Files that are required for sermon taxamony modifications
 require( plugin_dir_path( __FILE__ ) . 'speaker-image.php');
 require( plugin_dir_path( __FILE__ ) . 'speaker-meta.php');
+require( plugin_dir_path( __FILE__ ) . 'series-meta.php');
 require( plugin_dir_path( __FILE__ ) . 'series-image.php');
 
 

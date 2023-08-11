@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 add_action( 'admin_init', 'asp_register_options' );
 function asp_register_options() {
 
@@ -27,8 +31,8 @@ register_setting( 'asp-design-settings', 'asp_design_hide_featured_image' );
 register_setting( 'asp-design-settings', 'asp_design_title_overlay_opacity' );
 register_setting( 'asp-design-settings', 'asp_design_disable_sermon_title_image' );
 register_setting( 'asp-design-settings', 'asp_design_disable_sermon_title' );
-register_setting( 'asp-design-settings', 'asp_design_sermon_thumbnail_height' );
-register_setting( 'asp-design-settings', 'asp_design_series_thumbnail_height' );
+// register_setting( 'asp-design-settings', 'asp_design_sermon_thumbnail_height' );
+// register_setting( 'asp-design-settings', 'asp_design_series_thumbnail_height' );
 register_setting( 'asp-design-settings', 'asp_design_custom_css' );
 register_setting( 'asp-design-settings', 'asp_design_archive_title_color' );
 register_setting( 'asp-design-settings', 'asp_design_archive_title_size' );
@@ -61,12 +65,12 @@ register_setting( 'asp-design-settings', 'asp_design_pagination_border_width' );
 register_setting( 'asp-design-settings', 'asp_design_pagination_border_radius' );
 register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_text_color' );
 register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_text_color_hover' );
-register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_background' );
-register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_background_hover' );
+// register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_background' );
+// register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_background_hover' );
 register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_border' );
 register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_border_hover' );
 register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_border_width' );
-register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_border_radius' );
+// register_setting( 'asp-design-settings', 'asp_design_filter_dropdown_border_radius' );
 register_setting( 'asp-design-settings', 'asp_design_filter_button_text_color' );
 register_setting( 'asp-design-settings', 'asp_design_filter_button_text_color_hover' );
 register_setting( 'asp-design-settings', 'asp_design_filter_button_background' );
@@ -85,6 +89,8 @@ register_setting( 'asp-design-settings', 'asp_design_sermon_details_link_color' 
 register_setting( 'asp-design-settings', 'asp_design_sermon_details_size' );
 register_setting( 'asp-design-settings', 'asp_design_sermon_details_height' );
 register_setting( 'asp-design-settings', 'asp_design_sermon_details_weight' );
+register_setting( 'asp-design-settings', 'asp_design_sermon_image_aspect_ratio' );
+register_setting( 'asp-design-settings', 'asp_design_series_image_aspect_ratio' );
 
 // Register Single Sermon Settings Fields
 register_setting( 'asp-single-sermon-settings', 'asp_single_sermon_content_width' );

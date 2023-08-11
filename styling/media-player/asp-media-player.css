@@ -3,8 +3,8 @@
 .sermon-audio-player .mejs-controls,
 .sermon-audio-player .mejs-embed,
 .sermon-audio-player .mejs-embed body {
-    background-color: #ffffff !important;
-    background: #ffffff !important;
+    background-color: #f8f8f8 !important;
+    background: #f8f8f8 !important;
 }
 
 /* Player controls */

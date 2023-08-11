@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Shortcode page content
 
 add_action( 'asp_settings_content', 'asp_render_shortcodes_page' );
@@ -92,15 +96,15 @@ global $asp_active_tab;
                 </th>
                 <td class="asp-shortcode-parameters" style="padding-bottom: 20px;">
                 <p style="font-size: 17px!important;"><strong>Example Shortcode</strong></p>
-                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-series order="DESC" number="4"]</code></p>
+                <p style="margin-top: -11px; margin-bottom: 10px;"><code>[asp-series order="DESC" number="3"]</code></p>
                 <p style="font-size: 17px!important;"><strong>Parameters</strong></p>
                 <ul>
                     <li><code style="margin-top: 0px!important;">[asp-series order="DESC"]</code>
                         <p>'DESC' - Ascending order from newest to oldest.</p>
                         <p>'ASC' - Ascending order from oldest to newest.</p>
                     </li>
-                    <li><code>[asp-series number="4"]</code>
-                        <p>'int' - Number of series to show. Use 0 or "" to show all. Default 4.</p>
+                    <li><code>[asp-series number="3"]</code>
+                        <p>'int' - Number of series to show. Use 0 or "" to show all. Default 3.</p>
                     </li>
                 </ul>
                 </td>

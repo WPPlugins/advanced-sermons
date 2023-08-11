@@ -1,17 +1,22 @@
 === Advanced Sermons ===
 Contributors: wpcodeus
 Tags: church, sermon, sermons, ministry, bible, series
-Requires at least: 4.5.0
-Tested up to: 6.2
-Stable tag: 2.7
+Requires at least: 4.6
+Tested up to: 6.3
+Requires PHP: 5.6
+Stable tag: 2.9.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
+Elevate your church's digital outreach with audio/video sermons, organized speakers, and series management.
+
+## Description ##
+
+Advanced Sermons 3.0 is launching on August 10th, 2023! <a href="https://advancedsermons.com/introducing-advanced-sermons-3-0-elevate-your-digital-sermons/" target="_blank">View Details</a> to find out more.
+
+<a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a NEW beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
 
 Would you like to see Advanced Sermons in action before installing it? We have a <a href="https://advancedsermons.com/sermons/" target="_blank">Advanced Sermons demo website</a> showcasing all of it features!
-
-Have a feature idea or want to see our roadmap? Submit your ideas and view our future development plans <a href="https://feedback.advancedsermons.com/b/507lrxm1/feature-requests" target="_blank">here</a>.
 
 == Multiple Sermon Layouts ==
 
@@ -99,6 +104,26 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
 == Changelog ==
+
+= 2.9.1 =
+* Fix: Minor CSS updates.
+
+= 2.9 =
+* Fix: Updated logic that controls template override.
+* Fix: Issue where sermon featured image was displaying when a Vimeo video was applied to a sermon.
+
+= 2.8 =
+* Updated: Depreciated Orderby dropdown from filter bar.
+* Updated: Modified filter bar default styling.
+* Updated: Modified the default sermon date format and added additional formatting options.
+* Updated: Changed single sermon template to display title first and made a few other UI improvements.
+* Updated: Sermon images now display at a default 16:9 aspect ratio. Additional aspect ratio options available in Pro Version.
+* New: Sermon featured image now displays on the single sermon template if no video is applied.
+* New: Added border to sermon grid layout to help UI for churches that don't have images applied to sermons.
+* New: Updated styling on sermon detail buttons and added a tooltip upon hovering.
+* New: Added sermon count to filter bar dropdown.
+* New: Added ability to override archive and single sermon template files from your theme. See online documentation for details.
+* New: Tooltips now display when hovering over sermon detail buttons.
 
 = 2.7 =
 * Fix: Modified sermon post type rewrite rules.

@@ -1,8 +1,11 @@
 <?php
 
 
-// Design page content
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Design page content
 add_action( 'asp_settings_content', 'asp_render_language_page' );
 function asp_render_language_page() {
 global $asp_active_tab;
@@ -66,7 +69,7 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Listen to audio version', 'advanced-sermons' ); ?><p>Customize the audio player heading</p></th>
+                    <th><?php _e( 'Listen to Sermon', 'advanced-sermons' ); ?><p>Customize the audio player heading</p></th>
                     <td><input type="text" placeholder="" name="asp_language_audio_player_heading" value="<?php echo esc_attr( get_option('asp_language_audio_player_heading') ); ?>" size="50" />
                     </td>
                     </tr>

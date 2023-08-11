@@ -1,6 +1,10 @@
 <?php
 
 
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Get required template files
 require( plugin_dir_path( __FILE__ ) . '/templates/template-functions.php');
 

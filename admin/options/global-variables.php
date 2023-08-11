@@ -1,5 +1,10 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 // Archive Slug
 $asp_archive_slug = get_option( 'asp_general_archive_slug' );
 if ( !empty( $asp_archive_slug ) ) {
@@ -42,5 +47,12 @@ if ( !empty( $asp_sermon_label ) ) {
 // Sermon Date Format
 $asp_date_format = get_option( 'asp_general_date_format' );
 
-global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format;
+// Link Target Control
+$asp_target_control = get_option( 'asp_archive_target_control' );
+if ( empty( $asp_sermon_label ) ) {
+		$asp_target_control = '_self';
+} else {
+		$asp_target_control = $asp_target_control;
+}
 
+global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $asp_target_control;

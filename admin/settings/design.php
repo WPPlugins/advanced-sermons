@@ -1,8 +1,11 @@
 <?php
 
 
-// Design page content
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
 
+
+// Design page content
 add_action( 'asp_settings_content', 'asp_render_design_page' );
 function asp_render_design_page() {
 global $asp_active_tab;
@@ -129,7 +132,7 @@ global $asp_active_tab;
                       </p></th>
                 			<td><input class="input-short" type="text" placeholder="" name="asp_design_title_overlay_opacity" value="<?php echo esc_attr( get_option('asp_design_title_overlay_opacity') ?: '0.6' ); ?>" size="5" />
                 			<p>
-                			Change the title image overlay opacity. The title overlay color is controlled by the accent color.
+                			Change the title image overlay opacity. The title overlay color is controlled by the accent color. Default 0.6.
                 			</p>
                 			</td>
                 			</tr>
@@ -347,14 +350,6 @@ global $asp_active_tab;
                       <p>Hover Color</p>
                       </div>
                       <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_dropdown_background" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_background') ); ?>" size="50" />
-                      <p>Background Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_dropdown_background_hover" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_background_hover') ); ?>" size="50" />
-                      <p>Hover Background Color</p>
-                      </div>
-                      <div class="asp-inline-option">
                       <input type="text" placeholder="" class="color-field" name="asp_design_filter_dropdown_border" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_border') ); ?>" size="50" />
                       <p>Border Color</p>
                       </div>
@@ -365,10 +360,6 @@ global $asp_active_tab;
                       <div class="asp-inline-option input-short">
                       <input type="text" placeholder="" name="asp_design_filter_dropdown_border_width" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_border_width') ); ?>" size="9" />
                       <p>Border Width (px)</p>
-                      </div>
-                      <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_filter_dropdown_border_radius" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_border_radius') ); ?>" size="9" />
-                      <p>Border Radius (px)</p>
                       </div>
                       </td>
                       </tr>
@@ -486,24 +477,36 @@ global $asp_active_tab;
 
                   <tr class="asp-title-holder">
                   <td>
-                  <h2 class="asp-inner-title"><?php _e( 'Thumbnails', 'advanced-sermons' ); ?></h2>
+                  <h2 class="asp-inner-title"><?php _e( 'Thumbnails & Images', 'advanced-sermons' ); ?></h2>
                   </td>
                   </tr>
 
                       <tr class="asp-pro-version">
-                      <th><?php _e( 'Sermon Thumbnail Height', 'advanced-sermons' ); ?></th>
-                      <td><input class="input-short" type="text" placeholder="" name="asp_design_sermon_thumbnail_height" value="<?php echo esc_attr( get_option('asp_design_sermon_thumbnail_height') ?: '250px' ); ?>" size="5" />
+                      <th><?php _e( 'Sermon Aspect Ratio', 'advanced-sermons' ); ?></th>
+                      <td><select name="asp_design_sermon_image_aspect_ratio">
+                      <option value="default" <?php selected(get_option('asp_design_sermon_image_aspect_ratio'), "default"); ?>>16:9</option>
+                      <option value="75%" <?php selected(get_option('asp_design_sermon_image_aspect_ratio'), "75%"); ?>>4:3</option>
+                      <option value="66.66%" <?php selected(get_option('asp_design_sermon_image_aspect_ratio'), "66.66%"); ?>>3:2</option>
+                      <option value="62.5%" <?php selected(get_option('asp_design_sermon_image_aspect_ratio'), "62.5%"); ?>>16:10</option>
+                      <option value="100%" <?php selected(get_option('asp_design_sermon_image_aspect_ratio'), "100%"); ?>>1:1</option>
+                      </select>
                       <p>
-                      <strong>Applies to grid layout only</strong>. Change the sermon archive and shortcode thumbnail height. Default 250px.
+                      Change the aspect ratio for the sermon featured image. <strong>Does not apply to list view layout</strong>. Default 16:9.
                       </p>
                       </td>
                       </tr>
 
                       <tr class="asp-pro-version">
-                      <th><?php _e( 'Series Thumbnail Height', 'advanced-sermons' ); ?></th>
-                      <td><input class="input-short" type="text" placeholder="" name="asp_design_series_thumbnail_height" value="<?php echo esc_attr( get_option('asp_design_series_thumbnail_height') ?: '200px' ); ?>" size="5" />
+                      <th><?php _e( 'Series Aspect Ratio', 'advanced-sermons' ); ?></th>
+                      <td><select name="asp_design_series_image_aspect_ratio">
+                      <option value="default" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "default"); ?>>16:9</option>
+                      <option value="75%" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "75%"); ?>>4:3</option>
+                      <option value="66.66%" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "66.66%"); ?>>3:2</option>
+                      <option value="62.5%" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "62.5%"); ?>>16:10</option>
+                      <option value="100%" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "100%"); ?>>1:1</option>
+                      </select>
                       <p>
-                      Change the series shortcode thumbnail height. Default 200px.
+                      Change the aspect ratio for the series featured image. <strong>Applies to shortcode only</strong>. Default 16:9.
                       </p>
                       </td>
                       </tr>

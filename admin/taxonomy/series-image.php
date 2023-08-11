@@ -1,5 +1,10 @@
 <?php
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
   class Series_Taxonomy_Images {
 
@@ -34,7 +39,7 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
 
    public function asp_add_category_image( $taxonomy ) { ?>
        <div class="form-field term-group series-thumbnail">
-           <label for="series-taxonomy-image-id"><?php _e( 'Image', 'advanced-sermons' ); ?></label>
+           <label for="series-taxonomy-image-id"><?php _e( 'Series Image', 'advanced-sermons' ); ?></label>
            <input type="hidden" id="series-taxonomy-image-id" name="series-taxonomy-image-id" class="custom_media_url" value="">
            <div id="category-image-wrapper"></div>
            <p>
@@ -61,7 +66,7 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
     public function asp_update_category_image( $term, $taxonomy ) { ?>
       <tr class="form-field term-group-wrap">
         <th scope="row">
-          <label for="series-taxonomy-image-id"><?php _e( 'Image', 'advanced-sermons' ); ?></label>
+          <label for="series-taxonomy-image-id"><?php _e( 'Series Image', 'advanced-sermons' ); ?></label>
         </th>
         <td>
           <?php $image_id = get_term_meta( $term->term_id, 'series-taxonomy-image-id', true ); ?>

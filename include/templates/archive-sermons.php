@@ -4,6 +4,11 @@
 Template Name: Sermon Archive
 */
 
+
+// Exit if accessed directly
+if ( ! defined( 'ABSPATH' ) ) exit;
+
+
 $asp_disallow_comments = get_option( 'asp_general_disable_comments' );
 $asp_hide_filtering = get_option( 'asp_archive_hide_filtering' );
 $asp_hide_criteria_box = get_option( 'asp_archive_hide_criteria_box' );
@@ -75,13 +80,11 @@ setSermonsViews(get_the_ID());
 
             <!-- Archive filter error message -->
 
-            <div class="sermon-filter-error">
-		            <?php if (have_posts()) {
-		                // Display filtered sermons
-		            } else {
-		              	?><p><?php _e( "No results for your criteria. Please select a different filter combination.", "advanced-sermons" ); ?></p><?php
-		            } ?>
-            </div>
+            <?php if ( !have_posts() ) { ?>
+                <div class="sermon-filter-error">
+    		              	<p><?php _e( "No results for your criteria. Please select a different filter combination.", "advanced-sermons" ); ?></p>
+                </div>
+            <?php } ?>
 
 						<?php do_action( 'asp_hook_archive_after_filter_bar' ); ?>
 
