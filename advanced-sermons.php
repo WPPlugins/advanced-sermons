@@ -3,16 +3,24 @@
 /*
 Plugin Name: Advanced Sermons
 Plugin URI: https://advancedsermons.com/
-Description: A beautiful. mordern WordPress sermon plugin for church websites. Add audio and video sermons, manager speakers, series, and more.
+Description: Elevate your church's digital outreach with audio/video sermons, organized speakers, and series management.
 Author: WP Codeus
-Version: 2.9.1
+Version: 3.0
 Author URI: https://wpcodeus.com/
 License: GPL2
 Text Domain: advanced-sermons
+Domain Path: /languages
 */
 
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
+
+define('ASPPATH',   plugin_dir_path(__FILE__));
+define('ASPURL',    plugins_url('', __FILE__));
+
+
+// The helpers functions for repeated functionalities
+require( plugin_dir_path( __FILE__ ) . '/include/helpers.php');
 
 
 // The core plugin file that is used to define internationalization, hooks and functions
@@ -23,8 +31,9 @@ require( plugin_dir_path( __FILE__ ) . '/include/plugin-functions.php');
 require( plugin_dir_path( __FILE__ ) . '/admin/admin-functions.php');
 
 
-// The file that manages stylsheets
+// The file that manages stylesheets
 require( plugin_dir_path( __FILE__ ) . '/styling/styling-functions.php');
+
 
 
 // Get and broadcast the current version of Advanced Sermons

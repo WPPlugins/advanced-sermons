@@ -10,12 +10,12 @@ global $asp_active_tab; ?>
 <?php }
 
 
-// Create display tab
+// Create archive tab
 
-add_action( 'asp_settings_tab', 'asp_design_tab', 2 );
-function asp_design_tab(){
+add_action( 'asp_settings_tab', 'asp_archive_tab', 2 );
+function asp_archive_tab(){
 global $asp_active_tab; ?>
-		<a class="asp-nav-tab <?php echo $asp_active_tab == 'design' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=design' ); ?>"><?php _e( 'Design', 'advanced-sermons' ); ?> </a>
+		<a class="asp-nav-tab <?php echo $asp_active_tab == 'archive' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=archive' ); ?>"><?php _e( 'Archive', 'advanced-sermons' ); ?> </a>
 <?php }
 
 
@@ -28,12 +28,12 @@ global $asp_active_tab; ?>
 <?php }
 
 
-// Create single sermon tab
+// Create display tab
 
-add_action( 'asp_settings_tab', 'asp_archive_tab', 4 );
-function asp_archive_tab(){
+add_action( 'asp_settings_tab', 'asp_design_tab', 4 );
+function asp_design_tab(){
 global $asp_active_tab; ?>
-		<a class="asp-nav-tab <?php echo $asp_active_tab == 'archive' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=archive' ); ?>"><?php _e( 'Archive', 'advanced-sermons' ); ?> </a>
+		<a class="asp-nav-tab <?php echo $asp_active_tab == 'design' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=design' ); ?>"><?php _e( 'Design', 'advanced-sermons' ); ?> </a>
 <?php }
 
 
@@ -63,12 +63,21 @@ function asp_shortcodes_tab(){
 		<a class="asp-nav-tab <?php echo $asp_active_tab == 'shortcodes' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=shortcodes' ); ?>"><?php _e( 'Shortcodes', 'advanced-sermons' ); ?> </a>
 <?php }
 
+// Create export tab
+
+//add_action( 'asp_settings_tab', 'asp_export_tab', 7 ); // Removed for now
+function asp_export_tab(){
+    global $asp_active_tab; ?>
+    <a class="asp-nav-tab <?php echo $asp_active_tab == 'export' || '' ? 'asp-nav-tab-active' : ''; ?>" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=export' ); ?>"><?php _e( 'Export', 'advanced-sermons' ); ?> </a>
+<?php }
+
 
 // Create upgrade tab
+
 add_action( 'asp_settings_tab', 'asp_upgrade_tab', 8 );
 function asp_upgrade_tab(){
     if (!is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
-		    global $asp_active_tab; ?>
-		    <a class="asp-nav-tab <?php echo $asp_active_tab == 'upgrade' || '' ? 'asp-nav-tab-active' : ''; ?> asp-upgrade-button" href="<?php echo admin_url( 'edit.php?post_type=sermons&page=asp-settings&tab=upgrade' ); ?>"><?php _e( 'Buy Pro Version', 'advanced-sermons' ); ?> </a>
+        global $asp_active_tab; ?>
+        <a class="asp-nav-tab <?php echo $asp_active_tab == 'upgrade' || '' ? 'asp-nav-tab-active' : ''; ?> asp-upgrade-button" href="https://advancedsermons.com/pricing/" target="_blank"><?php _e( 'Buy Pro Version', 'advanced-sermons' ); ?> </a>
 <?php }
 }

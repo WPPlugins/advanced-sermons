@@ -34,6 +34,16 @@ if ( !empty( $asp_topic_label ) ) {
 		$asp_topic_label_slug = strtolower("Topic");
 }
 
+// Book Label
+$asp_book_label = get_option( 'asp_general_book_label' );
+if ( !empty( $asp_book_label ) ) {
+		$asp_book_label = $asp_book_label;
+		$asp_book_label_slug = strtolower("$asp_book_label");
+} else {
+		$asp_book_label = 'Book';
+		$asp_book_label_slug = strtolower("Book");
+}
+
 // Sermon Label
 $asp_sermon_label = get_option( 'asp_general_sermon_label' );
 if ( !empty( $asp_sermon_label ) ) {
@@ -55,4 +65,4 @@ if ( empty( $asp_sermon_label ) ) {
 		$asp_target_control = $asp_target_control;
 }
 
-global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $asp_target_control;
+global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_book_label, $asp_book_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $asp_target_control;

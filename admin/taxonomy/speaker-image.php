@@ -168,3 +168,34 @@ if( ! class_exists( 'Speaker_Taxonomy_Images' ) ) {
   }
 $speaker_Taxonomy_Images = new speaker_Taxonomy_Images();
 $speaker_Taxonomy_Images->asp_init(); }
+
+
+// Add speaker image to taxamony columns
+add_filter( 'manage_edit-sermon_speaker_columns', 'asp_taxonomy_columns_speaker_image', 1);
+add_filter( 'manage_sermon_speaker_custom_column', 'asp_taxonomy_columns_speaker_image_manage', 1, 3);
+function asp_taxonomy_columns_speaker_image($columns) {
+    $columns['speaker-image'] = 'Image';
+    return $columns;
+}
+function asp_taxonomy_columns_speaker_image_manage( $out ,$column_name, $term_id) {
+    $asp_speaker_image_id = get_term_meta( $term_id, 'speaker-taxonomy-image-id', true );
+      if ( $column_name == 'speaker-image' && !empty($asp_speaker_image_id) ) {
+              echo wp_get_attachment_image( $asp_speaker_image_id, array('70', '70'), "", array( "class" => "img-responsive" ) );
+      }
+}
+
+
+// Change order of speaker image admin column
+function asp_speaker_image_admin_column_order( $defaults ) {
+    $new = array();
+    $tags = $defaults['tags'] ?? '';
+    unset($defaults['tags']);
+    foreach($defaults as $key=>$value) {
+        if($key=='name') {
+           $new['speaker-image'] = $tags;
+        }
+        $new[$key]=$value;
+    }
+    return $new;
+}
+add_filter('manage_edit-sermon_speaker_columns', 'asp_speaker_image_admin_column_order');

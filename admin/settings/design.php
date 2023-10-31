@@ -14,7 +14,7 @@ global $asp_active_tab;
 ?>
 
     <h3><?php _e( 'Design Settings', 'advanced-sermons' ); ?></h3>
-    <p class="asp-settings-desc">Design settings allows you to customize the branding and page title of Advanced Sermons to match your current theme.</p>
+    <p class="asp-settings-desc">Design settings allows you to customize the branding of Advanced Sermons to match your current theme.</p>
 
     <form action="options.php" method="post">
 
@@ -89,15 +89,15 @@ global $asp_active_tab;
                       <p>Text Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_heading_h1_size" value="<?php echo esc_attr( get_option('asp_design_heading_h1_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_heading_h1_size" value="<?php echo esc_attr( get_option('asp_design_heading_h1_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_heading_h1_height" value="<?php echo esc_attr( get_option('asp_design_heading_h1_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_heading_h1_height" value="<?php echo esc_attr( get_option('asp_design_heading_h1_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_heading_h1_weight" value="<?php echo esc_attr( get_option('asp_design_heading_h1_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_heading_h1_weight" value="<?php echo esc_attr( get_option('asp_design_heading_h1_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -111,6 +111,27 @@ global $asp_active_tab;
                       </p>
                       </td>
                       </tr>
+
+				              <tr>
+                			<th><?php _e( 'Title Overlay Opacity', 'advanced-sermons' ); ?><p>
+                      Color defined by accent color
+                      </p></th>
+                			<td><input class="input-short" type="text" placeholder="" name="asp_design_title_overlay_opacity" value="<?php echo esc_attr( get_option('asp_design_title_overlay_opacity') ?: '0.6' ); ?>" size="5" />
+                			<p>
+                			Change the title image overlay opacity. The title overlay color is controlled by the accent color. Default 0.6.
+                			</p>
+                			</td>
+                			</tr>
+
+                      <tr>
+                      <th><?php _e( 'Disable Background Image', 'advanced-sermons' ); ?><p>
+                      Display accent color instead of title background image
+                      </p></th>
+                			<td>
+                			<label class="asp-switch"><input type="checkbox" name="asp_design_disable_sermon_title_image" value="asp_design_disable_sermon_title_image"<?php checked( 'asp_design_disable_sermon_title_image', get_option( 'asp_design_disable_sermon_title_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                      <p>Enable to disable the title background image and display the accent color instead. Default unchecked.</p>
+                			</td>
+                			</tr>
 
                 			<tr>
                 			<th><?php _e( 'Default Background Image', 'advanced-sermons' ); ?></th>
@@ -126,19 +147,8 @@ global $asp_active_tab;
                 			</td>
                 			</tr>
 
-                      <tr>
-                			<th><?php _e( 'Overlay Opacity', 'advanced-sermons' ); ?><p>
-                      Color defined by accent color
-                      </p></th>
-                			<td><input class="input-short" type="text" placeholder="" name="asp_design_title_overlay_opacity" value="<?php echo esc_attr( get_option('asp_design_title_overlay_opacity') ?: '0.6' ); ?>" size="5" />
-                			<p>
-                			Change the title image overlay opacity. The title overlay color is controlled by the accent color. Default 0.6.
-                			</p>
-                			</td>
-                			</tr>
-
                       <tr class="asp-pro-version">
-                      <th><?php _e( 'Always Default Image', 'advanced-sermons' ); ?>
+                      <th><?php _e( 'Always Default Background Image', 'advanced-sermons' ); ?>
                       <p>Show default background image instead of sermon images</p></th>
                       <td>
                       <label class="asp-switch"><input type="checkbox" name="asp_design_hide_featured_image" value="asp_design_hide_featured_image"<?php checked( 'asp_design_hide_featured_image', get_option( 'asp_design_hide_featured_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
@@ -146,21 +156,11 @@ global $asp_active_tab;
                       </td>
                       </tr>
 
-                      <tr>
-                			<th><?php _e( 'Disable Background Image', 'advanced-sermons' ); ?><p>
-                      Display accent color instead of title background image
-                      </p></th>
-                			<td>
-                			<label class="asp-switch"><input type="checkbox" name="asp_design_disable_sermon_title_image" value="asp_design_disable_sermon_title_image"<?php checked( 'asp_design_disable_sermon_title_image', get_option( 'asp_design_disable_sermon_title_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
-                      <p>Enable to disable the title background image and display the accent color instead. Default unchecked.</p>
-                			</td>
-                			</tr>
-
-                  <tr class="asp-title-holder">
-                  <td>
-                  <h2 class="asp-inner-title"><?php _e( 'Archive Fonts', 'advanced-sermons' ); ?></h2>
-                  </td>
-                  </tr>
+                      <tr class="asp-title-holder">
+                      <td>
+                      <h2 class="asp-inner-title"><?php _e( 'Archive Fonts', 'advanced-sermons' ); ?></h2>
+                      </td>
+                      </tr>
 
                       <tr>
                       <th><?php _e( 'Title', 'advanced-sermons' ); ?>
@@ -172,15 +172,15 @@ global $asp_active_tab;
                       <p>Text Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_title_size" value="<?php echo esc_attr( get_option('asp_design_archive_title_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_title_size" value="<?php echo esc_attr( get_option('asp_design_archive_title_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_title_height" value="<?php echo esc_attr( get_option('asp_design_archive_title_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_title_height" value="<?php echo esc_attr( get_option('asp_design_archive_title_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_title_weight" value="<?php echo esc_attr( get_option('asp_design_archive_title_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_title_weight" value="<?php echo esc_attr( get_option('asp_design_archive_title_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -188,7 +188,7 @@ global $asp_active_tab;
 
                       <tr>
                       <th><?php _e( 'Details', 'advanced-sermons' ); ?>
-                      <p>Define style for archive sermon speaker & topic text</p>
+                      <p>Define style for archive sermon details</p>
                       </th>
                       <td>
                       <div class="asp-inline-option">
@@ -200,15 +200,15 @@ global $asp_active_tab;
                       <p>Link Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_details_size" value="<?php echo esc_attr( get_option('asp_design_archive_details_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_details_size" value="<?php echo esc_attr( get_option('asp_design_archive_details_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_details_height" value="<?php echo esc_attr( get_option('asp_design_archive_details_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_details_height" value="<?php echo esc_attr( get_option('asp_design_archive_details_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_archive_details_weight" value="<?php echo esc_attr( get_option('asp_design_archive_details_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_archive_details_weight" value="<?php echo esc_attr( get_option('asp_design_archive_details_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -224,15 +224,15 @@ global $asp_active_tab;
                       <p>Text Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_excerpt_size" value="<?php echo esc_attr( get_option('asp_design_excerpt_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_excerpt_size" value="<?php echo esc_attr( get_option('asp_design_excerpt_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_excerpt_height" value="<?php echo esc_attr( get_option('asp_design_excerpt_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_excerpt_height" value="<?php echo esc_attr( get_option('asp_design_excerpt_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_excerpt_weight" value="<?php echo esc_attr( get_option('asp_design_excerpt_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_excerpt_weight" value="<?php echo esc_attr( get_option('asp_design_excerpt_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -254,15 +254,15 @@ global $asp_active_tab;
                       <p>Text Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_title_size" value="<?php echo esc_attr( get_option('asp_design_sermon_title_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_title_size" value="<?php echo esc_attr( get_option('asp_design_sermon_title_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_title_height" value="<?php echo esc_attr( get_option('asp_design_sermon_title_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_title_height" value="<?php echo esc_attr( get_option('asp_design_sermon_title_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_title_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_title_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_title_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_title_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -270,7 +270,7 @@ global $asp_active_tab;
 
                       <tr>
                       <th><?php _e( 'Details', 'advanced-sermons' ); ?>
-                      <p>Define style for sermon speaker & topic text</p>
+                      <p>Define style for sermon details</p>
                       </th>
                       <td>
                       <div class="asp-inline-option">
@@ -282,15 +282,15 @@ global $asp_active_tab;
                       <p>Link Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_details_size" value="<?php echo esc_attr( get_option('asp_design_sermon_details_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_details_size" value="<?php echo esc_attr( get_option('asp_design_sermon_details_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_details_height" value="<?php echo esc_attr( get_option('asp_design_sermon_details_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_details_height" value="<?php echo esc_attr( get_option('asp_design_sermon_details_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_details_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_details_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_details_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_details_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -306,15 +306,15 @@ global $asp_active_tab;
                       <p>Text Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_paragraph_size" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_paragraph_size" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_paragraph_height" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_paragraph_height" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_sermon_paragraph_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_sermon_paragraph_weight" value="<?php echo esc_attr( get_option('asp_design_sermon_paragraph_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </td>
@@ -358,55 +358,15 @@ global $asp_active_tab;
                       <p>Hover Border Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_filter_dropdown_border_width" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_border_width') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_filter_dropdown_border_width" value="<?php echo esc_attr( get_option('asp_design_filter_dropdown_border_width') ); ?>" size="9" />
                       <p>Border Width (px)</p>
-                      </div>
-                      </td>
-                      </tr>
-
-                      <tr class="asp-inline-option-multiple">
-                      <th><?php _e( 'Button', 'advanced-sermons' ); ?>
-                      <p>Define style for the filter button displayed on the archive page</p>
-                      </th>
-                      <td>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_text_color" value="<?php echo esc_attr( get_option('asp_design_filter_button_text_color') ); ?>" size="50" />
-                      <p>Text Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_text_color_hover" value="<?php echo esc_attr( get_option('asp_design_filter_button_text_color_hover') ); ?>" size="50" />
-                      <p>Hover Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_background" value="<?php echo esc_attr( get_option('asp_design_filter_button_background') ); ?>" size="50" />
-                      <p>Background Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_background_hover" value="<?php echo esc_attr( get_option('asp_design_filter_button_background_hover') ); ?>" size="50" />
-                      <p>Hover Background Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_border" value="<?php echo esc_attr( get_option('asp_design_filter_button_border') ); ?>" size="50" />
-                      <p>Border Color</p>
-                      </div>
-                      <div class="asp-inline-option">
-                      <input type="text" placeholder="" class="color-field" name="asp_design_filter_button_border_hover" value="<?php echo esc_attr( get_option('asp_design_filter_button_border_hover') ); ?>" size="50" />
-                      <p>Hover Border Color</p>
-                      </div>
-                      <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_filter_button_border_width" value="<?php echo esc_attr( get_option('asp_design_filter_button_border_width') ); ?>" size="9" />
-                      <p>Border Width (px)</p>
-                      </div>
-                      <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_filter_button_border_radius" value="<?php echo esc_attr( get_option('asp_design_filter_button_border_radius') ); ?>" size="9" />
-                      <p>Border Radius (px)</p>
                       </div>
                       </td>
                       </tr>
 
                   <tr class="asp-title-holder">
                   <td>
-                  <h2 class="asp-inner-title"><?php _e( 'Pagination Button', 'advanced-sermons' ); ?></h2>
+                  <h2 class="asp-inner-title"><?php _e( 'Pagination & Load More Button', 'advanced-sermons' ); ?></h2>
                   </td>
                   </tr>
 
@@ -424,20 +384,20 @@ global $asp_active_tab;
                       <p>Hover Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_text_size" value="<?php echo esc_attr( get_option('asp_design_pagination_text_size') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_text_size" value="<?php echo esc_attr( get_option('asp_design_pagination_text_size') ); ?>" size="9" />
                       <p>Font Size (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_text_height" value="<?php echo esc_attr( get_option('asp_design_pagination_text_height') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_text_height" value="<?php echo esc_attr( get_option('asp_design_pagination_text_height') ); ?>" size="9" />
                       <p>Line Height (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_text_weight" value="<?php echo esc_attr( get_option('asp_design_pagination_text_weight') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_text_weight" value="<?php echo esc_attr( get_option('asp_design_pagination_text_weight') ); ?>" size="9" />
                       <p>Font Weight</p>
                       </div>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_text_padding" value="<?php echo esc_attr( get_option('asp_design_pagination_text_padding') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_text_padding" value="<?php echo esc_attr( get_option('asp_design_pagination_text_padding') ); ?>" size="9" />
                       <p>Padding Left/Right (px)</p>
                       </div>
                       </td>
@@ -465,11 +425,11 @@ global $asp_active_tab;
                       <p>Hover Border Color</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_border_width" value="<?php echo esc_attr( get_option('asp_design_pagination_border_width') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_border_width" value="<?php echo esc_attr( get_option('asp_design_pagination_border_width') ); ?>" size="9" />
                       <p>Border Width (px)</p>
                       </div>
                       <div class="asp-inline-option input-short">
-                      <input type="text" placeholder="" name="asp_design_pagination_border_radius" value="<?php echo esc_attr( get_option('asp_design_pagination_border_radius') ); ?>" size="9" />
+                      <input type="number" placeholder="" name="asp_design_pagination_border_radius" value="<?php echo esc_attr( get_option('asp_design_pagination_border_radius') ); ?>" size="9" />
                       <p>Border Radius (px)</p>
                       </div>
                       </td>
@@ -506,7 +466,7 @@ global $asp_active_tab;
                       <option value="100%" <?php selected(get_option('asp_design_series_image_aspect_ratio'), "100%"); ?>>1:1</option>
                       </select>
                       <p>
-                      Change the aspect ratio for the series featured image. <strong>Applies to shortcode only</strong>. Default 16:9.
+                      Change the aspect ratio for the series featured image. Default 16:9.
                       </p>
                       </td>
                       </tr>

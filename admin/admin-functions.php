@@ -16,24 +16,37 @@ require( plugin_dir_path( __FILE__ ) . '/taxonomy/taxonomy-functions.php');
 // Include backend javascript required by Advanced Sermons
 add_action( 'admin_enqueue_scripts', 'asp_backend_javascript' );
 function asp_backend_javascript() {
-		wp_enqueue_script( 'asp-backend-javascript', plugins_url( '/settings/js/asp-backend.js', __FILE__ ));
+    global $asp_plugin_version;
+
+    wp_enqueue_script( 'asp-backend-javascript', plugins_url( '/settings/js/asp-backend.js', __FILE__ ), [], $asp_plugin_version);
 }
 
 
 // Adds custom menu items to sermon menu
 add_action('admin_menu', 'asp_setup_settings_menu');
 function asp_setup_settings_menu() {
-		add_submenu_page( 'edit.php?post_type=sermons', __('Settings', 'advanced-sermons'), __('Settings', 'advanced-sermons'), 'manage_options', 'asp-settings', 'asp_settings');
+    add_submenu_page( 'edit.php?post_type=sermons', __('Settings', 'advanced-sermons'), __('Settings', 'advanced-sermons'), 'manage_options', 'asp-settings', 'asp_settings');
 
-		// Show Buy Pro Version if pro version is not installed
-		if ( !is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
-		  	add_submenu_page( 'edit.php?post_type=sermons', __('Buy Pro Version', 'advanced-sermons'), __('Buy Pro Version', 'advanced-sermons'), 'manage_options', 'asp-settings&page=asp-settings&tab=upgrade', 'asp_settings');
-		}
-		// Show Activate License if pro version is installed
-		if ( is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
-		  	add_submenu_page( 'edit.php?post_type=sermons',  __('Manage License', 'advanced-sermons'), __('Manage License', 'advanced-sermons'), 'manage_options', 'asp-settings&page=asp-settings&tab=activate', 'asp_settings');
-		}
+    // Show Buy Pro Version if pro version is not installed
+    if (!is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php')) {
+        add_submenu_page('edit.php?post_type=sermons', __('Buy Pro Version', 'advanced-sermons'), __('Buy Pro Version', 'advanced-sermons'), 'manage_options', 'asp_upgrade_redirect', 'asp_upgrade_redirect');
+    }
+
+    // Show Activate License if pro version is installed
+    if ( is_plugin_active('advanced-sermons-pro/advanced-sermons-pro.php') ) {
+        add_submenu_page( 'edit.php?post_type=sermons',  __('Manage License', 'advanced-sermons'), __('Manage License', 'advanced-sermons'), 'manage_options', 'asp-settings&page=asp-settings&tab=activate', 'asp_settings');
+    }
 }
+
+
+// Handles redirect for Buy Pro Version submenu item above
+function asp_upgrade_redirect() { ?>
+	<script>
+			window.location.href = 'https://advancedsermons.com/pricing/';
+	</script>
+	<?php
+}
+
 
 // Custom save changes option notice
 function asp_custom_save_notice() {
@@ -85,7 +98,6 @@ add_filter('manage_sermons_posts_columns', 'asp_sermons_column_views');
 add_action('manage_sermons_posts_custom_column', 'asp_sermons_custom_column_views',5,2);
 function asp_sermons_column_views($defaults) { $defaults['post_views'] = __('Views', 'advanced-sermons'); return $defaults; } function asp_sermons_custom_column_views($column_name, $id){ if($column_name === 'post_views'){ echo getSermonsViews(get_the_ID()); } }
 
-
 // Adds dropdown options to filter sermon by series, topics, and speakers
 function asp_sermon_taxonomy_filter_dropdowns() {
 		global $typenow; // this variable stores the current custom post type
@@ -131,7 +143,22 @@ add_action( 'admin_enqueue_scripts', 'asp_load_media_files' );
 // Creation of manage sermons admin bar quick links
 add_action('admin_bar_menu', 'asp_admin_bar_manage_sermons', 70);
 function asp_admin_bar_manage_sermons($admin_bar) {
-		global $asp_archive_slug, $asp_speaker_label, $asp_topic_label, $asp_sermon_label;
+    global $asp_speaker_label, $asp_topic_label, $asp_book_label, $asp_sermon_label;
+
+    // Get the archive link URL
+    $asp_archive_slug = get_option( 'asp_general_archive_slug' );
+  	if ( !empty( $asp_archive_slug ) ) {
+  			$asp_archive_slug = $asp_archive_slug;
+  			$asp_archive_slug = strtolower("$asp_archive_slug");
+  	} else {
+  			$asp_archive_slug = 'sermons';
+  	}
+    if (get_option('permalink_structure')) {
+  		  $asp_archive_slug = get_home_url() . "/" . $asp_archive_slug . "/";
+  	} else {
+  		  $asp_archive_slug = get_home_url() . "/?post_type=sermons";
+  	}
+
 		$asp_toolbar_menu = get_option( 'asp_general_toolbar_menu' );
 		// Checks if remove toolbar menu has been enabled in the settings of Advanced Sermons
 		if ( empty( $asp_toolbar_menu ) ) {
@@ -201,10 +228,10 @@ function asp_admin_bar_manage_sermons($admin_bar) {
 				$admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-book',
 		        'parent' => 'asp-sermons',
-		        'title' => __('Books', 'advanced-sermons'),
+		        'title' => __( asp_book_plural( $asp_book_label ), "advanced-sermons"),
 		        'href'  => '/wp-admin/edit-tags.php?taxonomy=sermon_book&post_type=sermons',
 		        'meta'  => array(
-		            'title' => __('Books', 'advanced-sermons'),
+		            'title' => __( asp_book_plural( $asp_book_label ), "advanced-sermons"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-book-link'
 		        ),
@@ -223,29 +250,30 @@ function asp_admin_bar_manage_sermons($admin_bar) {
 								),
 						));
 				}
-				$admin_bar->add_menu( array(
-						'id'    => 'asp-sermons-archive',
-						'parent' => 'asp-sermons',
-						'title' => __("$asp_sermon_label Archive", 'advanced-sermons'),
-						'href'  => get_home_url(). "/" . "$asp_archive_slug",
-						'meta'  => array(
-								'title' => __('Archive Page', 'advanced-sermons'),
-								'target' => '_self',
-								'class' => 'asp-sermons-archive-link'
-						),
-				));
+        $admin_bar->add_menu( array(
+            'id'    => 'asp-sermons-archive',
+            'parent' => 'asp-sermons',
+            'title' => __("$asp_sermon_label Archive", 'advanced-sermons'),
+            'href'  => $asp_archive_slug,
+            'meta'  => array(
+                'title' => __('Archive Page', 'advanced-sermons'),
+                'target' => '_self',
+                'class' => 'asp-sermons-archive-link'
+            ),
+        ));
 		}
 }
 
 
 // Display sermons by date in the WordPress admin
 function asp_admin_order_sermons($query) {
-		if ( $query->is_admin ) {
-		      if ($query->get('post_type') == 'sermons') {
-			        $query->set('orderby', 'date');
-			        $query->set('order', 'DESC');
-		      }
-		}
+    global $pagenow, $typenow;
+    if (is_admin() && $pagenow=='edit.php' && $typenow == 'sermons') {
+        if ($query->get('post_type') == 'sermons') {
+          $query->set('orderby', 'date');
+          $query->set('order', 'DESC');
+        }
+    }
 		return $query;
 }
 add_filter('pre_get_posts', 'asp_admin_order_sermons');

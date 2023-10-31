@@ -15,8 +15,7 @@ include( plugin_dir_path( __FILE__ ) . 'misc.php');
 include( plugin_dir_path( __FILE__ ) . 'language.php');
 
 // Pro Feature template files
-
-include( plugin_dir_path( __FILE__ ) . 'upgrade.php');
+// include( plugin_dir_path( __FILE__ ) . 'upgrade.php');
 
 
 // Create settings general page template

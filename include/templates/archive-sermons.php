@@ -6,136 +6,148 @@ Template Name: Sermon Archive
 
 
 // Exit if accessed directly
-if ( ! defined( 'ABSPATH' ) ) exit;
+if (!defined('ABSPATH')) {
+    exit;
+}
 
+if (!defined('ASP_TERMS_CUSTOM_ORDER')) {
+    define('ASP_TERMS_CUSTOM_ORDER', true);
+}
 
-$asp_disallow_comments = get_option( 'asp_general_disable_comments' );
-$asp_hide_filtering = get_option( 'asp_archive_hide_filtering' );
-$asp_hide_criteria_box = get_option( 'asp_archive_hide_criteria_box' );
-$asp_disable_title_image = get_option( 'asp_design_disable_sermon_title_image' );
-$asp_general_sermon_layout = get_option( 'asp_general_sermon_layout' );
-$asp_language_filter_button = get_option( 'asp_language_filter_button' );
+global $post, $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $shortcode_options;
 
-global $post, $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format;
+$asp_disallow_comments = get_option('asp_general_disable_comments');
+$asp_hide_filtering = get_option('asp_archive_hide_filtering');
+$asp_hide_criteria_box = get_option('asp_archive_hide_criteria_box');
+$asp_disable_title_image = get_option('asp_design_disable_sermon_title_image');
+$asp_general_sermon_layout = get_option('asp_general_sermon_layout');
+$asp_language_filter_button = get_option('asp_language_filter_button');
+$asp_archive_pagination_type = get_option('asp_archive_pagination_type');
 
-// Handles archive excerpt length
-asp_sermon_excerpt_functions();
-
-// Handles sermon view count
-setSermonsViews(get_the_ID());
+$paged = $_GET['paged'] ?? 1;
 
 ?>
 
 <!-- Get Theme Header -->
+<?php if (empty($shortcode_options['used_in_shortcode'])): ?>
+	<?php get_header(); ?>
+<?php endif; ?>
 
-<?php get_header(); ?>
+    <!-- Archive Sermon Wrapper -->
 
-<!-- Archive Sermon Wrapper -->
+    <div class="sermon-wrapper <?php if (!empty($shortcode_options['used_in_shortcode'])) { echo 'asp-archive-shortcode'; } ?>">
 
-<div class="sermon-wrapper">
+        <!-- Archive Title Section -->
 
-    <!-- Archive Title Section -->
+        <?php if (empty($shortcode_options['used_in_shortcode'])): ?>
+            <?php do_action('asp_hook_archive_title'); ?>
+	    <?php do_action('asp_hook_archive_top_holder'); ?>
+        <?php endif; ?>
 
-    <?php do_action( 'asp_hook_archive_title' ); ?>
+        <div class="sermon-container">
+            <div class="sermon-container_inner">
+                <div class="asp-archive-container" data-state="idle" data-asp-pagination="<?php echo $asp_archive_pagination_type === 'infinity' ? 'infinity' : 'default'; ?>">
 
-		<?php do_action( 'asp_hook_archive_top_holder' ); ?>
+                    <?php do_action('asp_hook_archive_top_container');
 
-    <div class="sermon-container">
-        <div class="sermon-container_inner">
-            <div class="asp-archive-container">
+                    list($criteria_terms, $query) = asp_prepare_query();
+                    $results = new WP_Query($query);
 
-						<?php do_action( 'asp_hook_archive_top_container' );
+                    if (isset($shortcode_options['filter']) && $shortcode_options['filter'] == 'false') {
+                        $asp_hide_filtering = 'none';
+                    }
 
-						// Handles pagination filter settings
-						{ $args = array(
-						    'post_type'         => 'sermons',
-						    'posts_per_page'    => -1,
-						    'paged'             => $paged,
-						    'orderby'           => 'date',
-						    'order'             => 'DESC'
-						);
-								$articles = new WP_Query($args );
-						}
-						?>
+                    if (isset($shortcode_options['filter']) && $shortcode_options['filter'] == 'true') {
+                        $asp_hide_filtering = '';
+                    }
 
-						<!-- Filter bar -->
+                    ?>
 
-            <div class="sermon-filter-holder <?php if(empty($asp_hide_filtering)) { echo 'show-filter-bar'; } ?>">
-            		<?php if (empty($asp_hide_filtering)) { ?>
+                    <!-- Filter bar -->
+                    <?php if(empty($asp_hide_filtering)) : ?>
+                        <div class="sermon-filter-holder show-filter-bar">
+                            <form class='asp-archive-filter'>
+                                <?php do_action('asp_hook_filter_bar_fields'); ?>
+                            </form>
+                        </div>
 
-								<form class='asp-archive-filter'>
+                        <!-- Criteria box -->
+                        <div class="asp-criteria-box-wrapper">
+                            <?php do_action('asp_hook_filter_criteria_box'); ?>
+                        </div>
+                    <?php endif; ?>
 
-								<?php do_action( 'asp_hook_filter_bar_fields' ); ?>
+                    <!-- Filter Details -->
+                    <div class="asp-details-top-holder">
+                        <?php do_action('asp_filter_details'); ?>
+                    </div>
 
-								<input type='submit' name='asp_filter_submit' value='<?php if (empty($asp_language_filter_button)) { _e( 'Filter', 'advanced-sermons' ); } else { _e( "$asp_language_filter_button", "advanced-sermons" ); } ?>'>
-								<?php if ( !empty( $_GET['sermon_speaker'] ) || !empty( $_GET['sermon_topics'] ) || !empty( $_GET['sermon_series'] ) || !empty( $_GET['sermon_book'] ) ) { ?><a class="asp-clear-filter-criteria" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>" target="_self"><?php _e( 'Clear', 'advanced-sermons' ); ?></a><?php } ?>
-								</form>
+                    <?php do_action('asp_hook_archive_after_filter_bar'); ?>
 
-							 	<?php } ?>
-            </div>
+                    <!-- Archive Content Section -->
+                    <ul class="sermon-archive-holder sermon-archive-wrapper"
+                        data-asp-archive-layout="<?php echo $asp_general_sermon_layout; ?>">
 
-						<!-- Criteria box -->
+                        <?php if ($results->have_posts()) : while ($results->have_posts()) : $results->the_post(); ?>
 
-            <?php do_action( 'asp_hook_filter_criteria_box' ); ?>
+                            <?php do_action('asp_hook_archive_have_posts_top'); ?>
 
-            <!-- Archive filter error message -->
+                            <!-- Archive Grid View -->
 
-            <?php if ( !have_posts() ) { ?>
-                <div class="sermon-filter-error">
-    		              	<p><?php _e( "No results for your criteria. Please select a different filter combination.", "advanced-sermons" ); ?></p>
+                            <?php
+                            if ($asp_general_sermon_layout === 'list-view' && asp_pro_activated()) {
+                                do_action('asp_archive_list_view');
+                            } else {
+                                do_action('asp_archive_grid_view', [
+                                    'hidden' => false,
+                                    'asp_slider' => false
+                                ]);
+                            } ?>
+
+                            <?php do_action('asp_hook_archive_have_posts_bottom'); ?>
+
+                        <?php endwhile; ?>
+                            <?php wp_reset_postdata(); ?>
+
+                        <?php else : ?>
+                            <!-- Archive filter error message -->
+                            <li class="sermon-filter-error">
+                                <p><?php _e("No results for your criteria. Please select a different filter combination.",
+                                        "advanced-sermons"); ?></p>
+                            </li>
+                        <?php endif; ?>
+
+                    </ul>
+
+
+                    <?php do_action('asp_hook_archive_bottom_container'); ?>
+
+                    <div class="asp-loading-indicator"><div class="asp-lds-dual-ring-load"></div></div>
+
+                    <!-- Archive Pagination -->
+                    <div class="asp-pagination-wrapper">
+                        <?php
+                        if( $asp_archive_pagination_type === 'infinity' ) {
+                            asp_archive_load_more($results, true);
+                        } else if( $asp_archive_pagination_type === 'load-more' ) {
+                            asp_archive_load_more($results);
+                        } else {
+                            asp_numeric_sermon_archive_nav($results);
+                        }
+                        ?>
+
+                        <?php do_action('asp_hook_archive_bottom_container'); ?>
+                    </div>
+
                 </div>
-            <?php } ?>
-
-						<?php do_action( 'asp_hook_archive_after_filter_bar' ); ?>
-
-						<!-- Filter Details -->
-
-						<?php do_action( 'asp_filter_details' ); ?>
-
-            <!-- Archive Content Section -->
-
-            <ul class="sermon-archive-holder">
-
-            <?php if ( have_posts() ) : while( have_posts() ) : the_post(); ?>
-
-								<?php do_action( 'asp_hook_archive_have_posts_top' ); ?>
-
-                <!-- Archive Grid View -->
-
-								<?php if ( empty( $asp_general_sermon_layout ) || $asp_general_sermon_layout == "grid-view" || $asp_general_sermon_layout == "list-view" && !in_array('advanced-sermons-pro/advanced-sermons-pro.php', apply_filters('active_plugins', get_option('active_plugins'))) ) { ?>
-
-              			<?php do_action( 'asp_archive_grid_view' ); ?>
-
-								<?php } else if ( $asp_general_sermon_layout == "list-view" && in_array('advanced-sermons-pro/advanced-sermons-pro.php', apply_filters('active_plugins', get_option('active_plugins'))) ) { ?>
-
-								<!-- Archive List View -->
-
-										<?php do_action( 'asp_archive_list_view' ); ?>
-
-								<?php } ?>
-
-								<?php do_action( 'asp_hook_archive_have_posts_bottom' ); ?>
-
-		            <?php endwhile; ?>
-		            <?php wp_reset_postdata(); ?>
-		            <?php endif; ?>
-
-	          </ul>
-
-						<!-- Archive Pagination -->
-
-					  <?php asp_numeric_sermon_archive_nav(); ?>
-
-						<?php do_action( 'asp_hook_archive_bottom_container' ); ?>
-
             </div>
         </div>
+        <?php if (empty($shortcode_options['used_in_shortcode'])): ?>
+            <?php do_action('asp_hook_archive_bottom_holder'); ?>
+        <?php endif; ?>
     </div>
 
-		<?php do_action( 'asp_hook_archive_bottom_holder' ); ?>
-
-</div>
-
 <!-- Get Theme Footer -->
-
-<?php get_footer(); ?>
+<?php if (empty($shortcode_options['used_in_shortcode'])): ?>
+    <?php get_footer(); ?>
+<?php endif; ?>

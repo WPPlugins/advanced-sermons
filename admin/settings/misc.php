@@ -101,6 +101,14 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
+                    <th><?php _e( 'Video Embed Field', 'advanced-sermons' ); ?></th>
+                    <td>
+                    <label class="asp-switch"><input type="checkbox" name="asp_misc_video_embed_meta" value="asp_misc_video_embed_meta"<?php checked( 'asp_misc_video_embed_meta', get_option( 'asp_misc_video_embed_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                    <p>Switch to hide the Video Embed meta field on the edit sermons page. Default unchecked.</p>
+                    </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
                     <th><?php _e( 'Audio File Field', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_audio_meta" value="asp_misc_audio_meta"<?php checked( 'asp_misc_audio_meta', get_option( 'asp_misc_audio_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide

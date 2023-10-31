@@ -43,8 +43,7 @@ add_action( 'sermon_speaker_add_form_fields', 'asp_speaker_details_add_new_meta'
 
 
 // Add the speaker detail fields to the edit speaker page
-
-function asp_speaker_details_edit_meta($term) {
+function asp_speaker_details_edit_meta( $term ) {
 
 		// Put the term ID into a variable
 		$asp_speaker_id = $term->term_id;
@@ -109,7 +108,6 @@ add_action( 'sermon_speaker_edit_form_fields', 'asp_speaker_details_edit_meta', 
 
 
 // Save extra taxonomy fields callback function
-
 function asp_speaker_details_save_meta( $term_id ) {
     if ( isset( $_POST['asp_speaker_meta'] ) ) {
       	$asp_speaker_id = $term_id;
@@ -129,16 +127,14 @@ add_action( 'create_sermon_speaker', 'asp_speaker_details_save_meta', 10, 2 );
 
 
 // Add speaker details to taxamony columns
-
 add_filter( 'manage_edit-sermon_speaker_columns', 'asp_taxonomy_columns_speaker_details', 1);
 add_filter( 'manage_sermon_speaker_custom_column', 'asp_taxonomy_columns_speaker_details_manage', 1, 3);
 
-function asp_taxonomy_columns_speaker_details($columns) {
+function asp_taxonomy_columns_speaker_details( $columns ) {
     $columns['speaker-position'] = 'Position';
-		$columns['speaker-email'] = 'Email';
     return $columns;
 }
-function asp_taxonomy_columns_speaker_details_manage( $out ,$column_name, $term_id) {
+function asp_taxonomy_columns_speaker_details_manage( $out ,$column_name, $term_id ) {
 	global $wp_version;
 	$asp_speaker_id = $term_id;
 	$asp_speaker_meta = get_option( "taxonomy_$asp_speaker_id" );
@@ -153,8 +149,7 @@ function asp_taxonomy_columns_speaker_details_manage( $out ,$column_name, $term_
 
 
 // Make speaker detail columns sortable
-
-function asp_register_speaker_details_column_for_issues_sortable($columns) {
+function asp_register_speaker_details_column_for_issues_sortable( $columns ) {
   $columns['speaker-position'] = 'Position';
 		return $columns;
 }
@@ -162,20 +157,25 @@ add_filter('manage_edit-sermon_speaker_sortable_columns', 'asp_register_speaker_
 
 
 // Change order of speaker details admin column
-
-function asp_speaker_admin_column_order($defaults) {
-
+function asp_speaker_admin_column_order ($defaults ) {
     $new = array();
-    $tags = $defaults['tags'];  // save the tags column
-    unset($defaults['tags']);   // remove it from the columns list
-
+    $tags = $defaults['tags'] ?? '';
+    unset($defaults['tags']);
     foreach($defaults as $key=>$value) {
-        if($key=='slug') {  // when we find the date column
-           $new['speaker-position'] = $tags;  // put the tags column before it
+        if($key=='slug') {
+           $new['speaker-position'] = $tags;
         }
         $new[$key]=$value;
     }
-
     return $new;
 }
 add_filter('manage_edit-sermon_speaker_columns', 'asp_speaker_admin_column_order');
+
+
+// Remove sermon series description from admin column
+add_filter('manage_edit-sermon_speaker_columns', 'asp_speaker_admin_column_remove_description');
+function asp_speaker_admin_column_remove_description ( $columns ) {
+    if( isset( $columns['description'] ) )
+        unset( $columns['description'] );
+    return $columns;
+}

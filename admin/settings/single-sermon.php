@@ -51,7 +51,7 @@ global $asp_active_tab;
                   <option value="auto" <?php selected(get_option('asp_single_sermon_content_width'), "auto"); ?>>Full Width</option>
                   </select>
                   <p>
-                  Select the content width to match your active theme. Default 1200px.
+                  Select the content width to match your active theme. Applies to single sermon and archive template.  Default 1200px.
                   </p>
                   </td>
                   </tr>
@@ -74,19 +74,39 @@ global $asp_active_tab;
                   </tr>
 
                   <tr class="asp-pro-version">
-                  <th><?php _e( 'Bible Passage Link', 'advanced-sermons' ); ?></th>
+                  <th><?php _e( 'Default Series Image', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_default_series_image" value="none"<?php checked( 'none', get_option( 'asp_single_sermon_default_series_image' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                  <p>If no sermon image is applied, default to series image. Applies to all layouts. Default unchecked.</p>
+                  </td>
+                  </tr>
+
+                  <tr>
+                  <th><?php _e( 'Disable Sermon Image', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_featured_image" value="asp_single_sermon_disable_featured_image"<?php checked( 'asp_single_sermon_disable_featured_image', get_option( 'asp_single_sermon_disable_featured_image' ) ); ?> /><span class="asp-slider round"></span></label>Disable
+                  <p>Disable the sermon & series image output on the single sermon view. (Only displays if video is not added to sermon) Default unchecked.</p>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-title-holder">
+                  <td>
+                  <h2 class="asp-inner-title"><?php _e( 'Scripture Options', 'advanced-sermons' ); ?></h2>
+                  </td>
+                  </tr>
+
+                  <tr class="asp-pro-version">
+                  <th><?php _e( 'Scripture Link', 'advanced-sermons' ); ?></th>
                   <td>
                   <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_passage_link" value="asp_single_sermon_disable_passage_link"<?php checked( 'asp_single_sermon_disable_passage_link', get_option( 'asp_single_sermon_disable_passage_link' ) ); ?> /><span class="asp-slider round"></span></label>Disable
-                  <p>
-                  Remove the bible passage hyperlink to <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a>.
-                  </p>
+                  <p>Remove the scripture hyperlink to <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a>. (Also affects sermons displayed via shortcodes) Default unchecked.</p>
                   </td>
                   </tr>
 
                   <tr class="asp-pro-version">
                   <th><?php _e( 'Bible Version and Translation', 'advanced-sermons' ); ?></th>
                   <td><input type="text" placeholder="ESV" name="asp_single_sermon_passage_version" value="<?php echo esc_attr( get_option('asp_single_sermon_passage_version') ); ?>" size="50" />
-                  <p>Customize the bible passage <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a> version. Default: ESV (English Standard Version). </b></p>
+                  <p>Customize the scripture <a href="https://www.biblegateway.com/" target="_blank">Bible Gateway</a> version. Default: ESV (English Standard Version). </b></p>
                   </td>
                   </tr>
 
@@ -94,6 +114,16 @@ global $asp_active_tab;
                   <tr class="asp-title-holder">
                   <td>
                   <h2 class="asp-inner-title"><?php _e( 'Template Sections', 'advanced-sermons' ); ?></h2>
+                  </td>
+                  </tr>
+
+                  <tr>
+                  <th><?php _e( 'Comments', 'advanced-sermons' ); ?></th>
+                  <td>
+                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_comments" value="disable-comments"<?php checked( 'disable-comments', get_option( 'asp_single_sermon_disable_comments' ) ); ?> /><span class="asp-slider round"></span></label>Enable
+                  <p>
+                  Enable comments on the single sermons page.
+                  </p>
                   </td>
                   </tr>
 
@@ -113,16 +143,6 @@ global $asp_active_tab;
                   </td>
                   </tr>
 
-                  <tr>
-                  <th><?php _e( 'Comments', 'advanced-sermons' ); ?></th>
-                  <td>
-                  <label class="asp-switch"><input type="checkbox" name="asp_single_sermon_disable_comments" value="disable-comments"<?php checked( 'disable-comments', get_option( 'asp_single_sermon_disable_comments' ) ); ?> /><span class="asp-slider round"></span></label>Enable
-                  <p>
-                  Enable comments on the single sermons page.
-                  </p>
-                  </td>
-                  </tr>
-
                   <tr class="asp-pro-version">
                   <th><?php _e( 'Related Sermons', 'advanced-sermons' ); ?></th>
                   <td>
@@ -133,7 +153,7 @@ global $asp_active_tab;
 
                   <tr class="asp-pro-version">
                   <th><?php _e( 'Related Sermons Count', 'advanced-sermons' ); ?></th>
-                  <td><input class="input-short" type="text" placeholder="" name="asp_single_sermon_related_sermons_count" value="<?php echo esc_attr( get_option('asp_single_sermon_related_sermons_count') ?: '3' ); ?>" size="5" />
+                  <td><input class="input-short" type="number" placeholder="" name="asp_single_sermon_related_sermons_count" value="<?php echo esc_attr( get_option('asp_single_sermon_related_sermons_count') ?: '3' ); ?>" size="5" />
                   <p>
                   The number of related sermons you would like to display. Set '-1' to show all sermons in that series. Default '3'.
                   </p>

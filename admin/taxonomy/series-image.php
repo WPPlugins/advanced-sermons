@@ -26,10 +26,10 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
    }
 
    public function asp_load_media() {
-     if( ! isset( $_GET['taxonomy'] ) || $_GET['taxonomy'] != 'sermon_series' ) {
-       return;
-     }
-     wp_enqueue_media();
+       if( ! isset( $_GET['taxonomy'] ) || $_GET['taxonomy'] != 'sermon_series' ) {
+          return;
+       }
+       wp_enqueue_media();
    }
 
    /**
@@ -146,3 +146,34 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
   }
 $series_Taxonomy_Images = new series_Taxonomy_Images();
 $series_Taxonomy_Images->asp_init(); }
+
+
+// Add series image to taxamony columns
+add_filter( 'manage_edit-sermon_series_columns', 'asp_taxonomy_columns_series_image', 1);
+add_filter( 'manage_sermon_series_custom_column', 'asp_taxonomy_columns_series_image_manage', 1, 3);
+function asp_taxonomy_columns_series_image ($columns ) {
+    $columns['series-image'] = 'Image';
+    return $columns;
+}
+function asp_taxonomy_columns_series_image_manage( $out ,$column_name, $term_id) {
+    $asp_series_image_id = get_term_meta( $term_id, 'series-taxonomy-image-id', true );
+      if ( $column_name == 'series-image' && !empty($asp_series_image_id) ) {
+              echo wp_get_attachment_image( $asp_series_image_id, array('70', '70'), "", array( "class" => "img-responsive" ) );
+      }
+}
+
+
+// Change order of series image admin column
+function asp_series_image_admin_column_order( $defaults ) {
+    $new = array();
+    $tags = $defaults['tags'] ?? '';
+    unset($defaults['tags']);
+    foreach($defaults as $key=>$value) {
+        if($key=='name') {
+           $new['series-image'] = $tags;
+        }
+        $new[$key]=$value;
+    }
+    return $new;
+}
+add_filter('manage_edit-sermon_series_columns', 'asp_series_image_admin_column_order');
