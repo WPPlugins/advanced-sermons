@@ -8,8 +8,8 @@ Template Name: Sermons Single Template
 // Exit if accessed directly
 if ( ! defined( 'ABSPATH' ) ) exit;
 
-
-$page_title = $wp_query->post->post_title;
+global $post;
+$page_title = get_the_title();
 $asp_all_sermons_button = get_option( 'asp_single_sermon_all_sermons_button' );
 $asp_archive_button_url = get_option( 'asp_single_sermon_archive_button_url' );
 $asp_disallow_comments = get_option( 'asp_single_sermon_disable_comments' );

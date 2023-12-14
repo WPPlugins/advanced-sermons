@@ -16,7 +16,6 @@ if (!defined('ASP_TERMS_CUSTOM_ORDER')) {
 
 global $post, $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug, $asp_topic_label, $asp_topic_label_slug, $asp_sermon_label, $asp_sermon_label_slug, $asp_date_format, $shortcode_options;
 
-$asp_disallow_comments = get_option('asp_general_disable_comments');
 $asp_hide_filtering = get_option('asp_archive_hide_filtering');
 $asp_hide_criteria_box = get_option('asp_archive_hide_criteria_box');
 $asp_disable_title_image = get_option('asp_design_disable_sermon_title_image');
@@ -24,28 +23,29 @@ $asp_general_sermon_layout = get_option('asp_general_sermon_layout');
 $asp_language_filter_button = get_option('asp_language_filter_button');
 $asp_archive_pagination_type = get_option('asp_archive_pagination_type');
 
-$paged = $_GET['paged'] ?? 1;
+$paged = isset($_GET['paged']) ? $_GET['paged'] : 1;
 
 ?>
 
 <!-- Get Theme Header -->
 <?php if (empty($shortcode_options['used_in_shortcode'])): ?>
-	<?php get_header(); ?>
+    <?php get_header(); ?>
 <?php endif; ?>
 
     <!-- Archive Sermon Wrapper -->
-
     <div class="sermon-wrapper <?php if (!empty($shortcode_options['used_in_shortcode'])) { echo 'asp-archive-shortcode'; } ?>">
 
         <!-- Archive Title Section -->
-
         <?php if (empty($shortcode_options['used_in_shortcode'])): ?>
             <?php do_action('asp_hook_archive_title'); ?>
-	    <?php do_action('asp_hook_archive_top_holder'); ?>
+            <?php do_action('asp_hook_archive_top_holder'); ?>
         <?php endif; ?>
 
+        <!-- Archive Sermon Container -->
         <div class="sermon-container">
+
             <div class="sermon-container_inner">
+
                 <div class="asp-archive-container" data-state="idle" data-asp-pagination="<?php echo $asp_archive_pagination_type === 'infinity' ? 'infinity' : 'default'; ?>">
 
                     <?php do_action('asp_hook_archive_top_container');
@@ -63,9 +63,11 @@ $paged = $_GET['paged'] ?? 1;
 
                     ?>
 
-                    <!-- Filter bar -->
-                    <?php if(empty($asp_hide_filtering)) : ?>
-                        <div class="sermon-filter-holder show-filter-bar">
+                    <!-- AJAX ScrollTO Position -->
+                    <div class="asp-archive-ajax-scrollto">
+
+                        <!-- Filter bar -->
+                        <div class='sermon-filter-holder <?php if (empty($asp_hide_filtering)) { echo "show-filter-bar"; } else { echo "hide-filter-bar"; } ?>'>
                             <form class='asp-archive-filter'>
                                 <?php do_action('asp_hook_filter_bar_fields'); ?>
                             </form>
@@ -75,24 +77,24 @@ $paged = $_GET['paged'] ?? 1;
                         <div class="asp-criteria-box-wrapper">
                             <?php do_action('asp_hook_filter_criteria_box'); ?>
                         </div>
-                    <?php endif; ?>
 
-                    <!-- Filter Details -->
-                    <div class="asp-details-top-holder">
-                        <?php do_action('asp_filter_details'); ?>
+                        <!-- Filter Details -->
+                        <div class="asp-details-top-holder">
+                            <?php do_action('asp_filter_details'); ?>
+                        </div>
+
+                        <?php do_action('asp_hook_archive_after_filter_bar'); ?>
+
                     </div>
 
-                    <?php do_action('asp_hook_archive_after_filter_bar'); ?>
-
                     <!-- Archive Content Section -->
-                    <ul class="sermon-archive-holder sermon-archive-wrapper"
-                        data-asp-archive-layout="<?php echo $asp_general_sermon_layout; ?>">
+                    <ul class="sermon-archive-holder sermon-archive-wrapper" data-asp-archive-layout="<?php echo $asp_general_sermon_layout; ?>">
 
                         <?php if ($results->have_posts()) : while ($results->have_posts()) : $results->the_post(); ?>
 
                             <?php do_action('asp_hook_archive_have_posts_top'); ?>
 
-                            <!-- Archive Grid View -->
+                            <!-- Archive Layout Injection -->
 
                             <?php
                             if ($asp_general_sermon_layout === 'list-view' && asp_pro_activated()) {
@@ -119,9 +121,9 @@ $paged = $_GET['paged'] ?? 1;
 
                     </ul>
 
-
                     <?php do_action('asp_hook_archive_bottom_container'); ?>
 
+                    <!-- AJAX Loading Indicator -->
                     <div class="asp-loading-indicator"><div class="asp-lds-dual-ring-load"></div></div>
 
                     <!-- Archive Pagination -->
@@ -135,16 +137,18 @@ $paged = $_GET['paged'] ?? 1;
                             asp_numeric_sermon_archive_nav($results);
                         }
                         ?>
-
-                        <?php do_action('asp_hook_archive_bottom_container'); ?>
                     </div>
+
+                    <?php do_action('asp_hook_archive_bottom_container'); ?>
 
                 </div>
             </div>
         </div>
+
         <?php if (empty($shortcode_options['used_in_shortcode'])): ?>
             <?php do_action('asp_hook_archive_bottom_holder'); ?>
         <?php endif; ?>
+
     </div>
 
 <!-- Get Theme Footer -->

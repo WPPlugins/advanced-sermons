@@ -68,7 +68,7 @@ add_filter('manage_edit-sermon_series_sortable_columns', 'asp_register_series_de
 // Change order of series details admin column
 function asp_series_admin_column_order( $defaults ) {
     $new = array();
-    $tags = $defaults['tags'] ?? '';
+    $tags = isset( $defaults['tags'] ) ? $defaults['tags'] : '';
     unset($defaults['tags']);
     foreach($defaults as $key=>$value) {
         if($key=='slug') {

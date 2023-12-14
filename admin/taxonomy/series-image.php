@@ -102,46 +102,48 @@ if( ! class_exists( 'Series_Taxonomy_Images' ) ) {
      if( ! isset( $_GET['taxonomy'] ) || $_GET['taxonomy'] != 'sermon_series' ) {
        return;
      } ?>
-     <script> jQuery(document).ready( function($) {
-       _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "advanced-sermons" ); ?>';
-       function ct_media_upload(button_class) {
-         var _custom_media = true, _orig_send_attachment = wp.media.editor.send.attachment;
-         $('body').on('click', button_class, function(e) {
-           var button_id = '#'+$(this).attr('id');
-           var send_attachment_bkp = wp.media.editor.send.attachment;
-           var button = $(button_id);
-           _custom_media = true;
-           wp.media.editor.send.attachment = function(props, attachment){
-             if( _custom_media ) {
-               $('#series-taxonomy-image-id').val(attachment.id);
-               $('#category-image-wrapper').html('<img class="custom_media_image" src="" style="margin:0;padding:0;max-height:100px;float:none;" />');
-               $( '#category-image-wrapper .custom_media_image' ).attr( 'src',attachment.url ).css( 'display','block' );
-             } else {
-               return _orig_send_attachment.apply( button_id, [props, attachment] );
-             }
-           }
-           wp.media.editor.open(button); return false;
-         });
-       }
-       ct_media_upload('.series_tax_media_button.button');
-       $('body').on('click','.series_tax_media_remove',function(){
-         $('#series-taxonomy-image-id').val('');
-         $('#category-image-wrapper').html('<img class="custom_media_image" src="" style="margin:0;padding:0;max-height:100px;float:none;" />');
-       });
-       // Thanks: http://stackoverflow.com/questions/15281995/wordpress-create-category-ajax-response
-       $(document).ajaxComplete(function(event, xhr, settings) {
-         var queryStringArr = settings.data.split('&');
-         if( $.inArray('action=add-tag', queryStringArr) !== -1 ){
-           var xml = xhr.responseXML;
-           $response = $(xml).find('term_id').text();
-           if($response!=""){
-             // Clear the thumb image
-             $('#category-image-wrapper').html('');
-           }
-          }
-        });
-      });
-    </script>
+       <script>
+           jQuery(document).ready(function($) {
+               _wpMediaViewsL10n.insertIntoPost = '<?php _e( "Insert", "advanced-sermons" ); ?>';
+
+               function ct_media_upload(button_class) {
+                   var _custom_media = true;
+
+                   $('body').on('click', button_class, function(e) {
+                       var button_id = '#' + $(this).attr('id');
+                       var button = $(button_id);
+                       _custom_media = true;
+
+                       wp.media.editor.send.attachment = function(props, attachment) {
+                           if (_custom_media) {
+                               $('#series-taxonomy-image-id').val(attachment.id);
+                               $('#category-image-wrapper').html('<img class="custom_media_image" src="' + attachment.url + '" style="margin:0;padding:0;max-height:100px;float:none;" />');
+                           }
+                       }
+
+                       wp.media.editor.open(button);
+                       return false;
+                   });
+               }
+
+               ct_media_upload('.series_tax_media_button.button');
+
+               $('body').on('click', '.series_tax_media_remove', function() {
+                   $('#series-taxonomy-image-id').val('');
+                   $('#category-image-wrapper').html('');
+               });
+
+               // Reset the media uploader state when adding a new term
+               $(document).ajaxComplete(function(event, xhr, settings) {
+                   var queryStringArr = settings.data.split('&');
+                   if ($.inArray('action=add-tag', queryStringArr) !== -1) {
+                       // Reset the image ID and wrapper
+                       $('#series-taxonomy-image-id').val('');
+                       $('#category-image-wrapper').html('');
+                   }
+               });
+           });
+       </script>
    <?php }
   }
 $series_Taxonomy_Images = new series_Taxonomy_Images();
@@ -166,7 +168,7 @@ function asp_taxonomy_columns_series_image_manage( $out ,$column_name, $term_id)
 // Change order of series image admin column
 function asp_series_image_admin_column_order( $defaults ) {
     $new = array();
-    $tags = $defaults['tags'] ?? '';
+    $tags = isset( $defaults['tags'] ) ? $defaults['tags'] : '';
     unset($defaults['tags']);
     foreach($defaults as $key=>$value) {
         if($key=='name') {

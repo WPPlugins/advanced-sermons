@@ -13,6 +13,7 @@ include( plugin_dir_path( __FILE__ ) . 'archive.php');
 include( plugin_dir_path( __FILE__ ) . 'shortcodes.php');
 include( plugin_dir_path( __FILE__ ) . 'misc.php');
 include( plugin_dir_path( __FILE__ ) . 'language.php');
+include( plugin_dir_path( __FILE__ ) . 'import-export.php');
 
 // Pro Feature template files
 // include( plugin_dir_path( __FILE__ ) . 'upgrade.php');

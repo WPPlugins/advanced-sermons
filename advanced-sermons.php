@@ -5,7 +5,7 @@ Plugin Name: Advanced Sermons
 Plugin URI: https://advancedsermons.com/
 Description: Elevate your church's digital outreach with audio/video sermons, organized speakers, and series management.
 Author: WP Codeus
-Version: 3.0
+Version: 3.1
 Author URI: https://wpcodeus.com/
 License: GPL2
 Text Domain: advanced-sermons
@@ -17,6 +17,20 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 define('ASPPATH',   plugin_dir_path(__FILE__));
 define('ASPURL',    plugins_url('', __FILE__));
+
+
+// Flush permalinks when the plugin is activated
+function asp_flush_rewrites() {
+	// Explicitly call the function to register the sermon post type and taxonomies
+	asp_register_cpts_sermons();
+	asp_register_taxes_series();
+	asp_register_taxes_sermon_speaker();
+	asp_register_taxes_topics();
+	asp_register_taxes_book();
+	// Now flush rewrite rules
+	flush_rewrite_rules();
+}
+register_activation_hook( __FILE__, 'asp_flush_rewrites' );
 
 
 // The helpers functions for repeated functionalities
@@ -66,12 +80,3 @@ function asp_plugin_add_meta_link( $links, $file ) {
     }
     return $links;
 }
-
-
-// Flush permalinks when plugin is activated
-function asp_flush_rewrites() {
-    // Hook into register sermon post type
-    asp_register_cpts_sermons();
-    flush_rewrite_rules();
-}
-register_activation_hook( __FILE__, 'asp_flush_rewrites' );

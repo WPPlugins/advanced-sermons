@@ -159,7 +159,7 @@ add_filter('manage_edit-sermon_speaker_sortable_columns', 'asp_register_speaker_
 // Change order of speaker details admin column
 function asp_speaker_admin_column_order ($defaults ) {
     $new = array();
-    $tags = $defaults['tags'] ?? '';
+    $tags = isset( $defaults['tags'] ) ? $defaults['tags'] : '';
     unset($defaults['tags']);
     foreach($defaults as $key=>$value) {
         if($key=='slug') {

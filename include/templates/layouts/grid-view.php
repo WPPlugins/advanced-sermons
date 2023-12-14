@@ -28,7 +28,15 @@ function asp_archive_grid_view_layout($args = []) {
         if (!empty($asp_sermon_series_terms) && !is_wp_error($asp_sermon_series_terms)) {
             $asp_series_term = $asp_sermon_series_terms[0];
             $asp_series_image_id = get_term_meta($asp_series_term->term_id, 'series-taxonomy-image-id', true);
-            $asp_series_image = wp_get_attachment_image($asp_series_image_id, 'large', false, array('alt' => $asp_series_term->name));
+            $asp_series_image = wp_get_attachment_image(
+                $asp_series_image_id,
+                'large',
+                false,
+                array(
+                    'alt' => $asp_series_term->name,
+                    'loading' => 'lazy'
+                )
+            );
         } else {
             $asp_series_image = '';
         }
@@ -46,7 +54,7 @@ function asp_archive_grid_view_layout($args = []) {
       <?php if ( has_post_thumbnail() ) { ?>
       <a class="semon-thumbnail-link" itemprop="url" href="<?php the_permalink(); ?>" target="<?php echo $asp_target_control ?>" title="">
           <div class='sermon-thumbnail'>
-              <?php the_post_thumbnail('large', array('alt' => get_the_title())); ?>
+              <?php the_post_thumbnail('large', array('alt' => get_the_title(), 'loading' => 'lazy')); ?>
           </div>
       </a>
     <?php } elseif ( !empty($asp_series_image) ) { ?>
@@ -187,13 +195,21 @@ function asp_archive_grid_view_layout($args = []) {
 
         // Check if it's an AJAX request
         if (defined('DOING_AJAX') && DOING_AJAX) {
-            $excerpt = wp_trim_words(get_the_content(), (int) $asp_expect_length, '...');
 
-            // Check if the read more link should be appended
-            if (empty($asp_disable_read_more) && $post->post_type == 'sermons') {
-                $excerpt .= sprintf(' <a class="asp-read-more" href="%1$s" target="%2$s">%3$s</a>',
-                    get_permalink(get_the_ID()), $asp_target_control, __('read more', 'advanced-sermons'));
-            }
+          // Check if the excerpt exists. If it does, use it, otherwise trim the content.
+          if (has_excerpt()) {
+              $excerpt = get_the_excerpt();
+          } else {
+              $excerpt = wp_trim_words(get_the_content(), (int) $asp_expect_length, '...');
+          }
+
+          $asp_excerpt_word_count = str_word_count(strip_tags($excerpt));
+
+          // Check if the read more link should be appended
+          if (empty($asp_disable_read_more) && $post->post_type == 'sermons' && !empty($excerpt) && $asp_excerpt_word_count >= (int) $asp_expect_length) {
+              $excerpt .= sprintf(' <a class="asp-read-more" href="%1$s" target="%2$s">%3$s</a>',
+                  get_permalink(get_the_ID()), $asp_target_control, __('read more', 'advanced-sermons'));
+          }
 
         } else {
             $excerpt = get_the_excerpt();

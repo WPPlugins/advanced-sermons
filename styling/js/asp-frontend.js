@@ -25,7 +25,8 @@ function asp_change_url( Data ) {
         'mode' : true,
         'path' : true,
         'paged' : 1,
-        'order' : 'DESC'
+        'order' : 'DESC',
+        'type' : true,
     };
     const IncludeSearchParams = {
         'p' : true,
@@ -50,9 +51,9 @@ function asp_change_url( Data ) {
 
     // Only WP params to be kept
     Object.keys( Object.fromEntries( SourceParams ) ).forEach( Key => {
-       if( !Object.keys( IncludeSearchParams ).includes( Key ) ) {
-           SourceParams.delete( Key );
-       }
+        if( !Object.keys( IncludeSearchParams ).includes( Key ) ) {
+            SourceParams.delete( Key );
+        }
     });
 
     // Combine params groups
@@ -68,6 +69,8 @@ function asp_change_url( Data ) {
 
 /** Define scoped Filters function **/
 function asp_init_date_pickers( FilterBar ) {
+
+
     const Pickers = FilterBar.querySelectorAll( '.sermon-date-container' );
     const PickersInstances = [];
 
@@ -97,6 +100,18 @@ function asp_init_date_pickers( FilterBar ) {
                 } );
             },
         } ) );
+
+        // After initializing, wrap the Litepicker in a asp-litepicker-wrapper div to reduce conflicts
+        const litepickerEl = document.querySelector('.litepicker');
+        const wrapperDiv = document.createElement('div');
+        wrapperDiv.className = 'asp-litepicker-wrapper'; // your desired class name
+
+        // Move litepicker inside the wrapper
+        wrapperDiv.appendChild(litepickerEl);
+
+        // Append the wrapperDiv to the body
+        document.body.appendChild(wrapperDiv);
+
     } );
 
     return PickersInstances;
@@ -104,6 +119,7 @@ function asp_init_date_pickers( FilterBar ) {
 
 /** Set initial query values **/
 function asp_set_initial_query( Query, FilterBar ) {
+
     if( !FilterBar ) {
         return Query;
     }
@@ -117,8 +133,13 @@ function asp_set_initial_query( Query, FilterBar ) {
     return Query;
 }
 
+// Flag to track if the featured content has been loaded initially
+let featuredContentLoaded = false;
+
 /** Initialize and handle change of filters value **/
 function asp_init_filters( SermonsGrid, FilterBar, Query, DatePickers ) {
+
+
     const Filters = FilterBar.querySelectorAll( 'input, select' );
 
     Filters.forEach( Filter => {
@@ -132,6 +153,7 @@ function asp_init_filters( SermonsGrid, FilterBar, Query, DatePickers ) {
         // Enable custom events for simple filters
         if( Filter.getAttribute( 'name' ) !== 'sermon_dates' ) {
             Filter.addEventListener( 'change', () => {
+                featuredContentLoaded = false;
                 Filter.dispatchEvent( new CustomEvent( 'asp.filter.change' ) );
             } );
         }
@@ -149,9 +171,13 @@ function asp_init_filters( SermonsGrid, FilterBar, Query, DatePickers ) {
 }
 
 function asp_clear_filters( SermonsGrid, FilterBar, QueryProxy, DatePickers ) {
+
+
     const Filters = FilterBar.querySelectorAll( 'input, select' );
     const Sermons = SermonsGrid.querySelector( '.sermon-archive-holder' );
     const Pagination = SermonsGrid.querySelector( '.asp-pagination-wrapper' );
+    const FeaturedContent = SermonsGrid.querySelector( '.asp-details-top-holder' );
+    const CriteriaBar = SermonsGrid.querySelector( '.asp-criteria-box-wrapper' );
 
     SermonsGrid.querySelector('.asp-load-more-button')?.removeAttribute('data-asp-page');
 
@@ -165,7 +191,19 @@ function asp_clear_filters( SermonsGrid, FilterBar, QueryProxy, DatePickers ) {
         if( Filter.classList.contains( 'asp-filter-date' ) ) {
             DatePickers.forEach( DatePicker => DatePicker.clearSelection() );
         }
+
     } );
+
+    // Reset the featuredContentLoaded flag
+    featuredContentLoaded = false;
+
+    // Reset FeaturedContent and CriteriaBar
+    if (FeaturedContent) {
+        FeaturedContent.innerHTML = ''; // or set to default content
+    }
+    if (CriteriaBar) {
+        CriteriaBar.innerHTML = ''; // reset criteria display
+    }
 
     Sermons.innerHTML = '';
     Pagination.innerHTML = '';
@@ -173,6 +211,8 @@ function asp_clear_filters( SermonsGrid, FilterBar, QueryProxy, DatePickers ) {
 }
 
 function asp_set_filters( SermonsGrid, FilterBar, QueryProxy, NewFilters ) {
+
+
     const Filters = FilterBar.querySelectorAll( 'input, select' );
 
     Filters.forEach( Filter => {
@@ -187,41 +227,42 @@ function asp_set_filters( SermonsGrid, FilterBar, QueryProxy, NewFilters ) {
 }
 
 /** Replace the content with the newly generated **/
-function asp_render( SermonsGrid, FilterBar, Data = {}, Override = true ) {
-    const CriteriaBar = SermonsGrid.querySelector( '.asp-criteria-box-wrapper' );
-    const Sermons = SermonsGrid.querySelector( '.sermon-archive-holder' );
-    const FeaturedContent = SermonsGrid.querySelector( '.asp-details-top-holder' );
-    const Pagination = SermonsGrid.querySelector( '.asp-pagination-wrapper' );
+function asp_render(SermonsGrid, FilterBar, Data = {}, Override = true) {
+    const CriteriaBar = SermonsGrid.querySelector('.asp-criteria-box-wrapper');
+    const ArchiveScrollTo = SermonsGrid.querySelector('.asp-archive-ajax-scrollto');
+    const Sermons = SermonsGrid.querySelector('.sermon-archive-holder');
+    const FeaturedContent = SermonsGrid.querySelector('.asp-details-top-holder');
+    const Pagination = SermonsGrid.querySelector('.asp-pagination-wrapper');
 
-    if( CriteriaBar ) {
+    // Update CriteriaBar and Pagination content
+    if (CriteriaBar) {
         CriteriaBar.innerHTML = Data.active_filters;
     }
-
-    if( FeaturedContent ) {
-        FeaturedContent.innerHTML = Data.featured;
-    }
-
-    if( Pagination ) {
+    if (Pagination) {
         Pagination.innerHTML = Data.pagination;
     }
 
-    if( Data.sermons ) {
-         if (Override) {
-			   Sermons.innerHTML = Data.sermons;
-		} else {
-			    Sermons.insertAdjacentHTML('beforeend', Data.sermons);
-		}
+    // Update FeaturedContent if not a pagination action or if featured content has not been loaded yet
+    if (FeaturedContent && (Override || !featuredContentLoaded)) {
+        FeaturedContent.innerHTML = Data.featured;
+        featuredContentLoaded = true; // Set the flag after initial load or refresh
+    }
 
-    if( Override && !asp_detect_mobile() ) {
-      	window.scrollTo( {
-      		top: CriteriaBar.getBoundingClientRect().y + window.scrollY - 240,
-      		behavior: 'smooth'
-      	} );
-		}
+    // Update Sermons content
+    if (Data.sermons) {
+        if (Override) {
+            Sermons.innerHTML = Data.sermons;
+            window.scrollTo({
+                top: ArchiveScrollTo.getBoundingClientRect().y + window.scrollY - 125,
+                behavior: 'smooth'
+            });
+        } else {
+            Sermons.insertAdjacentHTML('beforeend', Data.sermons);
+        }
 
-        setTimeout( () => {
-            Sermons.querySelectorAll( 'li' ).forEach( Sermon => Sermon.removeAttribute( 'style' ) );
-        }, 150 );
+        setTimeout(() => {
+            Sermons.querySelectorAll('li').forEach(Sermon => Sermon.removeAttribute('style'));
+        }, 150);
     }
 }
 
@@ -272,7 +313,7 @@ function asp_init( SermonsGrid ) {
     const QueryProxy = new Proxy( asp_set_initial_query( {
         'action' : 'asp_generate_sermons',
         'paged' : 1,
-        'mode' : SermonsGrid.getAttribute( 'data-asp-pagination' ),
+        'type' : SermonsGrid.getAttribute( 'data-asp-pagination' ),
         'path' : window.location.pathname,
         'order' : 'DESC'
     }, FiltersBar ), QueryHandler );
@@ -318,13 +359,15 @@ function asp_init( SermonsGrid ) {
     }
 
     /** Init Load More on Mobile **/
-    if( Type === 'infinity' && asp_detect_mobile() ) {
+    if( Type !== 'infinity' && asp_detect_mobile() ) {
         const LoadMoreButton = InfinityScrollHandler.querySelector('.asp-load-more-button');
-        LoadMoreButton.removeAttribute( 'data-asp-type' );
-        LoadMoreButton.addEventListener( 'click', () => {
-            QueryProxy.mode = 'default';
-            QueryProxy.paged = LoadMoreButton.getAttribute( 'data-asp-page' );
-        });
+        if( Type !== 'default') {
+            LoadMoreButton.removeAttribute( 'data-asp-pagination' );
+            LoadMoreButton.addEventListener( 'click', () => {
+                QueryProxy.mode = 'default';
+                QueryProxy.paged = LoadMoreButton.querySelector( '.asp-load-more-button' );
+            });
+        }
     }
 
     /** Init Pagination **/
@@ -334,7 +377,7 @@ function asp_init( SermonsGrid ) {
         }
 
         const Page = Event.target.getAttribute('data-asp-page');
-		    const Mode = Event.target.getAttribute( 'data-asp-type' ) ? 'infinity' : 'default';
+        const Mode = Event.target.getAttribute( 'data-asp-type' ) ? 'infinity' : 'default';
 
         if ( !Page ) {
             return;
@@ -362,7 +405,10 @@ function asp_init( SermonsGrid ) {
             return;
         }
 
-        Event.preventDefault();
+        if (FiltersBar) {
+            Event.preventDefault();
+        }
+
         const SearchParams = new URLSearchParams( Link.substr( Link.indexOf('?') + 1 ) );
         const Filters = {};
 
@@ -417,3 +463,21 @@ if( SermonsGrids ) {
         asp_init( SermonsGrid );
     } );
 }
+
+
+/** Improves compatability with 3rd party plugins and themes by removing select2 */
+(function($) {
+    $(document).ready(function() {
+        $(".asp-filter-order, .asp-filter-series, .asp-filter-topic, .asp-filter-speaker, .asp-filter-book, .asp-filter-campus, .asp-filter-service-type").each(function() {
+            // Check if Select2 is applied and destroy it
+            if ($(this).data('select2')) {
+                $(this).select2('destroy');
+            }
+
+            // Check if it's wrapped in .fancy-select-wrap and unwrap it
+            if ($(this).parent().hasClass('fancy-select-wrap')) {
+                $(this).unwrap();
+            }
+        });
+    });
+})(jQuery);

@@ -18,6 +18,7 @@ function asp_options_array() {
             'asp_general_topic_label',
             'asp_general_toolbar_menu',
             'asp_general_disable_view_count',
+            'asp_general_block_editor',
         ],
         'asp-design-settings' => [
             'asp_design_body_color',
@@ -95,9 +96,9 @@ function asp_options_array() {
             'asp_single_sermon_disable_featured_image',
             'asp_single_sermon_default_series_image',
             'asp_single_sermon_disable_comments',
-
         ],
         'asp-archive-settings' => [
+            'asp_archive_sermon_content_width',
             'asp_archive_read_more',
             'asp_archive_pagination_type',
             'asp_archive_excerpt_length',

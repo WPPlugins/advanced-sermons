@@ -45,7 +45,7 @@ function asp_sermon_video_template()
         return;
     }
 
-    // Display Sermon Youtube Video
+    // Display Sermon YouTube Video
     if (!empty($sermonyoutube)) {
         aspRenderYoutubeVideo($url);
     }
@@ -87,13 +87,27 @@ function aspRenderYoutubeVideo($url) {
 
 function aspRenderVimeoVideo($vimeourl) {
     $vimeo_id = '';
-        // Format Sermon Vimeo Video URL
-        if (preg_match('%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im',
-            $vimeourl, $vimeo_match)) {
-            $vimeo_id = $vimeo_match[3];
-            echo '<div class="sermon-vimeo-player"><iframe src="https://player.vimeo.com/video/' . $vimeo_id . '" frameborder="0" allowfullscreen></iframe></div>';
+    // Format Sermon Vimeo Video URL
+    if (preg_match('%^https?:\/\/(?:www\.|player\.)?vimeo.com\/(?:channels\/(?:\w+\/)?|groups\/([^\/]*)\/videos\/|album\/(\d+)\/video\/|video\/|)(\d+)(?:$|\/|\?)(?:[?]?.*)$%im',
+        $vimeourl, $vimeo_match)) {
+        $vimeo_id = $vimeo_match[3];
+
+        $start_time = '';
+        if (strpos($vimeourl, 't=') !== false) {
+            $start_time = substr($vimeourl, strpos($vimeourl, 't=')+2);
+            // Convert start time to Vimeo format if necessary
+            if (!is_numeric($start_time)) {
+                // Convert to seconds if in minute-second format
+                $time_parts = explode(':', $start_time);
+                if (count($time_parts) == 2) {
+                    $start_time = (int)$time_parts[0] * 60 + (int)$time_parts[1];
+                }
+            }
+            $start_time = '#t=' . $start_time;
         }
 
+        echo '<div class="sermon-vimeo-player"><iframe src="https://player.vimeo.com/video/' . $vimeo_id . $start_time . '" frameborder="0" allowfullscreen></iframe></div>';
+    }
 }
 
 function aspRenderFacebookVideo($sermonfacebook) {

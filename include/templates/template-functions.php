@@ -8,13 +8,16 @@ if (!defined('ABSPATH')) {
 
 
 // Get required section and layout files
-require(plugin_dir_path(__FILE__) . 'sections/archive-filter.php');
-require(plugin_dir_path(__FILE__) . 'sections/archive-title-template.php');
-require(plugin_dir_path(__FILE__) . 'sections/sermon-video-template.php');
 require(plugin_dir_path(__FILE__) . 'layouts/grid-view.php');
+require(plugin_dir_path(__FILE__) . 'sections/sermon-filter.php');
+require(plugin_dir_path(__FILE__) . 'sections/archive-title.php');
+require(plugin_dir_path(__FILE__) . 'sections/video-template.php');
+require(plugin_dir_path(__FILE__) . 'sections/criteria-box.php');
 
 
-// Assign the single sermon template
+/**
+ * Assign the single sermon template
+ */
 add_filter('single_template', 'asp_sermon_single_template');
 function asp_sermon_single_template($single_template) {
     global $post;
@@ -27,24 +30,6 @@ function asp_sermon_single_template($single_template) {
         }
     }
     return $single_template;
-}
-
-
-// Parse query to include archive for specific taxonomies
-add_action('parse_query', 'asp_sermon_archive_slug', 0);
-function asp_sermon_archive_slug($query) {
-    if ( $query->is_main_query()
-        && (
-            get_query_var('sermon_book') ||
-            get_query_var('sermon_series') ||
-            get_query_var('sermon_speaker') ||
-            get_query_var('sermon_topics')
-        )
-    ) {
-        $query->set('post_type', 'sermons' );
-        $query->is_archive = true;
-        $query->is_post_type_archive = true;
-    }
 }
 
 
@@ -81,6 +66,26 @@ function asp_search_template_chooser($search_template) {
 }
 
 
+//add_action('parse_query', 'asp_sermon_archive_slug', 0);
+//function asp_sermon_archive_slug($query) {
+//    global $asp_archive_slug;
+//    if ($query->is_main_query() &&
+//        (
+//            get_query_var('sermon_book') ||
+//            get_query_var('sermon_series') ||
+//            get_query_var('sermon_speaker') ||
+//            get_query_var('sermon_topics')
+//        )
+//    ) {
+//        if (is_page($asp_archive_slug)) {
+//            $query->set('post_type', 'sermons');
+//            $query->is_archive = true;
+//            $query->is_post_type_archive = true;
+//        }
+//    }
+//}
+
+
 // Sermon archive function linked on archive-sermons.php. Handles archive excerpt read more and length
 add_filter('asp_excerpt_functions', 'asp_sermon_excerpt_functions');
 function asp_sermon_excerpt_functions() {
@@ -115,8 +120,15 @@ function asp_filter_terms_dropdown_speaker($taxonomies, $args) {
     global $asp_speaker_label;
     $asp_archive_filter_sermon_count = get_option('asp_archive_filter_sermon_count');
     $asp_speaker_terms = get_terms($taxonomies, $args);
+	$asp_hide_filter_speaker = get_option( 'asp_archive_hide_filter_speaker' );
+	$div_class = 'sermon-field-container speaker-container';
+
+	if (!empty($asp_hide_filter_speaker)) {
+		$div_class .= ' asp-field-hidden';
+	}
+
     if (!empty($asp_speaker_terms)) {
-        echo '<div class="sermon-field-container speaker-container">';
+	    echo "<div class='$div_class'>";
         echo "<select name='sermon_speaker' class='asp-filter-speaker'>";
         echo '<option value="">' . __("All", "advanced-sermons") . " " . __(asp_speaker_plural($asp_speaker_label),
                 "advanced-sermons") . '</option>';
@@ -140,7 +152,6 @@ function asp_filter_terms_dropdown_speaker($taxonomies, $args) {
         echo "</div>";
     }
 }
-// @ToDo: those dropdowns can be simplified into single function
 
 
 // Dynamically populate topic data into sermon archive filter
@@ -148,8 +159,15 @@ function asp_filter_terms_dropdown_topic($taxonomies, $args) {
     global $asp_topic_label;
     $asp_archive_filter_sermon_count = get_option('asp_archive_filter_sermon_count');
     $asp_topic_terms = get_terms($taxonomies, $args);
+	$asp_hide_filter_topic = get_option( 'asp_archive_hide_filter_topic' );
+	$div_class = 'sermon-field-container topic-container';
+
+	if (!empty($asp_hide_filter_topic)) {
+		$div_class .= ' asp-field-hidden';
+	}
+
     if (!empty($asp_topic_terms)) {
-        echo '<div class="sermon-field-container topic-container">';
+	    echo "<div class='$div_class'>";
         echo "<select name='sermon_topics' class='asp-filter-topic'>";
         echo '<option value="">' . __("All", "advanced-sermons") . " " . __(asp_topic_plural($asp_topic_label),
                 "advanced-sermons") . '</option>';
@@ -173,15 +191,21 @@ function asp_filter_terms_dropdown_topic($taxonomies, $args) {
         echo "</div>";
     }
 }
-// @ToDo: those dropdowns can be simplified into single function
 
 
 // Dynamically populate series data into sermon archive filter
 function asp_filter_terms_dropdown_series($taxonomies, $args) {
     $asp_archive_filter_sermon_count = get_option('asp_archive_filter_sermon_count');
     $asp_series_terms = get_terms($taxonomies, $args);
+	$asp_hide_filter_series = get_option( 'asp_archive_hide_filter_series' );
+	$div_class = 'sermon-field-container series-container';
+
+	if (!empty($asp_hide_filter_series)) {
+		$div_class .= ' asp-field-hidden';
+	}
+
     if (!empty($asp_series_terms)) {
-        echo '<div class="sermon-field-container series-container">';
+	    echo "<div class='$div_class'>";
         echo "<select name='sermon_series' class='asp-filter-series'>";
         echo '<option value="">' . __("All Series", "advanced-sermons") . '</option>';
         foreach ($asp_series_terms as $term) {
@@ -204,7 +228,6 @@ function asp_filter_terms_dropdown_series($taxonomies, $args) {
         echo "</div>";
     }
 }
-// @ToDo: those dropdowns can be simplified into single function
 
 
 // Dynamically populate book data into sermon archive filter
@@ -213,13 +236,25 @@ function asp_filter_terms_dropdown_book($taxonomies, $args) {
 
     $asp_archive_filter_sermon_count = get_option('asp_archive_filter_sermon_count');
     $asp_book_terms = get_terms($taxonomies, $args);
+	$asp_hide_filter_book = get_option( 'asp_archive_hide_filter_book' );
+	$div_class = 'sermon-field-container book-container';
+
+	if (!empty($asp_hide_filter_book)) {
+		$div_class .= ' asp-field-hidden';
+	}
+
     if (!empty($asp_book_terms)) {
-        echo '<div class="sermon-field-container book-container">';
+	    echo "<div class='$div_class'>";
         echo "<select name='sermon_book' class='asp-filter-book'>";
-        echo '<option value="">' . __("All", "advanced-sermons") . " " . __(asp_book_plural($asp_book_label),
-                "advanced-sermons") . '</option>';
+        echo '<option value="">' . __("All", "advanced-sermons") . " " . __(asp_book_plural($asp_book_label), "advanced-sermons") . '</option>';
+
+        // Grouping books by Testament
+        $old_testament_options = '';
+        $new_testament_options = '';
+        $other_books_options = ''; // Additional string for books not in Old/New Testament
 
         foreach ($asp_book_terms as $term) {
+            $testament = asp_book_testament_dropdown_label($term->name);
             $term_slug = $term->slug;
             $term_name = $term->name;
             if (empty($asp_archive_filter_sermon_count)) {
@@ -227,24 +262,67 @@ function asp_filter_terms_dropdown_book($taxonomies, $args) {
             } else {
                 $term_count = null;
             }
-            $link = $term_slug;
-            if (!empty($_REQUEST['sermon_book'])) {
-                echo "<option " . selected($_REQUEST['sermon_book'],
-                        $link) . " value='$link'>$term_name $term_count</option>";
+
+	        // Check if book should be selected to support <optgroup>
+	        $selected = '';
+	        if (!empty($_REQUEST['sermon_book']) && $_REQUEST['sermon_book'] === $term_slug) {
+		        $selected = ' selected';
+	        }
+
+	        $option_html = "<option value='$term_slug'{$selected}>$term_name $term_count</option>";
+
+            if (strpos($testament, 'old-testament') !== false) {
+                $old_testament_options .= $option_html;
+            } elseif (strpos($testament, 'new-testament') !== false) {
+                $new_testament_options .= $option_html;
             } else {
-                echo "<option value='$link'>$term_name $term_count</option>";
+                // Add to other books options if it does not belong to Old/New Testament
+                $other_books_options .= $option_html;
             }
         }
+
+        // Add options to dropdown under group labels
+        if (!empty($old_testament_options)) {
+            echo '<optgroup label="' . __("Old Testament", "advanced-sermons") . '" class="old-testament-group">';
+            echo $old_testament_options;
+            echo '</optgroup>';
+        }
+
+        if (!empty($new_testament_options)) {
+            echo '<optgroup label="' . __("New Testament", "advanced-sermons") . '" class="new-testament-group">';
+            echo $new_testament_options;
+            echo '</optgroup>';
+        }
+
+        // Displaying other books options, if any
+        echo $other_books_options;
+
         echo "</select>";
         echo "</div>";
     }
 }
-// @ToDo: those dropdowns can be simplified into single function
+
+
+// Generates label for testament categorization
+function asp_book_testament_dropdown_label($book_name) {
+    $bible_books = asp_generate_bible_book_list();
+    $old_testament_books = $bible_books['Old Testament'];
+    $new_testament_books = $bible_books['New Testament'];
+
+    if (in_array($book_name, $old_testament_books)) {
+        return '<span class="testament-label old-testament">' . __('Old Testament', 'advanced-sermons') . '</span>';
+    } elseif (in_array($book_name, $new_testament_books)) {
+        return '<span class="testament-label new-testament">' . __('New Testament', 'advanced-sermons') . '</span>';
+    } else {
+        // Return an empty string if the book is not found
+        return '';
+    }
+}
 
 
 // Archive Filter Date Range Select. Added Advanced Sermons 3.0
 function asp_filter_data_range() { // @ToDo: rewrite with the support for language modifiers
-    $dates = $_REQUEST['sermon_dates'] ?? '';
+    $dates = isset($_REQUEST['sermon_dates']) ? $_REQUEST['sermon_dates'] : '';
     $value = $dates ? 'value="' . $dates . '"' : '';
 
     // Handes date range placeholder text languge settings
@@ -284,7 +362,7 @@ function asp_numeric_sermon_archive_nav($custom_wp_query = null) {
     $max = intval($wp_query->max_num_pages);
 
     if( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
-        $_SERVER['REQUEST_URI'] = $_REQUEST[ 'path' ] ?? '';
+        $_SERVER['REQUEST_URI'] = isset($_REQUEST['path']) ? $_REQUEST['path'] : '';
     }
 
     /* Add current page to the array */
@@ -382,71 +460,94 @@ function asp_archive_load_more($custom_wp_query = null, $with_infinity = false) 
 
 // Prepare query from POST/GET request
 function asp_prepare_query() {
-    $asp_sermon_count = asp_pro_activated() ? get_option('asp_archive_sermon_count') : 9;
-    if (empty($asp_sermon_count)) {
-        $asp_sermon_count = 9; // default 9
-    }
-    $paged = get_query_var( 'paged');
+	$asp_sermon_count = asp_pro_activated() ? get_option('asp_archive_sermon_count') : 9;
+	if (empty($asp_sermon_count)) {
+		$asp_sermon_count = 9; // default 9
+	}
+	$paged = get_query_var('paged');
 
-    $query = [
-        'post_type' => 'sermons',
-        'post_status' => 'publish',
-        'orderby' => 'date',
-        'order' => isset( $_REQUEST[ 'order' ] ) ? $_REQUEST[ 'order' ] : 'DESC',
-        'posts_per_page' => $asp_sermon_count,
-        'paged' => $paged ? $paged : ( isset( $_REQUEST['paged'] ) ? $_REQUEST['paged'] : 1 ),
-    ];
+	$query = [
+		'post_type' => 'sermons',
+		'post_status' => 'publish',
+		'orderby' => 'date',
+		'order' => isset($_REQUEST['order']) ? $_REQUEST['order'] : 'DESC',
+		'posts_per_page' => $asp_sermon_count,
+		'paged' => $paged ? $paged : (isset($_REQUEST['paged']) ? $_REQUEST['paged'] : 1),
+	];
 
-    $criteria_terms = [];
+	$criteria_terms = [];
 
-    // Search by date range
-    if (!empty($_REQUEST['sermon_dates'])) {
-        $criteria_terms['sermon_dates'] = $_REQUEST['sermon_dates'];
-        list($from, $to) = explode(' - ', $_REQUEST['sermon_dates']);
+	// Search by date range
+	if (!empty($_REQUEST['sermon_dates'])) {
+		$criteria_terms['sermon_dates'] = $_REQUEST['sermon_dates'];
+		list($from, $to) = explode(' - ', $_REQUEST['sermon_dates']);
+		$query['date_query'][] = [
+			'after' => $from,
+			'before' => $to,
+			'inclusive' => true,
+		];
+	}
 
-        $query['date_query'][] = [
-            'after' => $from,
-            'before' => $to,
-            'inclusive' => true,
-        ];
-    }
+	// Initialize tax queries
+	$tax_queries = [];
 
-    // Search by taxonomies, including custom filters
+	// Define the taxonomies array outside of any conditional scope
     $taxonomies = array_unique(apply_filters('asp_allowed_taxonomies_filter', [
         'sermon_book',
         'sermon_speaker',
         'sermon_series',
         'sermon_topics'
     ]));
-    $tax_queries = [];
 
-    foreach( $taxonomies as $taxonomy ) {
-        if( empty( $_REQUEST[ $taxonomy ] ) ) {
-            continue;
-        }
+	// Check if a search term is present
+	if (!empty($_REQUEST['s'])) {
+		$search_term = $_REQUEST['s'];
+		$criteria_terms['s'] = $search_term;
 
-        $value = $_REQUEST[ $taxonomy ];
+		// Check if the search term matches any taxonomy term
+		$isTaxonomyMatch = false;
+		foreach ($taxonomies as $taxonomy) {
+			$terms = get_terms(['taxonomy' => $taxonomy, 'name' => $search_term, 'fields' => 'names']);
+			if (!empty($terms)) {
+				$isTaxonomyMatch = true;
+				$tax_queries[] = [
+					'taxonomy' => $taxonomy,
+					'field' => 'name',
+					'terms' => $terms,
+					'operator' => 'IN'
+				];
+			}
+		}
 
-        $criteria_terms[ $taxonomy ] = $value;
-        $tax_queries[] = [
-            'taxonomy' => $taxonomy,
-            'field' => 'slug',
-            'terms' => $value,
-        ];
-    }
+		if ($isTaxonomyMatch) {
+			$query['tax_query'] = ['relation' => 'OR'] + $tax_queries;
+		} else {
+			$query['s'] = $search_term;
+		}
+	}
 
-    if(!empty($tax_queries)) {
-        $query['tax_query'] = $tax_queries;
-    }
+	// Search by taxonomies, including custom filters
+	foreach ($taxonomies as $taxonomy) {
+		if (!empty($_REQUEST[$taxonomy])) {
+			$criteria_terms[$taxonomy] = $_REQUEST[$taxonomy];
+			// Handle both array and string inputs
+			$terms = is_array($_REQUEST[$taxonomy]) ? $_REQUEST[$taxonomy] : explode(',', $_REQUEST[$taxonomy]);
+			$tax_queries[] = [
+				'taxonomy' => $taxonomy,
+				'field' => 'slug',
+				'terms' => $terms,
+			];
+		}
+	}
 
-    // Search by keyword
-    if (!empty($_REQUEST['s'])) {
-        $criteria_terms['s'] = $_REQUEST['s'];
-        $query['s'] = $_REQUEST['s'];
-    }
+	// Apply tax queries if any
+	if (!empty($tax_queries)) {
+		$query['tax_query'] = $tax_queries;
+	}
 
-    return [ $criteria_terms,  $query ];
+	return [$criteria_terms, $query];
 }
+
 
 // Function that handles the new AJAX functionality. Added Advanced Sermons 3.0
 add_action('wp_ajax_nopriv_asp_generate_sermons', 'asp_ajax_generate_sermons');
@@ -499,7 +600,7 @@ function asp_ajax_generate_sermons()
     ob_start();
     $asp_archive_pagination_type = get_option('asp_archive_pagination_type');
     if( $asp_archive_pagination_type === 'infinity' ) {
-        asp_archive_load_more($results, true);
+        asp_archive_load_more($results);
     } else if( $asp_archive_pagination_type === 'load-more' ) {
         asp_archive_load_more($results);
     } else {

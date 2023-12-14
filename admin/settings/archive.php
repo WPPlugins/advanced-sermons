@@ -77,7 +77,36 @@ global $asp_active_tab;
                 </td>
                 </tr>
 
-                    <tr class="asp-pro-version">
+                <tr>
+                    <th><?php _e( 'Content Width', 'advanced-sermons' ); ?></th>
+                    <td>
+                        <select name="asp_archive_sermon_content_width">
+                            <?php
+                            $archive_width = get_option('asp_archive_sermon_content_width');
+                            $single_width = get_option('asp_single_sermon_content_width');
+
+                            // If archive width is empty, use single sermon width as default
+                            if(empty($archive_width)) {
+                                $archive_width = $single_width;
+                            }
+                            ?>
+                            <option value="1200px" <?php selected($archive_width, "1200px"); ?>>Default Width</option>
+                            <option value="1000px" <?php selected($archive_width, "1000px"); ?>>1000px</option>
+                            <option value="1100px" <?php selected($archive_width, "1100px"); ?>>1100px</option>
+                            <option value="1200px" <?php selected($archive_width, "1200px"); ?>>1200px</option>
+                            <option value="1300px" <?php selected($archive_width, "1300px"); ?>>1300px</option>
+                            <option value="1400px" <?php selected($archive_width, "1400px"); ?>>1400px</option>
+                            <option value="1500px" <?php selected($archive_width, "1500px"); ?>>1500px</option>
+                            <option value="auto" <?php selected($archive_width, "auto"); ?>>Full Width</option>
+                        </select>
+                        <p>
+                            Adjust the content width for the sermon archive template. Default 1200px.
+                        </p>
+                    </td>
+                </tr>
+
+
+                <tr class="asp-pro-version">
                     <th><?php _e( 'Series Details', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_archive_series_details" value="none"<?php checked( 'none', get_option( 'asp_archive_series_details' ) ); ?> /><span class="asp-slider round"></span></label>Enable
@@ -220,8 +249,11 @@ global $asp_active_tab;
                     <th><?php _e( 'Excerpt Length', 'advanced-sermons' ); ?></th>
                     <td><input class="input-short" type="number" placeholder="" name="asp_archive_excerpt_length" value="<?php echo esc_attr( get_option('asp_archive_excerpt_length') ?: '10' ); ?>" size="5" />
                     <p>
-                        <?php _e('Enter the number of words to be displayed per sermon in archive and shortcode list. Default "10".', 'advanced-sermons'); ?>
+                        <?php _e('Enter the number of words to be displayed per sermon in archive and shortcode list.  Default "10".', 'advanced-sermons'); ?>
                     </p>
+                        <p>
+		                    <?php _e('<strong>Note:</strong> Manual excerpts will override this and display the full excerpt.', 'advanced-sermons'); ?>
+                        </p>
                     </td>
                     </tr>
 
@@ -274,9 +306,17 @@ global $asp_active_tab;
                     </tr>
 
                     <tr class="asp-pro-version">
+                        <th><?php _e( 'Search Field', 'advanced-sermons' ); ?></th>
+                        <td>
+                            <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_search" value="asp_archive_hide_search"<?php checked( 'asp_archive_hide_search', get_option( 'asp_archive_hide_search' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
+                            <p><?php _e('Remove the search field from the filter bar.', 'advanced-sermons'); ?></p>
+                        </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
                     <th><?php _e( 'Date Range Picker', 'advanced-sermons' ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_date_range" value="asp_archive_hide_date_range"<?php checked( 'asp_archive_hide_date_range', get_option( 'asp_archive_hide_date_range' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_date_range" value="asp_archive_hide_date_range"<?php checked( 'asp_archive_hide_date_range', get_option( 'asp_archive_hide_date_range' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p><?php _e('Remove the date range filter from the filter bar.', 'advanced-sermons'); ?></p>
                     </td>
                     </tr>
@@ -284,7 +324,7 @@ global $asp_active_tab;
 				            <tr class="asp-pro-version">
                     <th><?php _e( 'Order Dropdown', 'advanced-sermons' ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_order" value="asp_archive_hide_filter_order"<?php checked( 'asp_archive_hide_filter_order', get_option( 'asp_archive_hide_filter_order' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_order" value="asp_archive_hide_filter_order"<?php checked( 'asp_archive_hide_filter_order', get_option( 'asp_archive_hide_filter_order' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p><?php _e('Remove the order filter dropdown from the filter bar.', 'advanced-sermons'); ?></p>
                     </td>
                     </tr>
@@ -292,7 +332,7 @@ global $asp_active_tab;
                     <tr class="asp-pro-version">
                     <th><?php _e( 'Series Dropdown', 'advanced-sermons' ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_series" value="asp_archive_hide_filter_series"<?php checked( 'asp_archive_hide_filter_series', get_option( 'asp_archive_hide_filter_series' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_series" value="asp_archive_hide_filter_series"<?php checked( 'asp_archive_hide_filter_series', get_option( 'asp_archive_hide_filter_series' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p><?php _e('Remove the series filter dropdown from the filter bar.', 'advanced-sermons'); ?></p>
                     </td>
                     </tr>
@@ -300,7 +340,7 @@ global $asp_active_tab;
                     <tr class="asp-pro-version">
                     <th><?php _e( "{$speaker_label} Dropdown", "advanced-sermons" ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_speaker" value="asp_archive_hide_filter_speaker"<?php checked( 'asp_archive_hide_filter_speaker', get_option( 'asp_archive_hide_filter_speaker' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_speaker" value="asp_archive_hide_filter_speaker"<?php checked( 'asp_archive_hide_filter_speaker', get_option( 'asp_archive_hide_filter_speaker' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p>Remove the <?php echo "{$speaker_label_lowercase}" ?> filter dropdown from the filter bar.</p>
                     </td>
                     </tr>
@@ -308,7 +348,7 @@ global $asp_active_tab;
                     <tr class="asp-pro-version">
                     <th><?php _e( "{$topic_label} Dropdown", "advanced-sermons" ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_topic" value="asp_archive_hide_filter_topic"<?php checked( 'asp_archive_hide_filter_topic', get_option( 'asp_archive_hide_filter_topic' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_topic" value="asp_archive_hide_filter_topic"<?php checked( 'asp_archive_hide_filter_topic', get_option( 'asp_archive_hide_filter_topic' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p>Remove the <?php echo "{$topic_label_lowercase}" ?> filter dropdown from the filter bar.</p>
                     </td>
                     </tr>
@@ -316,7 +356,7 @@ global $asp_active_tab;
                     <tr class="asp-pro-version">
                     <th><?php _e( 'Book Dropdown', 'advanced-sermons' ); ?></th>
                     <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_book" value="asp_archive_hide_filter_book"<?php checked( 'asp_archive_hide_filter_book', get_option( 'asp_archive_hide_filter_book' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Remove', 'advanced-sermons'); ?>
+                    <label class="asp-switch"><input type="checkbox" name="asp_archive_hide_filter_book" value="asp_archive_hide_filter_book"<?php checked( 'asp_archive_hide_filter_book', get_option( 'asp_archive_hide_filter_book' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Hide', 'advanced-sermons'); ?>
                     <p><?php _e('Remove the book filter dropdown from the filter bar.', 'advanced-sermons'); ?></p>
                     </td>
                     </tr>

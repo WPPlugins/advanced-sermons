@@ -39,22 +39,23 @@ global $asp_active_tab;
               </td>
               </tr>
 
-                  <tr>
+              <tr>
                   <th><?php _e( 'Content Width', 'advanced-sermons' ); ?></th>
-                  <td><select name="asp_single_sermon_content_width">
-                  <option value="1200px" <?php selected(get_option('asp_single_sermon_content_width'), "1200px"); ?>>Default Width</option>
-                  <option value="1000px" <?php selected(get_option('asp_single_sermon_content_width'), "1000px"); ?>>1000px</option>
-                  <option value="1100px" <?php selected(get_option('asp_single_sermon_content_width'), "1100px"); ?>>1100px</option>
-                  <option value="1200px" <?php selected(get_option('asp_single_sermon_content_width'), "1200px"); ?>>1200px</option>
-                  <option value="1300px" <?php selected(get_option('asp_single_sermon_content_width'), "1300px"); ?>>1300px</option>
-                  <option value="1400px" <?php selected(get_option('asp_single_sermon_content_width'), "1400px"); ?>>1400px</option>
-                  <option value="auto" <?php selected(get_option('asp_single_sermon_content_width'), "auto"); ?>>Full Width</option>
-                  </select>
-                  <p>
-                  Select the content width to match your active theme. Applies to single sermon and archive template.  Default 1200px.
-                  </p>
+                  <td>
+                      <select name="asp_single_sermon_content_width" id="asp_single_sermon_content_width">
+                          <option value="1200px" <?php selected(get_option('asp_single_sermon_content_width'), "1200px"); ?>>Default Width</option>
+                          <option value="1000px" <?php selected(get_option('asp_single_sermon_content_width'), "1000px"); ?>>1000px</option>
+                          <option value="1100px" <?php selected(get_option('asp_single_sermon_content_width'), "1100px"); ?>>1100px</option>
+                          <option value="1200px" <?php selected(get_option('asp_single_sermon_content_width'), "1200px"); ?>>1200px</option>
+                          <option value="1300px" <?php selected(get_option('asp_single_sermon_content_width'), "1300px"); ?>>1300px</option>
+                          <option value="1400px" <?php selected(get_option('asp_single_sermon_content_width'), "1400px"); ?>>1400px</option>
+                          <option value="1500px" <?php selected(get_option('asp_single_sermon_content_width'), "1500px"); ?>>1500px</option>
+                          <option value="auto" <?php selected(get_option('asp_single_sermon_content_width'), "auto"); ?>>Full Width</option>
+                      </select>
+
+                      <p>Adjust the content width for the single sermon template. Default 1200px.</p>
                   </td>
-                  </tr>
+              </tr>
 
                   <tr>
                   <th><?php _e( 'Archive Button', 'advanced-sermons' ); ?></th>

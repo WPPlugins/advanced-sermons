@@ -7,259 +7,13 @@ if (!defined('ABSPATH')) {
 }
 
 
-// Get required template files
-require(plugin_dir_path(__FILE__) . '/templates/template-functions.php');
-
-
-// Create the sermon custom post type required by Advanced Sermons
-function asp_register_cpts_sermons() {
-// Get Advanced Sermons global variables
-    global $asp_archive_slug, $asp_sermon_label, $asp_sermon_label_slug;
-
-    /**
-     * Post Type: Sermons.
-     **/
-
-    $labels = array(
-        "name" => __(asp_sermon_plural($asp_sermon_label), "advanced-sermons"),
-        "singular_name" => __("$asp_sermon_label", "advanced-sermons"),
-        'menu_name' => __(asp_sermon_plural($asp_sermon_label), "advanced-sermons"),
-        "not_found" => __("No" . " " . asp_sermon_plural($asp_sermon_label) . " " . "Found", "advanced-sermons"),
-        "featured_image" => __("$asp_sermon_label Image", "advanced-sermons"),
-        "remove_featured_image" => __("Remove $asp_sermon_label_slug image", "advanced-sermons"),
-        "add_new" => __("Add $asp_sermon_label", "advanced-sermons"),
-        "all_items" => __("All" . " " . asp_sermon_plural($asp_sermon_label), "advanced-sermons"),
-        'add_new_item' => __("Add New $asp_sermon_label", "advanced-sermons"),
-        'new_item' => __("New $asp_sermon_label", "advanced-sermons"),
-        'edit_item' => __("Edit $asp_sermon_label", "advanced-sermons"),
-        'filter_items_list' => __("Filter" . " " . asp_sermon_plural($asp_sermon_label), "advanced-sermons"),
-        "search_items" => __("Search" . " " . asp_sermon_plural($asp_sermon_label), "advanced-sermons"),
-        "item_updated" => __("$asp_sermon_label updated.", "advanced-sermons"),
-        "view_item" => __("View $asp_sermon_label", "advanced-sermons"),
-    );
-    $args = array(
-        "label" => __("Sermons", "advanced-sermons"),
-        "labels" => $labels,
-        "public" => true,
-        "publicly_queryable" => true,
-        "show_ui" => true,
-        "show_in_rest" => false,
-        "has_archive" => true,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => true,
-        "exclude_from_search" => true,
-        "capability_type" => "post",
-        "map_meta_cap" => true,
-        "hierarchical" => true,
-        "rewrite" => array("slug" => "$asp_archive_slug", "with_front" => false),
-        "query_var" => true,
-        "menu_position" => 49,
-        "menu_icon" => 'dashicons-book-alt',
-        "supports" => array("title", "editor", "thumbnail", "excerpt", "comments"),
-    );
-    register_post_type("sermons", $args);
-}
-
-add_action('init', 'asp_register_cpts_sermons');
-
-
-// Create sermon series taxonomy
-function asp_register_taxes_series() {
-    // Get Advanced Sermons global variables
-    global $asp_archive_slug;
-
-    /**
-     * Taxonomy: Sermon Series.
-     **/
-
-    $labels = array(
-        "name" => __("Series", "advanced-sermons"),
-        "singular_name" => __("Series", "advanced-sermons"),
-        "menu_name" => __("Series", "advanced-sermons"),
-        "search_items" => __("Search Series", "advanced-sermons"),
-        "popular_items" => __("Most popular series", "advanced-sermons"),
-        "all_items" => __("All Series", "advanced-sermons"),
-        "edit_item" => __("Edit Series", "advanced-sermons"),
-        "update_item" => __("Update Series", "advanced-sermons"),
-        "add_new" => __("Add New Series", "advanced-sermons"),
-        "add_new_item" => __("Add New Series", "advanced-sermons"),
-        'view_item' => __("View Series", "advanced-sermons"),
-        "back_to_items" => __("Back to Series", "advanced-sermons"),
-        'parent_item' => null,
-        'parent_item_colon' => null,
-    );
-    $args = array(
-        "label" => __("Series", "advanced-sermons"),
-        "labels" => $labels,
-        "public" => true,
-        "hierarchical" => true,
-        "label" => "Series",
-        "show_ui" => true,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => false,
-        "query_var" => true,
-        "has_archive" => true,
-        "rewrite" => array(
-            "slug" => "/$asp_archive_slug/?sermon_series=",
-            "with_front" => false,
-        ),
-        "show_admin_column" => true,
-        "show_in_rest" => false,
-        "show_in_quick_edit" => true,
-    );
-    register_taxonomy("sermon_series", array("sermons"), $args);
-}
-
-add_action('init', 'asp_register_taxes_series');
-
-
-// Create sermon speaker taxonomy
-function asp_register_taxes_sermon_speaker() {
-    // Get Advanced Sermons global variables
-    global $asp_archive_slug, $asp_speaker_label, $asp_speaker_label_slug;
-
-    /**
-     * Taxonomy: Sermon Speakers.
-     **/
-
-    $labels = array(
-        "name" => __(asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "singular_name" => __("$asp_speaker_label", "advanced-sermons"),
-        "menu_name" => __(asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "search_items" => __("Search" . " " . asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "popular_items" => __("Most popular" . " " . asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "all_items" => __("All" . " " . asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "edit_item" => __("Edit $asp_speaker_label", "advanced-sermons"),
-        "update_item" => __("Update $asp_speaker_label", "advanced-sermons"),
-        "add_new" => __("Add New $asp_speaker_label", "advanced-sermons"),
-        "add_new_item" => __("Add New $asp_speaker_label", "advanced-sermons"),
-        'view_item' => __("View $asp_speaker_label", "advanced-sermons"),
-        "back_to_items" => __("Back to" . " " . asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        'parent_item' => null,
-        'parent_item_colon' => null,
-    );
-    $args = array(
-        "label" => __(asp_speaker_plural($asp_speaker_label), "advanced-sermons"),
-        "labels" => $labels,
-        "public" => true,
-        "hierarchical" => true,
-        "label" => "$asp_speaker_label",
-        "show_ui" => true,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => false,
-        "query_var" => true,
-        "has_archive" => true,
-        "rewrite" => array("slug" => "/$asp_archive_slug/?sermon_speaker=", "with_front" => false),
-        "show_admin_column" => true,
-        "show_in_rest" => false,
-        "show_in_quick_edit" => true,
-    );
-    register_taxonomy("sermon_speaker", array("sermons"), $args);
-}
-
-add_action('init', 'asp_register_taxes_sermon_speaker');
-
-
-// Create sermon topics taxonomy
-function asp_register_taxes_topics() {
-    // Get Advanced Sermons global variables
-    global $asp_archive_slug, $asp_topic_label, $asp_topic_label_slug;
-
-    /**
-     * Taxonomy: Sermon Topics.
-     **/
-
-    $labels = array(
-        "name" => __(asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "singular_name" => __("$asp_topic_label", "advanced-sermons"),
-        "menu_name" => __(asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "search_items" => __("Search" . " " . asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "popular_items" => __("Most popular" . " " . asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "all_items" => __("All" . " " . asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "edit_item" => __("Edit $asp_topic_label", "advanced-sermons"),
-        "update_item" => __("Update $asp_topic_label", "advanced-sermons"),
-        "add_new" => __("Add New $asp_topic_label", "advanced-sermons"),
-        "add_new_item" => __("Add New $asp_topic_label", "advanced-sermons"),
-        'view_item' => __("View $asp_topic_label", "advanced-sermons"),
-        "back_to_items" => __("Back to" . " " . asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "separate_items_with_commas" => __("Seperate" . " " . asp_topic_plural($asp_topic_label) . " " . "with commas. Limited five" . " " . asp_topic_plural($asp_topic_label),
-            "advanced-sermons"),
-        "choose_from_most_used" => __("Choose from the most used" . " " . asp_topic_plural($asp_topic_label),
-            "advanced-sermons"),
-        'parent_item' => null,
-        'parent_item_colon' => null,
-    );
-    $args = array(
-        "label" => __(asp_topic_plural($asp_topic_label), "advanced-sermons"),
-        "labels" => $labels,
-        "public" => true,
-        "hierarchical" => true,
-        "label" => "$asp_topic_label",
-        "show_ui" => true,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => false,
-        "query_var" => true,
-        "has_archive" => true,
-        "rewrite" => array("slug" => "/$asp_archive_slug/?sermon_topics=", "with_front" => false),
-        "show_admin_column" => true,
-        "show_in_rest" => false,
-        "show_in_quick_edit" => true,
-    );
-    register_taxonomy("sermon_topics", array("sermons"), $args);
-}
-
-add_action('init', 'asp_register_taxes_topics');
-
-
-// Create sermon book taxonomy
-function asp_register_taxes_book() {
-    // Get Advanced Sermons global variables
-    global $asp_archive_slug, $asp_book_label, $asp_book_label_slug;
-
-    /**
-     * Taxonomy: Sermon Book.
-     **/
-
-    $labels = array(
-        "name" => __(asp_book_plural($asp_book_label), "advanced-sermons"),
-        "singular_name" => __("$asp_book_label", "advanced-sermons"),
-        "menu_name" => __(asp_book_plural($asp_book_label), "advanced-sermons"),
-        "search_items" => __("Search" . " " . asp_book_plural($asp_book_label), "advanced-sermons"),
-        "popular_items" => __("Most popular" . " " . asp_book_plural($asp_book_label), "advanced-sermons"),
-        "all_items" => __("All" . " " . asp_book_plural($asp_book_label), "advanced-sermons"),
-        "edit_item" => __("Edit $asp_book_label", "advanced-sermons"),
-        "update_item" => __("Update $asp_book_label", "advanced-sermons"),
-        "add_new" => __("Add New $asp_book_label", "advanced-sermons"),
-        "add_new_item" => __("Add New $asp_book_label", "advanced-sermons"),
-        'view_item' => __("View $asp_book_label", "advanced-sermons"),
-        "back_to_items" => __("Back to" . " " . asp_book_plural($asp_book_label), "advanced-sermons"),
-        "separate_items_with_commas" => __("Seperate" . " " . asp_book_plural($asp_book_label) . " " . "with commas. Limited five" . " " . asp_book_plural($asp_book_label),
-            "advanced-sermons"),
-        "choose_from_most_used" => __("Choose from the most used" . " " . asp_book_plural($asp_book_label),
-            "advanced-sermons"),
-        'parent_item' => null,
-        'parent_item_colon' => null,
-    );
-    $args = array(
-        "label" => __(asp_book_plural($asp_book_label), "advanced-sermons"),
-        "labels" => $labels,
-        "public" => true,
-        "hierarchical" => true,
-        "label" => "$asp_book_label",
-        "show_ui" => true,
-        "show_in_menu" => true,
-        "show_in_nav_menus" => false,
-        "query_var" => true,
-        "has_archive" => true,
-        "rewrite" => array("slug" => "/$asp_archive_slug/?sermon_book=", "with_front" => false),
-        "show_admin_column" => true,
-        "show_in_rest" => false,
-        "show_in_quick_edit" => true,
-    );
-    register_taxonomy("sermon_book", array("sermons"), $args);
-}
-
-add_action('init', 'asp_register_taxes_book');
+// Get required files
+require(plugin_dir_path(__FILE__) . 'pluralization.php');
+require(plugin_dir_path(__FILE__) . 'global-variables.php');
+require(plugin_dir_path(__FILE__) . 'post-types.php');
+require(plugin_dir_path(__FILE__) . 'taxonomies.php');
+require(plugin_dir_path(__FILE__) . 'generate-books.php');
+require(plugin_dir_path(__FILE__) . 'templates/template-functions.php');
 
 
 // Should sermons be included in the default WordPress search results?. Added version 2.6.
@@ -287,7 +41,6 @@ function asp_frontend_custom_css() {
         </style>
     <?php }
 }
-
 add_action('wp_head', 'asp_frontend_custom_css');
 
 
@@ -304,61 +57,22 @@ function asp_load_facebook_video_assets(){
 add_action('wp_head', 'asp_load_facebook_video_assets', 99);
 
 
-// Disable auto pluralization for sermon, topic, and speaker labels. Added version 2.6.
-function asp_sermon_plural($singular = "", $plural = "s") {
-    $asp_general_disable_plural = get_option('asp_general_disable_plural');
-    global $asp_sermon_label;
-    if (!empty($asp_general_disable_plural)) {
-        return $singular;
-    }
-    return "$asp_sermon_label" . "$plural";
-}
-
-function asp_topic_plural($singular = "", $plural = "s") {
-    $asp_general_disable_plural = get_option('asp_general_disable_plural');
-    global $asp_topic_label;
-    if (!empty($asp_general_disable_plural)) {
-        return $singular;
-    }
-    return "$asp_topic_label" . "$plural";
-}
-
-function asp_speaker_plural($singular = "", $plural = "s") {
-    $asp_general_disable_plural = get_option('asp_general_disable_plural');
-    global $asp_speaker_label;
-    if (!empty($asp_general_disable_plural)) {
-        return $singular;
-    }
-    return "$asp_speaker_label" . "$plural";
-}
-
-function asp_book_plural($singular = "", $plural = "s") {
-    $asp_general_disable_plural = get_option('asp_general_disable_plural');
-    global $asp_book_label;
-    if (!empty($asp_general_disable_plural)) {
-        return $singular;
-    }
-    return "$asp_book_label" . "$plural";
-}
-
 // Front page sort by menu_order for archive page
 add_action('pre_get_posts', function ($query) {
     if (!empty($_GET['sermon_dates']) && !is_admin() && $query->get('post_type') == 'sermons') {
         $dates = explode(' - ', $_GET['sermon_dates']);
-
         $query->set('date_query', array(
             'relation' => 'AND',
             array(
-                'before' => $dates[1] ?? '',
+                'before' => isset($dates[1]) ? $dates[1] : '',
                 'inclusive' => true,
             ),
             array(
-                'after' => $dates[0] ?? '',
+                'after' => isset($dates[0]) ? $dates[0] : '',
                 'inclusive' => true,
             ),
         ));
     }
-
     if ((!empty($_GET['sermon_series']) || !empty($_GET['sermon_speaker']) || !empty($_GET['sermon_book']) || !empty($_GET['sermon_topics'])) && !is_admin() && $query->get('post_type') == 'sermons') {
         $taxonomies_query = [];
         if (!empty($_GET['sermon_series'])) {
@@ -368,7 +82,6 @@ add_action('pre_get_posts', function ($query) {
                 'terms' => $_GET['sermon_series']
             ];
         }
-
         if (!empty($_GET['sermon_speaker'])) {
             $taxonomies_query[] = [
                 'taxonomy' => 'sermon_speaker',
@@ -376,7 +89,6 @@ add_action('pre_get_posts', function ($query) {
                 'terms' => $_GET['sermon_speaker']
             ];
         }
-
         if (!empty($_GET['sermon_book'])) {
             $taxonomies_query[] = [
                 'taxonomy' => 'sermon_book',
@@ -384,7 +96,6 @@ add_action('pre_get_posts', function ($query) {
                 'terms' => $_GET['sermon_book']
             ];
         }
-
         if (!empty($_GET['sermon_topics'])) {
             $taxonomies_query[] = [
                 'taxonomy' => 'sermon_topics',
@@ -392,13 +103,37 @@ add_action('pre_get_posts', function ($query) {
                 'terms' => $_GET['sermon_topics']
             ];
         }
-
         $query->set('tax_query', array(
             'relation' => 'AND',
             $taxonomies_query,
         ));
     }
-
         return $query;
-
 });
+
+
+// Enables block editor if option is toggled on. Added Advanced Sermons 3.1
+$asp_general_block_editor = get_option('asp_general_block_editor');
+if (!empty($asp_general_block_editor)) {
+    // Modify post type arguments for REST API support
+    add_filter('register_post_type_args', 'asp_modify_post_type_args', 10, 2);
+    function asp_modify_post_type_args($args, $post_type) {
+        if ($post_type == 'sermons') {
+            $args['show_in_rest'] = true;
+        }
+        return $args;
+    }
+
+    // Modify taxonomy arguments for REST API support
+    add_filter('register_taxonomy_args', 'asp_modify_taxonomy_args', 10, 2);
+    function asp_modify_taxonomy_args($args, $taxonomy) {
+        $supported_taxonomies = ['sermon_series', 'sermon_speaker', 'sermon_topics', 'sermon_book'];
+        if (in_array($taxonomy, $supported_taxonomies)) {
+            $args['show_in_rest'] = true;
+        }
+        return $args;
+    }
+}
+
+
+

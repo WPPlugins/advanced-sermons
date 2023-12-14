@@ -8,6 +8,7 @@
 
 })( jQuery );
 
+
 // Copy shortcodes to clipboard
 function aspCopyToClipboard(Container) {
     const Copy = document.getElementById(Container);
@@ -50,23 +51,38 @@ function aspDisableSortType( Event ) {
     Option.disabled = Target.name === `asp_archive_${Target.dataset.taxonomy}_dropdown_orderby` && Target.value === 'custom_order';
 }
 
-function aspSelectVideoType( Event ) {
-    const Select = Event.target.value;
-
-    const VideoInputFields = document.querySelectorAll('.asp-single-video-type');
-
-    if (!VideoInputFields) {
-        return;
+// 1. Define aspSetInitialVideoField
+function aspSetInitialVideoField() {
+    const videoDropdown = document.getElementById('asp_video_type');
+    if (videoDropdown) {
+        aspUpdateVideoFields(videoDropdown.value);
     }
+}
 
-    VideoInputFields.forEach((VideoInputField) => {
-        VideoInputField.classList.add('asp-single-video-type-hidden');
-
-        const data = VideoInputField.getAttribute('data-asp-video-type');
-
-        if (data === Select) {
-            VideoInputField.classList.remove('asp-single-video-type-hidden');
+// 2. Update the function to make it reusable
+function aspUpdateVideoFields(selectedType) {
+    const videoInputFields = document.querySelectorAll('.asp-single-video-type');
+    videoInputFields.forEach((videoInputField) => {
+        videoInputField.classList.add('asp-single-video-type-hidden');
+        const dataType = videoInputField.getAttribute('data-asp-video-type');
+        if (dataType === selectedType) {
+            videoInputField.classList.remove('asp-single-video-type-hidden');
         }
     });
-
 }
+
+// 3. Define aspSelectVideoType
+function aspSelectVideoType(event) {
+    aspUpdateVideoFields(event.target.value);
+}
+
+// 4. Add the event listener for DOMContentLoaded
+document.addEventListener('DOMContentLoaded', function() {
+    aspSetInitialVideoField();
+
+    // Add change event listener to the select element
+    const videoDropdown = document.getElementById('asp_video_type');
+    if (videoDropdown) {
+        videoDropdown.addEventListener('change', aspSelectVideoType);
+    }
+});

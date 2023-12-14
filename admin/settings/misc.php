@@ -69,14 +69,6 @@ global $asp_active_tab;
                 </tr>
 
                     <tr class="asp-pro-version">
-                    <th><?php _e( 'Bible Passage Field', 'advanced-sermons' ); ?></th>
-                    <td>
-                    <label class="asp-switch"><input type="checkbox" name="asp_misc_passage_meta" value="asp_misc_passage_meta"<?php checked( 'asp_misc_passage_meta', get_option( 'asp_misc_passage_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
-                    <p>Switch to hide the bible passage meta field on the edit sermons page. Default unchecked.</p>
-                    </td>
-                    </tr>
-
-                    <tr class="asp-pro-version">
                     <th><?php _e( 'YouTube Video Field', 'advanced-sermons' ); ?></th>
                     <td>
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_youtube_meta" value="asp_misc_youtube_meta"<?php checked( 'asp_misc_youtube_meta', get_option( 'asp_misc_youtube_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
@@ -130,6 +122,14 @@ global $asp_active_tab;
                     <label class="asp-switch"><input type="checkbox" name="asp_misc_soundcloud_meta" value="asp_misc_soundcloud_meta"<?php checked( 'asp_misc_soundcloud_meta', get_option( 'asp_misc_soundcloud_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
                     <p>Switch to hide the soundcloude meta field on the edit sermons page. Default unchecked.</p>
                     </td>
+                    </tr>
+
+                    <tr class="asp-pro-version">
+                        <th><?php _e( 'Scripture Field', 'advanced-sermons' ); ?></th>
+                        <td>
+                            <label class="asp-switch"><input type="checkbox" name="asp_misc_passage_meta" value="asp_misc_passage_meta"<?php checked( 'asp_misc_passage_meta', get_option( 'asp_misc_passage_meta' ) ); ?> /><span class="asp-slider round"></span></label>Hide
+                            <p>Switch to hide the Scripture meta field on the edit sermons page. Default unchecked.</p>
+                        </td>
                     </tr>
 
                     <tr class="asp-pro-version">

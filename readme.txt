@@ -4,7 +4,7 @@ Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.6
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 3.0
+Stable tag: 3.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -37,19 +37,19 @@ Have a custom feature you’re interested in? Our developers are here to help wh
 == Free Version Features ==
 
 <ul>
-    <li><strong>Video & Audio Sermons</strong> - Your media can be uploaded via WordPress or from popular sites like YouTube, Vimeo and SoundCloud. Embed, Facebook and Facebook Live is available in pro version.</li>
+    <li><strong>Video & Audio Sermons</strong> - Your media can be uploaded via WordPress or from popular sites like YouTube, Vimeo, and SoundCloud. Facebook and Facebook Live is available in pro version.</li>
     <li><strong>Beautiful Grid View</strong> - The grid view is the default layout for Advanced Sermons designed to showcase your sermons in a simple, clean design that works with any WordPress theme.</li>
-    <li><strong>Filter By Keyword, Series, Speakers, Topics & Books</strong> - Filter your sermons with our easy to use filter bar allowing you to select your favorite series, speakers, topics, or books.</li>
-    <li><strong>Campus & Service Type Addons</strong> - Need to add a campus or service type filtering functionality to your churches website? No problem! You can download and install the free addons <a href="https://advancedsermons.com/docs/add-custom-taxonomies-to-advanced-sermons/" target="_blank">here</a>.</li>
-    <li><strong>Drag And Drop Ordering</strong> - Our new drag and drop feature allows you to effortlessly arrange your sermon taxonomies – series, speakers, topics, books.</li>
-    <li><strong>Multiple Pagination Types</strong> - Customize the sermon archive by choosing from 3 different pagination types to load more sermons: Numeric, Load More, and Infinity Scroll.</li>
+    <li><strong>Filter by Series, Speakers, Topics & Books</strong> - Filter your sermons with the easy to use filter bar allowing you to select your favorite series, speakers, topics, or books.</li>
     <li><strong>Attach Files & Media</strong> - Attach media and other files to your sermons so users can download and use them at a later time or follow along.</li>
     <li><strong>80+ Built-in Design Modules</strong> - Take full control of your sermons appearance without touching a line of code.</li>
     <li><strong>General Settings</strong> - Change the function, style, and look of your sermons with our in-depth easy to use settings pages.</li>
     <li><strong>Track View Counts</strong> - Track view counts of sermons to get a better understanding of what your congregation is interested in.</li>
-    <li><strong>Superior SEO</strong> - In addition to faster loading times, we’ve optimized image sizes and incorporated alt text, further boosting your SEO game.</li>
-    <li><strong>Easy To Use & Manage</strong> - Designed so that any staff member, volunteer, or pastor can easily add and edit sermons and series.</li>
+    <li><strong>Assign Speaker & Series Images</strong> - Create a more personalized experience by adding speaker and series images.</li>
+    <li><strong>Custom CSS</strong> - Easily add your own custom CSS for a more custom appearance.</li>
+    <li><strong>Comments</strong> - Display or hide comments on the single sermon page.</li>
+    <li><strong>Quick Links</strong> - Manage your sermons quickly and easily with the Manage Sermons quick links in the toolbar.</li>
     <li><strong>Compatible with any Theme</strong> - We've worked hard to make sure Advanced Sermons is compatible with nearly every WordPress theme on the market.</li>
+    <li><strong>Easy To Use & Manage</strong> - Designed so that any staff member, volunteer, or pastor can easily add and edit sermons and series.</li>
     <li><strong>Developer Friendly</strong> - There are many hooks available to customize Advanced Sermons to your needs.</li>
     <li><strong>Podcasting</strong> - Connect your sermons to your favorite podcasting platforms by utilizing <a href="https://wordpress.org/plugins/powerpress/" target="_blank">PowerPress</a>. PowerPress integrates seamlessly with Advanced Sermons.</li>
 </ul>
@@ -57,25 +57,22 @@ Have a custom feature you’re interested in? Our developers are here to help wh
 == Pro Version Features ==
 
 <ul>
-    <li><strong>Video Embeds</strong> - Whether you prefer YouTube, Vimeo, Dailymotion, or any other video hosting service, we’ve got you covered.</li>
+    <li><strong>Elegant List View</strong> - The new list view layout is perfect for churches who want to display sermons in a compact manner or for churches who don’t utilize a sermon image. <a href="https://advancedsermons.com/layouts/" target="_bank">View Example</a>.</li>
     <li><strong>Facebook Videos</strong> - Add Facebook and Facebook Live videos to your sermons. Great for churches who want to broadcast live sermons due to COVID-19 regulations.</li>
-    <li><strong>Shortcodes & Widgets</strong> - A full-featured shortcode system allowing you to show exactly what you need and where.</li>
-    <li><strong>Sermon Carousels</strong> - With the updated sermon shortcode, you can now display your sermons in a stunning carousel anywhere on your website.</li>
-    <li><strong>Archive Shortcode</strong> - With the new sermon archive shortcode, you can display the sermon archive template on any WordPress theme.</li>
-    <li><strong>List View Layout</strong> - The new list view layout is perfect for churches who want to display sermons in a compact manner or for churches who don’t utilize a sermon image. <a href="https://advancedsermons.com/layouts/" target="_bank">View Example</a>.</li>
-    <li><strong>Default Series Image</strong> - Now, you can default sermon images to series images when a sermon image isn’t applied.</li>
-    <li><strong>Series & Speaker Details</strong> - Display series and speaker image, title, description, and links above sermons on the archive page.</li>
-    <li><strong>Scriptures</strong> - You can add any number of passages to a sermon, with a variety of translations, and the option to automatically link to biblegateway.com.</li>
+    <li><strong>Bible Passages</strong> - You can add any number of passages to a sermon, with a variety of translations, and the option to automatically link to biblegateway.com.</li>
     <li><strong>Bible Version and Translation</strong> - Customize the bible passage version and translation.</li>
-    <li><strong>Language Settings</strong> - Language settings allows you to customize Advanced Sermons default text to your preference. Example: Scripture instead of Bible Passage.</li>
-    <li><strong>Custom Labels</strong> - Use the term Messages instead of Sermons? No problem! Customize the verbiage for Sermons, Speakers, and Topics.</li>
     <li><strong>Sermon Bulletins</strong> - Attach sermon bulletins to your sermons so users can download and use them at a later time or follow along.</li>
-    <li><strong>Customize Filter Bar</strong> - You have full control over the archive filter bar and can remove the elements you are not using to only show what you want.</li>
+    <li><strong>Custom Archive Slug</strong> - Change the slug of the sermon archive page. For example, by default, all sermons would be located under /sermons/, and a single sermon with slug “god” would be under /sermons/god/.</li>
+    <li><strong>Customize Labels</strong> - Use the term Messages instead of Sermons? No problem! Customize the verbiage for Sermons, Speakers, and Topics.</li>
+    <li><strong>Series & Speaker Details</strong> - Display series and speaker image, title, description, and links above sermons on the archive page.</li>
     <li><strong>Search Sermons</strong> - Advanced Sermons integrates fully with WordPress’s native search features making it easy for visitors to find sermons.</li>
+    <li><strong>Customize Filter Bar</strong> - You have full control over the archive filter bar and can remove the elements you are not using to only show what you want.</li>
     <li><strong>Social Sharing</strong> - Your visitors are only one click away from sharing their favorite sermons. Getting the word out has never been easier.</li>
     <li><strong>Related Sermons</strong> - Display related sermons in a series on the bottom of the sermon single page.</li>
     <li><strong>Navigation</strong> - Add a navigation section to the single sermon template with "previous" and "next" buttons so users can navigate through sermons.</li>
     <li><strong>Sermon Sidebars</strong> - Display a beautiful sidebar on the sermon single page. Customize with any WordPress widget.</li>
+    <li><strong>Shortcodes & Widgets</strong> - A full-featured shortcode system allowing you to show exactly what you need and where.</li>
+    <li><strong>Language Settings</strong> - Language settings allows you to customize Advanced Sermons default text to your preference. Example: Scripture instead of Bible Passage.</li>
 </ul>
 
 Learn more about all the features available with <a href="https://advancedsermons.com/" target="_blank">Advanced Sermons Pro</a>
@@ -105,6 +102,36 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
 == Changelog ==
+
+= 3.1 =
+* Fix: AJAX load more mobile functionality. Changed scroll to position.
+* Fix: Js and AJAX errors when filter is disabled
+* Fix: Filtering issues when taxonomy field was disabled
+* Fix: Theme compatibility with Litepicker. Added prefixed wrapper.
+* Fix: Inccorrect position of archive container bottom hook on 3.0 update
+* Fix: Removed 'Read More' with ajax excerpt if excerpt is empty
+* Fix: Video Settings now correctly hidden if all video meta fields are hidden using pro version
+* Fix: Fixed rewrite rules not being flushed upon plugin installation that was causing 404 errors for new users
+* Fix: Fixed drag and drop ordering when there are multiple pages on the edit taxonomy page and the last page not matching items pet page set in WordPress. Bug caused random items to change positioning on page reload.
+* Fix: Series and Speaker image would apply to next newest taxonomy if page not refreshed and latest term did not have an image
+* Fix: Issue where asp_term_orderby() was causing ordering and duplicate term issues with series shortcode in Pro version
+* Fix: Issue where featured content was loaded when pagination was activated causing a jump on mobile devices when new sermons were loaded
+* Updated: CSS improvements for criteria on mobile. Made text smaller
+* Updated: Added support for themes that are using fluidvids
+* Updated: Changed audio download icon on single sermon template
+* Updated: Changed Topic taxonomy to add tag support
+* Updated: Logic to remove select2 on filter fields added by themes and 3rd party plugins.
+* Updated: Improved UI for drag-and-drop order by only showing drag icons if drag-and-drop is enabled. Added hints to manage large libraries.
+* New: Option to enable the WordPress block editor under the general settings of Advanced Sermons
+* New: Ability to add start time to Vimeo videos with new ?t= parameter
+* New: Independent Content Width option for archive template
+* New: "Add Sermon Audio" now automatically filters to only show supported file types in media library. Makes it easier to find and add audio files to sermons.
+* New: Introduced lazy loading to images to help with load speeds and SEO
+* New: New option to remove search field from filter. Advanced Sermons Pro required.
+* New: Replaced View column with Sermon Data column to display video type, audio type, image type, and view count
+* New: Books to be grouped under old and new testaments. System automatically does this in the background.
+* New: Import books of the Bible. Advanced Sermons Pro required.
+* New: Series, speakers, topics, and books are now included in the search functionality. For taxonomies it must be an exact match to help narrow down results.
 
 = 3.0 =
 * Fix: Error when saving on language settings page when Advanced Sermons Pro is not active.

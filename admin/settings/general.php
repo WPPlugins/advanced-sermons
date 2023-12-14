@@ -64,7 +64,7 @@ global $asp_active_tab;
 
 								<tr class="asp-title-holder">
 								<td>
-								<h2 class="asp-inner-title"><?php _e( 'Personalize', 'advanced-sermons' ); ?></h2>
+								<h2 class="asp-inner-title"><?php _e( 'Customize', 'advanced-sermons' ); ?></h2>
 								</td>
 								</tr>
 
@@ -143,6 +143,20 @@ global $asp_active_tab;
 										</td>
 										</tr>
 
+                                <tr class="asp-title-holder">
+                                    <td>
+                                        <h2 class="asp-inner-title"><?php _e( 'WordPress Editor', 'advanced-sermons' ); ?></h2>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <th><?php _e( 'Block Editor', 'advanced-sermons' ); ?></th>
+                                    <td>
+                                        <label class="asp-switch"><input type="checkbox" name="asp_general_block_editor" value="asp_general_block_editor"<?php checked( 'asp_general_block_editor', get_option( 'asp_general_block_editor' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Enable', 'advanced-sermons'); ?>
+                                        <p><?php _e('Activates the WordPress block editor for sermon content. Classic by default. Note: Third-party plugins may influence this feature.', 'advanced-sermons'); ?></p>
+                                    </td>
+                                </tr>
+
 								<tr class="asp-title-holder">
 								<td>
 								<h2 class="asp-inner-title"><?php _e( 'Features', 'advanced-sermons' ); ?></h2>
@@ -177,7 +191,7 @@ global $asp_active_tab;
 										<th><?php _e( 'Search Results', 'advanced-sermons' ); ?></th>
 										<td>
 										<label class="asp-switch"><input type="checkbox" name="asp_general_sermon_search" value="enable-search"<?php checked( 'enable-search', get_option( 'asp_general_sermon_search' ) ); ?> /><span class="asp-slider round"></span></label><?php _e('Include', 'advanced-sermons'); ?>
-										<p><?php _e('Switch to show sermons in the default WordPress search results.', 'advanced-sermons'); ?></p>
+										<p><?php _e('Enable to show sermons in the default WordPress search results.', 'advanced-sermons'); ?></p>
 										</td>
 										</tr>
 
@@ -196,6 +210,7 @@ global $asp_active_tab;
 								</th>
 								</tr>
 
+                                </tbody>
 								</table>
 					 </div>
 			</form>

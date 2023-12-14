@@ -6,20 +6,10 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 
 // Required admin function files
+require( plugin_dir_path( __FILE__ ) . '/options/register-options.php');
 require( plugin_dir_path( __FILE__ ) . '/settings/settings-functions.php');
 require( plugin_dir_path( __FILE__ ) . '/meta/meta-functions.php');
-require( plugin_dir_path( __FILE__ ) . '/options/register-options.php');
-require( plugin_dir_path( __FILE__ ) . '/options/global-variables.php');
 require( plugin_dir_path( __FILE__ ) . '/taxonomy/taxonomy-functions.php');
-
-
-// Include backend javascript required by Advanced Sermons
-add_action( 'admin_enqueue_scripts', 'asp_backend_javascript' );
-function asp_backend_javascript() {
-    global $asp_plugin_version;
-
-    wp_enqueue_script( 'asp-backend-javascript', plugins_url( '/settings/js/asp-backend.js', __FILE__ ), [], $asp_plugin_version);
-}
 
 
 // Adds custom menu items to sermon menu
@@ -60,6 +50,30 @@ function asp_custom_save_notice() {
 add_action('admin_notices', 'asp_custom_save_notice');
 
 
+// Add ability to filter sermons by taxonomy from WordPress dashboard
+function asp_sermon_taxonomy_filter_dropdowns() {
+    global $typenow; // this variable stores the current custom post type
+    if ( $typenow == 'sermons' ) { // choose one or more post types to apply taxonomy filter for them if( in_array( $typenow  array('post','games') )
+        $taxonomy_names = array( 'sermon_series', 'sermon_speaker', 'sermon_topics', 'sermon_book');
+        foreach ($taxonomy_names as $single_taxonomy) {
+            $current_taxonomy = isset( $_GET[$single_taxonomy] ) ? $_GET[$single_taxonomy] : '';
+            $taxonomy_object = get_taxonomy( $single_taxonomy );
+            $taxonomy_name = $taxonomy_object->labels->name;
+            $taxonomy_terms = get_terms( $single_taxonomy );
+            if(count($taxonomy_terms) > 0) {
+                echo "<select name='$single_taxonomy' id='$single_taxonomy' class='postform'>";
+                echo '<option value="">' . __("All {$taxonomy_name}", "advanced-sermons") . '</option>';
+                foreach ($taxonomy_terms as $single_term) {
+                    echo '<option value='. $single_term->slug, $current_taxonomy == $single_term->slug ? ' selected="selected"' : '','>' . $single_term->name .' (' . $single_term->count .')</option>';
+                }
+                echo "</select>";
+            }
+        }
+    }
+}
+add_action( 'restrict_manage_posts', 'asp_sermon_taxonomy_filter_dropdowns' );
+
+
 // Add view count for sermons
 function setSermonsViews($post_id) {
 		$asp_disable_view_count = get_option( 'asp_general_disable_view_count' );
@@ -90,36 +104,97 @@ function getSermonsViews($post_id){
 		    }
 		    return $count;
 		}
+        return '0';
 }
 
 
-// Add sermon views count to WordPress admon column
-add_filter('manage_sermons_posts_columns', 'asp_sermons_column_views');
-add_action('manage_sermons_posts_custom_column', 'asp_sermons_custom_column_views',5,2);
-function asp_sermons_column_views($defaults) { $defaults['post_views'] = __('Views', 'advanced-sermons'); return $defaults; } function asp_sermons_custom_column_views($column_name, $id){ if($column_name === 'post_views'){ echo getSermonsViews(get_the_ID()); } }
+// Add sermon data (including views) to WordPress admin column
+add_filter('manage_sermons_posts_columns', 'asp_sermons_column_data');
+add_action('manage_sermons_posts_custom_column', 'asp_sermons_custom_column_data', 5, 2);
 
-// Adds dropdown options to filter sermon by series, topics, and speakers
-function asp_sermon_taxonomy_filter_dropdowns() {
-		global $typenow; // this variable stores the current custom post type
-		if ( $typenow == 'sermons' ) { // choose one or more post types to apply taxonomy filter for them if( in_array( $typenow  array('post','games') )
-				$taxonomy_names = array( 'sermon_series', 'sermon_speaker', 'sermon_topics', 'sermon_book');
-				foreach ($taxonomy_names as $single_taxonomy) {
-						$current_taxonomy = isset( $_GET[$single_taxonomy] ) ? $_GET[$single_taxonomy] : '';
-						$taxonomy_object = get_taxonomy( $single_taxonomy );
-						$taxonomy_name = $taxonomy_object->labels->name;
-						$taxonomy_terms = get_terms( $single_taxonomy );
-						if(count($taxonomy_terms) > 0) {
-							echo "<select name='$single_taxonomy' id='$single_taxonomy' class='postform'>";
-							echo '<option value="">' . __("All {$taxonomy_name}", "advanced-sermons") . '</option>';
-							foreach ($taxonomy_terms as $single_term) {
-								echo '<option value='. $single_term->slug, $current_taxonomy == $single_term->slug ? ' selected="selected"' : '','>' . $single_term->name .' (' . $single_term->count .')</option>';
-							}
-							echo "</select>";
-						}
-				}
-		}
+function asp_sermons_column_data($columns) {
+    // Create a new array for the new column order
+    $new_columns = array();
+    global $asp_sermon_label;
+
+    // Add the custom column before the 'Comments' column
+    foreach ($columns as $key => $title) {
+        if ($key === 'comments') {  // 'comments' is the key for the Comments column
+            $new_columns['sermon_data'] = sprintf(__("%s Data", "advanced-sermons"), $asp_sermon_label);
+        }
+        $new_columns[$key] = $title;
+    }
+
+    return $new_columns;
 }
-add_action( 'restrict_manage_posts', 'asp_sermon_taxonomy_filter_dropdowns' );
+
+function asp_sermons_custom_column_data($column_name, $id) {
+    if ($column_name === 'sermon_data') {
+        // Fetch video and audio types
+        $sermonVideoType = get_post_meta($id, 'asp_sermon_video_type_select', true);
+        $sermonAudioEmbed = get_post_meta($id, 'asp_sermon_audio_embed', true);
+        $sermonMP4 = get_post_meta($id, 'asp_sermon_mp4', true);
+        $asp_disable_view_count = get_option( 'asp_general_disable_view_count' );
+
+        // Define custom labels for video types
+        $videoTypeLabels = array(
+            'youtube' => 'YouTube',
+            'vimeo' => 'Vimeo',
+            'facebook' => 'Facebook',
+            'embed' => 'Embed',
+            '' => '',
+        );
+
+        // Get the label for the video type, or default to the raw value if not found
+        $videoTypeLabel = isset($videoTypeLabels[$sermonVideoType]) ? $videoTypeLabels[$sermonVideoType] : $sermonVideoType;
+
+	    // Define custom labels for audio types
+	    $audioTypeLabels = [];
+	    if ($sermonMP4) {
+		    $audioTypeLabels[] = 'File';
+	    }
+	    if ($sermonAudioEmbed) {
+		    $audioTypeLabels[] = 'Embed';
+	    }
+
+	    $audioTypeLabel = implode(', ', $audioTypeLabels);
+
+	    // Determine image label
+	    // Determine image label
+	    $imageLabel = ''; // Default label
+	    if (has_post_thumbnail($id)) {
+		    $imageLabel = 'Featured';
+	    } else {
+		    // Check if the default series image is enabled
+		    $asp_single_sermon_default_series_image = get_option('asp_single_sermon_default_series_image');
+		    if (!empty($asp_single_sermon_default_series_image)) {
+			    $asp_sermon_series_terms = wp_get_post_terms($id, 'sermon_series');
+			    if (!empty($asp_sermon_series_terms) && !is_wp_error($asp_sermon_series_terms)) {
+				    // Assuming the series image is determined by the first term in the array
+				    $asp_series_term = $asp_sermon_series_terms[0];
+				    $asp_series_image_id = get_term_meta($asp_series_term->term_id, 'series-taxonomy-image-id', true);
+				    if ($asp_series_image_id) {
+					    $imageLabel = 'Series'; // Series image is assigned
+				    }
+			    }
+		    }
+	    }
+
+        // Display video type
+        echo 'Video: ' . esc_html($videoTypeLabel) . '<br>';
+
+        // Display audio type
+        echo 'Audio: ' . esc_html($audioTypeLabel) . '<br>';
+
+	    // Display audio type
+	    echo 'Image: ' . $imageLabel . '<br>';
+
+        if ( !empty( $asp_disable_view_count ) ) {
+            // Display views
+            echo 'Views: ' . getSermonsViews($id);
+        }
+    }
+}
 
 
 // Include color picker assets to Advanced Sermons settings
@@ -184,10 +259,10 @@ function asp_admin_bar_manage_sermons($admin_bar) {
 		    $admin_bar->add_menu( array(
 		        'id'    => 'asp-sermons-new',
 		        'parent' => 'asp-sermons',
-		        'title' => __("Add $asp_sermon_label", "advanced-sermons"),
+		        'title' => __("Add New $asp_sermon_label", "advanced-sermons"),
 		        'href'  => '/wp-admin/post-new.php?post_type=sermons',
 		        'meta'  => array(
-		            'title' => __("Add $asp_sermon_label", "advanced-sermons"),
+		            'title' => __("Add New $asp_sermon_label", "advanced-sermons"),
 		            'target' => '_self',
 		            'class' => 'asp-sermons-new-link'
 		        ),
@@ -236,44 +311,50 @@ function asp_admin_bar_manage_sermons($admin_bar) {
 		            'class' => 'asp-sermons-book-link'
 		        ),
 		    ));
-				// Display general settings in admin bar to users who can only manage options
-				if ( current_user_can('manage_options') ) {
-						$admin_bar->add_menu( array(
-								'id'    => 'asp-sermons-settings',
-								'parent' => 'asp-sermons',
-								'title' => __('Settings', 'advanced-sermons'),
-								'href'  => '/wp-admin/edit.php?post_type=sermons&page=asp-settings',
-								'meta'  => array(
-										'title' => __('Settings', 'advanced-sermons'),
-										'target' => '_self',
-										'class' => 'asp-sermons-settings-link'
-								),
-						));
-				}
-        $admin_bar->add_menu( array(
-            'id'    => 'asp-sermons-archive',
-            'parent' => 'asp-sermons',
-            'title' => __("$asp_sermon_label Archive", 'advanced-sermons'),
-            'href'  => $asp_archive_slug,
-            'meta'  => array(
-                'title' => __('Archive Page', 'advanced-sermons'),
-                'target' => '_self',
-                'class' => 'asp-sermons-archive-link'
-            ),
-        ));
+            // Display general settings in admin bar to users who can only manage options
+            if ( current_user_can('manage_options') ) {
+                    $admin_bar->add_menu( array(
+                            'id'    => 'asp-sermons-settings',
+                            'parent' => 'asp-sermons',
+                            'title' => __('Settings', 'advanced-sermons'),
+                            'href'  => '/wp-admin/edit.php?post_type=sermons&page=asp-settings',
+                            'meta'  => array(
+                                    'title' => __('Settings', 'advanced-sermons'),
+                                    'target' => '_self',
+                                    'class' => 'asp-sermons-settings-link'
+                            ),
+                    ));
+            }
+            $admin_bar->add_menu( array(
+                'id'    => 'asp-sermons-archive',
+                'parent' => 'asp-sermons',
+                'title' => __("$asp_sermon_label Archive", 'advanced-sermons'),
+                'href'  => $asp_archive_slug,
+                'meta'  => array(
+                    'title' => __('Archive Page', 'advanced-sermons'),
+                    'target' => '_self',
+                    'class' => 'asp-sermons-archive-link'
+                ),
+            ));
 		}
 }
 
 
-// Display sermons by date in the WordPress admin
+/**
+ * Display sermons by date in the WordPress admin.
+ * This function modifies the main query for the sermons post type in the admin area to order posts by date in descending order.
+ * It is specifically targeted to run only on the main query for the sermons edit screen, reducing potential conflicts.
+ */
 function asp_admin_order_sermons($query) {
-    global $pagenow, $typenow;
-    if (is_admin() && $pagenow=='edit.php' && $typenow == 'sermons') {
-        if ($query->get('post_type') == 'sermons') {
-          $query->set('orderby', 'date');
-          $query->set('order', 'DESC');
-        }
-    }
+	if (!is_admin() || !$query->is_main_query()) {
 		return $query;
+	}
+
+	$screen = get_current_screen();
+	if ($screen->post_type == 'sermons' && $screen->base == 'edit') {
+		$query->set('orderby', 'date');
+		$query->set('order', 'DESC');
+	}
+	return $query;
 }
 add_filter('pre_get_posts', 'asp_admin_order_sermons');

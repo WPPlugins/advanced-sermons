@@ -397,6 +397,7 @@
     #asp_sermon_details textarea {
        width: 450px;
        padding: 6px 10px;
+       height: 95px;
     }
 }
 @media (max-width: 920px) {
@@ -427,9 +428,9 @@
     width: 220px!important;
 }
 #asp_sermon_details td p  {
-    color: #aaa;
-    font-style: italic;
-    padding-top: 2px;
+    color: #a3a3a3;
+    font-style: normal;
+    padding-top: 3px;
 }
 #asp_sermon_details input[type="button" i] {
     width: auto!important;
@@ -1134,9 +1135,91 @@ li.asp-tooltip {
     box-sizing: border-box;
 }
 
+
+/* Controls Meta Hidden Elements */
+
 .asp_option_hidden {
     display: none!important;
 }
-.asp-single-video-type-hidden {
+.asp-single-video-type-hidden,
+.asp-meta-box.asp-hide-meta-field {
     display: none!important;
+}
+
+
+/* Dashboard Menu Item Separator */
+
+#menu-posts-sermons li:not(:last-child) a[href^="edit.php?post_type=sermons&page=asp-settings"] {
+    margin-top: 16px;
+    position: relative;
+}
+#menu-posts-sermons li:not(:last-child) a[href^="edit.php?post_type=sermons&page=asp-settings"]:before {
+    border-top: 1px solid hsla(0,0%,100%,.2);
+    display: block;
+    float: left;
+    position: absolute;
+    pointer-events: none;
+    top: -8px;
+    margin-left: -14px;
+    content: "";
+    width: calc(100% + 0px);
+}
+#menu-posts-sermons li:not(:last-child) a[href^="post-new.php?post_type=sermons"] {
+    margin-bottom: 16px;
+    position: relative;
+}
+#menu-posts-sermons li:not(:last-child) a[href^="post-new.php?post_type=sermons"]:after {
+    border-bottom: 1px solid hsla(0,0%,100%,.2);
+    display: block;
+    float: left;
+    position: absolute;
+    pointer-events: none;
+    bottom: -8px;
+    margin-left: -14px;
+    content: "";
+    width: calc(100% + 0px);
+}
+#wp-admin-bar-asp-sermons-default li:not(:last-child) a[href^="/wp-admin/edit.php?post_type=sermons&page=asp-settings"] {
+    margin-top: 16px;
+    position: relative;
+}
+#wp-admin-bar-asp-sermons-default li:not(:last-child) a[href^="/wp-admin/edit.php?post_type=sermons&page=asp-settings"]:before {
+    border-top: 1px solid hsla(0,0%,100%,.2);
+    display: block;
+    float: left;
+    position: absolute;
+    pointer-events: none;
+    top: -8px;
+    margin-left: -14px;
+    content: "";
+    width: calc(100% + 0px);
+}
+#wp-admin-bar-asp-sermons-default li:not(:last-child) a[href^="/wp-admin/post-new.php?post_type=sermons"] {
+    margin-bottom: 16px;
+    position: relative;
+}
+#wp-admin-bar-asp-sermons-default li:not(:last-child) a[href^="/wp-admin/post-new.php?post_type=sermons"]:after {
+    border-bottom: 1px solid hsla(0,0%,100%,.2);
+    display: block;
+    float: left;
+    position: absolute;
+    pointer-events: none;
+    bottom: -8px;
+    margin-left: -10px;
+    content: "";
+    width: calc(100% + 0px);
+}
+
+
+/* Taxonomy Hint Notice */
+
+.asp-admin-notice {
+    display: block;
+    background-color: #ffffff;
+    padding: 19px 15px;
+    margin: 18px 0px -10px 0px;
+    border-left: 4px solid #0085ba;
+}
+.asp-admin-notice.asp-enabled {
+    border-left: 4px solid #4CAF50;
 }

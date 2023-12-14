@@ -17,23 +17,53 @@ function asp_dynamic_css() { ?>
             opacity: <?php echo get_option('asp_design_title_overlay_opacity') ?>;
         }
     <?php } ?>
-    <?php $asp_single_sermon_content_width = get_option('asp_single_sermon_content_width');
-    if (!empty($asp_single_sermon_content_width) && $asp_single_sermon_content_width !== "auto") { ?>
-        @media (min-width: 1300px) {
-            .sermon-container_inner, .sermon-title-holder .sermon-title {
-                max-width: <?php echo get_option('asp_single_sermon_content_width') ?>!important;
-                margin: auto;
-            }
+
+    <?php // Sermon Archive Content Width
+    $asp_single_sermon_content_width = get_option('asp_single_sermon_content_width');
+    $asp_archive_sermon_content_width = get_option('asp_archive_sermon_content_width');
+
+    // Default the archive width to single sermon width if not set
+    if (empty($asp_archive_sermon_content_width)) {
+        $asp_archive_sermon_content_width = $asp_single_sermon_content_width;
+    }
+    if (!empty($asp_archive_sermon_content_width) && $asp_archive_sermon_content_width !== "auto") { ?>
+    @media (min-width: 1300px) {
+        .post-type-archive .sermon-container_inner, .post-type-archive .sermon-title-holder .sermon-title,
+        .page-template .sermon-container_inner, .page-template .sermon-title-holder .sermon-title {
+            max-width: <?php echo $asp_archive_sermon_content_width; ?>!important;
+            margin: auto;
         }
+    }
+    <?php }
+    if (!empty($asp_archive_sermon_content_width) && $asp_archive_sermon_content_width == "auto") { ?>
+    @media (min-width: 1300px) {
+        .post-type-archive .sermon-container_inner, .post-type-archive .sermon-title-holder .sermon-title {
+            width: auto!important;
+            max-width: none!important;
+            margin: auto;
+        }
+    }
+    <?php } ?>
+
+    <?php // Single Sermon Content Width
+
+    $asp_single_sermon_content_width = get_option('asp_single_sermon_content_width');
+    if (!empty($asp_single_sermon_content_width) && $asp_single_sermon_content_width !== "auto") { ?>
+    @media (min-width: 1300px) {
+        .single-sermons .sermon-container_inner, .single-sermons .sermon-title-holder .sermon-title {
+            max-width: <?php echo get_option('asp_single_sermon_content_width') ?>!important;
+            margin: auto;
+        }
+    }
     <?php }
     if (!empty($asp_single_sermon_content_width) && $asp_single_sermon_content_width == "auto") { ?>
-        @media (min-width: 1300px) {
-            .sermon-container_inner, .sermon-title-holder .sermon-title {
-                width: <?php echo get_option('asp_single_sermon_content_width') ?>!important;
-                max-width: none!important;
-                margin: auto;
-            }
+    @media (min-width: 1300px) {
+        .single-sermons .sermon-container_inner, .single-sermons .sermon-title-holder .sermon-title {
+            width: <?php echo get_option('asp_single_sermon_content_width') ?>!important;
+            max-width: none!important;
+            margin: auto;
         }
+    }
     <?php } ?>
 
     <?php // Disable Sermon Title Holder
@@ -183,6 +213,19 @@ function asp_dynamic_css() { ?>
             <?php if (!empty($asp_design_element_background)) { ?> background-color: <?php echo $asp_design_element_background ?>!important; <?php } ?>
         }
     <?php } ?>
+
+
+    /* Hide Archive Filter */
+
+    <?php
+    $asp_hide_filtering = get_option('asp_archive_hide_filtering');
+
+    if ( !empty($asp_hide_filtering) || $asp_hide_filtering = 'none') { ?>
+    .sermon-filter-holder.hide-filter-bar {
+        display: none !important;
+    }
+    <?php } ?>
+
 
     /* Archive Sermon Title Styling */
 
