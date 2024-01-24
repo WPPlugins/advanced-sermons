@@ -15,7 +15,7 @@ function asp_filter_criteria_box($args) {
 	$sermon_book = isset($args['sermon_book']) ? $args['sermon_book'] : (isset($_REQUEST['sermon_book']) ? $_REQUEST['sermon_book'] : '');
 	$sermon_speaker = isset($args['sermon_speaker']) ? $args['sermon_speaker'] : (isset($_REQUEST['sermon_speaker']) ? $_REQUEST['sermon_speaker'] : '');
 	$sermon_series = isset($args['sermon_series']) ? $args['sermon_series'] : (isset($_REQUEST['sermon_series']) ? $_REQUEST['sermon_series'] : '');
-	$sermon_search = isset($args['s']) ? $args['s'] : (isset($_REQUEST['s']) ? $_REQUEST['s'] : '');
+	$sermon_search = isset($args['s']) ? sanitize_text_field($args['s']) : (isset($_REQUEST['s']) ? sanitize_text_field($_REQUEST['s']) : '');
 	$dates = isset($args['sermon_dates']) ? $args['sermon_dates'] : (isset($_REQUEST['sermon_dates']) ? $_REQUEST['sermon_dates'] : '');
 
 	if (!empty($dates)) {
@@ -86,7 +86,7 @@ function asp_filter_criteria_box($args) {
                     </p>
                 <?php } ?>
                 <?php echo apply_filters('asp_custom_filter_criteria', ''); ?>
-                <a class="asp-clear-filter-criteria" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>" target="_self"><?php if (empty($asp_language_filter_clear_all)) { _e( 'Clear', 'advanced-sermons' ); } else { _e( "$asp_language_filter_clear_all", "advanced-sermons" ); } ?></a>
+                <a class="asp-clear-filter-criteria" href="<?php echo get_home_url(); ?>/<?php echo $asp_archive_slug ?>/" target="_self"><?php if (empty($asp_language_filter_clear_all)) { _e( 'Clear', 'advanced-sermons' ); } else { _e( "$asp_language_filter_clear_all", "advanced-sermons" ); } ?></a>
             </div>
         <?php }
     }

@@ -499,9 +499,11 @@ function asp_prepare_query() {
         'sermon_topics'
     ]));
 
+	$search_term = '';
+
 	// Check if a search term is present
 	if (!empty($_REQUEST['s'])) {
-		$search_term = $_REQUEST['s'];
+		$search_term = sanitize_text_field($_REQUEST['s']);
 		$criteria_terms['s'] = $search_term;
 
 		// Check if the search term matches any taxonomy term

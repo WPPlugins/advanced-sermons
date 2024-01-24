@@ -4,7 +4,7 @@ Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.6
 Tested up to: 6.4
 Requires PHP: 5.6
-Stable tag: 3.1
+Stable tag: 3.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -103,12 +103,17 @@ Not yet as a network activated plugin, however you can install it individually o
 
 == Changelog ==
 
+= 3.2 =
+* Updated: Improved compatability with sermon excerpt to auto extract text when manual excerpt is not used.
+* Updated: Security improvements
+* Fix: Issue fixed with function asp_term_orderby when switching to drag and drop for the first time after updating from an older version of Advanced sermons.
+
 = 3.1 =
 * Fix: AJAX load more mobile functionality. Changed scroll to position.
 * Fix: Js and AJAX errors when filter is disabled
 * Fix: Filtering issues when taxonomy field was disabled
 * Fix: Theme compatibility with Litepicker. Added prefixed wrapper.
-* Fix: Inccorrect position of archive container bottom hook on 3.0 update
+* Fix: Incorrect position of archive container bottom hook on 3.0 update
 * Fix: Removed 'Read More' with ajax excerpt if excerpt is empty
 * Fix: Video Settings now correctly hidden if all video meta fields are hidden using pro version
 * Fix: Fixed rewrite rules not being flushed upon plugin installation that was causing 404 errors for new users

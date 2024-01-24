@@ -200,7 +200,10 @@ function asp_archive_grid_view_layout($args = []) {
           if (has_excerpt()) {
               $excerpt = get_the_excerpt();
           } else {
-              $excerpt = wp_trim_words(get_the_content(), (int) $asp_expect_length, '...');
+			  $content = get_the_content();
+        	  $content = preg_replace('/\[\/?vc_[^\]]*\]/', '', $content); // Remove VC shortcodes
+			  $content = strip_shortcodes($content); // Then strip any remaining standard shortcodes
+			  $excerpt = wp_trim_words($content, (int) $asp_expect_length, '...');
           }
 
           $asp_excerpt_word_count = str_word_count(strip_tags($excerpt));
@@ -212,10 +215,11 @@ function asp_archive_grid_view_layout($args = []) {
           }
 
         } else {
-            $excerpt = get_the_excerpt();
+			$excerpt = get_the_excerpt();
+			$excerpt = apply_filters('the_excerpt', $excerpt);
         }
 
-        if (!empty($excerpt)) { ?>
+        if ( !empty($excerpt) || !empty($content)) { ?>
             <div class='sermon-master-content'><p><?php echo $excerpt; ?></p></div>
         <?php } ?>
 
