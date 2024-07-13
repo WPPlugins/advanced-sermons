@@ -322,10 +322,11 @@ function asp_book_testament_dropdown_label($book_name) {
 
 // Archive Filter Date Range Select. Added Advanced Sermons 3.0
 function asp_filter_data_range() { // @ToDo: rewrite with the support for language modifiers
-    $dates = isset($_REQUEST['sermon_dates']) ? $_REQUEST['sermon_dates'] : '';
-    $value = $dates ? 'value="' . $dates . '"' : '';
+	$dates = isset($_REQUEST['sermon_dates']) ? sanitize_text_field($_REQUEST['sermon_dates']) : '';
+	$value = $dates ? 'value="' . esc_attr($dates) . '"' : '';
 
-    // Handes date range placeholder text languge settings
+
+	// Handes date range placeholder text languge settings
     $asp_language_date_range_placeholder = get_option( 'asp_language_date_range_placeholder' );
     if (empty($asp_language_date_range_placeholder)) {
         $asp_date_range_placeholder_text = __('Date Range', 'advanced-sermons');
