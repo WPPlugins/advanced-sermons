@@ -122,11 +122,24 @@ function aspRenderFacebookVideo($sermonfacebook) {
 }
 
 function aspRenderSermonVideoEmbed($sermon_video_embed) {
-    if (!empty($sermon_video_embed)) {
-        echo '<div class="sermon-embed-video-player">';
-        echo $sermon_video_embed;
-        echo '</div>';
-    }
+	if (!empty($sermon_video_embed)) {
+		echo '<div class="sermon-embed-video-player">';
+		$allowed_html = array(
+			'iframe' => array(
+				'src'             => array(),
+				'width'           => array(),
+				'height'          => array(),
+				'frameborder'     => array(),
+				'allowfullscreen' => array(),
+				'allow'           => array(),
+				'referrerpolicy'  => array(),
+				'sandbox'         => array(),
+				'title'           => array(),
+			),
+		);
+		echo wp_kses($sermon_video_embed, $allowed_html);
+		echo '</div>';
+	}
 }
 
 function aspFrontImageDisplay($asp_disable_featured_image, $sermon_featured_image, $sermonfacebook, $sermonyoutube, $sermonvimeo, $sermon_video_embed, $page_title, $asp_series_image) {

@@ -394,7 +394,21 @@ function asp_save_sermon_details($post_id)
 		update_post_meta($post_id, 'asp_sermon_facebook', wp_kses($_POST['sermon_facebook'], $allowed_html));
 	}
 	if (isset($_POST['sermon_video_embed'])) {
-		update_post_meta($post_id, 'asp_sermon_video_embed', $_POST['sermon_video_embed']);
+		$allowed_html = array(
+			'iframe' => array(
+				'src'             => array(),
+				'width'           => array(),
+				'height'          => array(),
+				'frameborder'     => array(),
+				'allowfullscreen' => array(),
+				'allow'           => array(),
+				'referrerpolicy'  => array(),
+				'sandbox'         => array(),
+				'title'           => array(),
+			),
+		);
+		$sermon_video_embed = wp_kses($_POST['sermon_video_embed'], $allowed_html);
+		update_post_meta($post_id, 'asp_sermon_video_embed', $sermon_video_embed);
 	}
 	if (isset($_POST['sermon_mp4'])) {
 		update_post_meta($post_id, 'asp_sermon_mp4', wp_kses($_POST['sermon_mp4'], $allowed_html));

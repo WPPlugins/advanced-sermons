@@ -1,10 +1,10 @@
 === Advanced Sermons ===
 Contributors: wpcodeus
-Tags: church, sermon, sermons, series, video gallery
+Tags: church, sermon, sermons, ministry, bible, series
 Requires at least: 4.6
 Tested up to: 6.6
 Requires PHP: 7.3
-Stable tag: 3.3
+Stable tag: 3.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Elevate your church's digital outreach with audio/video sermons, organized speak
 
 ## Description ##
 
-Now introducing Advanced Sermons 3.0! <a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a new beautiful, modern sermon plugin that integrates seamlessly with any classic WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
+Now introducing Advanced Sermons 3.0! <a href="https://advancedsermons.com/" target="_blank">Advanced Sermons</a> is a new beautiful, modern sermon plugin that integrates seamlessly with any WordPress theme. An easy to use interface allows you to add video and audio sermons to your website with ease.
 
 Would you like to see Advanced Sermons in action before installing it? We have a <a href="https://advancedsermons.com/sermons/" target="_blank">Advanced Sermons demo website</a> showcasing all of it features!
 
@@ -101,11 +101,11 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
-= Does Advanced Sermons support block themes? =
-
-Advanced Sermons is designed for classic WordPress themes. While you can use it with block themes, there may be some limitations and compatibility issues. We recommend using a classic theme for full functionality. Future updates may include improved support for block themes.
-
 == Changelog ==
+
+
+= 3.4 =
+* Updated: XSS Security improvements
 
 = 3.3 =
 * Updated: Minor improvements to date filtering functionality

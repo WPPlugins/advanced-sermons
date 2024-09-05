@@ -850,7 +850,7 @@
 }
 .sermon-archive-single .sermon-title h2 a, .sermon-archive-single .sermon-title h2 {
   	position: relative;
-  	font-size: 21px;
+  	font-size: 20px;
 	font-weight: 600;
   	line-height: 1.1em;
     text-decoration: none;
@@ -859,7 +859,7 @@
   	position: relative;
   	line-height: 1.1em;
   	margin-top: 17px !important;
-  	margin-bottom: 7px !important;
+  	margin-bottom: 9px !important;
 }
 .sermon-container, .sermon-container_inner, .asp-archive-container,.sermon-archive-holder  {
     overflow:hidden;
