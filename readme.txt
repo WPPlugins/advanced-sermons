@@ -1,10 +1,10 @@
 === Advanced Sermons ===
 Contributors: wpcodeus
-Tags: church, sermon, sermons, ministry, bible, series
+Tags: church, sermon, sermons, series, video gallery
 Requires at least: 4.6
-Tested up to: 6.6
+Tested up to: 6.8
 Requires PHP: 7.3
-Stable tag: 3.5
+Stable tag: 3.6
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -102,6 +102,9 @@ In the case that you need help with Advanced Sermons, you can submit a support t
 Not yet as a network activated plugin, however you can install it individually on a multisite setup. We hope to work on network activated in the future.
 
 == Changelog ==
+
+= 3.6 =
+* Updated: Adjusted allowed HTML for field sanitization for better combatibility with embeds.
 
 = 3.5 =
 * Updated: Improved Field Sanitization
