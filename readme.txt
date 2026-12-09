@@ -344,3 +344,4 @@ Not yet as a network activated plugin, however you can install it individually o
 
 = 1.0 =
 * Initial Release!
+
